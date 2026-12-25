@@ -417,13 +417,8 @@ def lang_options_html(editions, first_id):
     return "".join(out)
 
 
-# 品牌标记：暖色渐变小方块 + 白色 Y（用户选定的样式，favicon 同款）
-# 品牌标记：粗笔画几何 Y（仿 Engadget 的粗体几何 E 徽标；2026-12-25 第五轮）
-BRAND_MARK_HTML = (
-    '<span class="mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 448 448" fill="none">'
-    '<path d="M96 64 L224 200 L352 64 M224 200 V384" stroke="currentColor" stroke-width="86" '
-    'stroke-linecap="butt" stroke-linejoin="round"/></svg></span>'
-)
+# 品牌：不再用单独的 Y 字母图标（2026-12-25 第七轮）；导航里是等宽粗体字标 yukkof + 渐变光标块
+BRAND_CURSOR_HTML = '<span class="brand-cursor" aria-hidden="true"></span>'
 
 
 def news_chips_html(sources, items):
@@ -616,7 +611,7 @@ def main():
         "SITE_NAME": esc(site.get("name", "我的软件")),
         "SITE_NAME_EN": esc(site.get("nameEn", "") or site.get("name", "我的软件")),
         "BRAND_LETTER": esc(site.get("brandLetter", "S")),
-        "BRAND_MARK": BRAND_MARK_HTML,
+        "BRAND_CURSOR": BRAND_CURSOR_HTML,
         "BRAND_WORDMARK": esc((site.get("nameEn") or site.get("name") or "yukkof").lower()),
         "EDITION_COUNT": len(active_editions),
         "TAGLINE": esc(site.get("tagline", "")),

@@ -65,7 +65,8 @@
       empty: "这个版本暂时没抓到新闻，稍后再来看看。",
       note: "新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {email}，会马上处理。",
       sourcesLink: "查看全部 {m} 家来源与版权说明 →",
-      sideTitle: "我的软件", webTitle: "网页版 · 直接登录", navWeb: "网页登录", webNote: "不用安装，点开就在浏览器里登录使用。",
+      sideTitle: "我的软件", "search": "搜索","searchPh": "搜索新闻、软件、页面…","searchAll": "全部","searchApps": "软件","searchNews": "新闻","searchPages": "页面","searchEmpty": "没找到相关结果，换个关键词试试。","searchHint": "↑↓ 选择 · Enter 打开 · Esc 关闭","searchCount": "{n} 条结果","searchWeb": "网页版","searchApp": "App",
+      webTitle: "网页版 · 直接登录", navWeb: "网页登录", webNote: "不用安装，点开就在浏览器里登录使用。",
       sideNote: "App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情。",
       footerNote: "本站所有软件均为个人作品",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "本地音乐播放器，专辑封面摆成一面可以转动的墙",
@@ -85,7 +86,8 @@
       empty: "Nothing here yet for this edition — check back soon.",
       note: "Headlines, excerpts and photos come from publishers' public RSS feeds (or the article's public share image, og:image). Copyright stays with the original authors and publishers. Photos are hot-linked straight from the original CDN — nothing is downloaded or re-hosted here; stories without an image are left out. Takedown requests: {email}.",
       sourcesLink: "See all {m} sources & copyright notes →",
-      sideTitle: "My apps", webTitle: "Web apps · sign in", navWeb: "Web sign-in", webNote: "Nothing to install — open and sign in from the browser.",
+      sideTitle: "My apps", "search": "Search","searchPh": "Search news, apps, pages…","searchAll": "All","searchApps": "Apps","searchNews": "News","searchPages": "Pages","searchEmpty": "Nothing matched — try another keyword.","searchHint": "↑↓ to select · Enter to open · Esc to close","searchCount": "{n} results","searchWeb": "Web","searchApp": "App",
+      webTitle: "Web apps · sign in", navWeb: "Web sign-in", webNote: "Nothing to install — open and sign in from the browser.",
       sideNote: "Apps are one-time purchases — no subscription, no account, nothing uploaded. Tap an app for details.",
       footerNote: "All apps here are personal projects.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Local music player with a wall of album covers you can spin",
@@ -105,7 +107,8 @@
       empty: "この版はまだ記事がありません。しばらくしてからどうぞ。",
       note: "見出し・要約・画像は各メディアの公開 RSS、または記事ページの公開シェア画像（og:image）からの引用です。著作権は元の著者と媒体にあります。画像は元の配信元 URL を直接参照しており、当サイトでは保存・転載しません。画像のない記事は掲載していません。削除のご依頼は {email} まで。",
       sourcesLink: "全 {m} 社の配信元と著作権について →",
-      sideTitle: "マイアプリ", webTitle: "Web 版 · すぐログイン", navWeb: "Web ログイン", webNote: "インストール不要。開けばブラウザーですぐ使えます。",
+      sideTitle: "マイアプリ", "search": "検索","searchPh": "ニュース・アプリ・ページを検索…","searchAll": "すべて","searchApps": "アプリ","searchNews": "ニュース","searchPages": "ページ","searchEmpty": "見つかりませんでした。別のキーワードをお試しください。","searchHint": "↑↓ 選択 · Enter 開く · Esc 閉じる","searchCount": "{n} 件","searchWeb": "Web 版","searchApp": "アプリ",
+      webTitle: "Web 版 · すぐログイン", navWeb: "Web ログイン", webNote: "インストール不要。開けばブラウザーですぐ使えます。",
       sideNote: "アプリは買い切り。サブスクなし・アカウント登録なし・アップロードなし。タップで詳細へ。",
       footerNote: "掲載アプリはすべて個人制作です。",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "アルバムカバーが回る壁になるローカル音楽プレーヤー",
@@ -125,7 +128,8 @@
       empty: "이 버전은 아직 기사가 없습니다. 곧 다시 확인해 주세요.",
       note: "제목·요약·이미지는 각 매체의 공개 RSS 또는 기사 페이지의 공개 공유 이미지(og:image)에서 가져옵니다. 저작권은 원저자와 매체에 있습니다. 이미지는 원본 CDN 주소를 그대로 참조하며 이 사이트에 저장·재게시하지 않습니다. 이미지가 없는 기사는 싣지 않습니다. 삭제 요청: {email}.",
       sourcesLink: "전체 {m}개 출처와 저작권 안내 →",
-      sideTitle: "내 앱", webTitle: "웹 버전 · 바로 로그인", navWeb: "웹 로그인", webNote: "설치 없이 열자마자 브라우저에서 로그인해 사용합니다.",
+      sideTitle: "내 앱", "search": "검색","searchPh": "뉴스·앱·페이지 검색…","searchAll": "전체","searchApps": "앱","searchNews": "뉴스","searchPages": "페이지","searchEmpty": "결과가 없습니다. 다른 검색어를 입력해 보세요.","searchHint": "↑↓ 선택 · Enter 열기 · Esc 닫기","searchCount": "{n}개 결과","searchWeb": "웹 버전","searchApp": "앱",
+      webTitle: "웹 버전 · 바로 로그인", navWeb: "웹 로그인", webNote: "설치 없이 열자마자 브라우저에서 로그인해 사용합니다.",
       sideNote: "앱은 일회성 구매입니다. 구독·계정 등록·업로드 없음. 눌러서 자세히 보기.",
       footerNote: "이곳의 모든 앱은 개인 제작물입니다.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "앨범 커버가 돌아가는 벽이 되는 로컬 뮤직 플레이어",
@@ -145,7 +149,8 @@
       empty: "Esta edición aún no tiene noticias. Vuelve pronto.",
       note: "Los titulares, extractos e imágenes proceden de los RSS públicos de cada medio o de la imagen para compartir del artículo (og:image). Los derechos son de sus autores y medios. Las imágenes se enlazan directamente desde su CDN original; aquí no se descargan ni se alojan. Sin imagen no hay noticia. Solicitudes de retirada: {email}.",
       sourcesLink: "Ver las {m} fuentes y notas de copyright →",
-      sideTitle: "Mis apps", webTitle: "Apps web · iniciar sesión", navWeb: "Acceso web", webNote: "Sin instalar nada: se abre y se inicia sesión en el navegador.",
+      sideTitle: "Mis apps", "search": "Buscar","searchPh": "Busca noticias, apps y páginas…","searchAll": "Todo","searchApps": "Apps","searchNews": "Noticias","searchPages": "Páginas","searchEmpty": "Sin resultados: prueba con otra palabra.","searchHint": "↑↓ elegir · Enter abrir · Esc cerrar","searchCount": "{n} resultados","searchWeb": "Web","searchApp": "App",
+      webTitle: "Apps web · iniciar sesión", navWeb: "Acceso web", webNote: "Sin instalar nada: se abre y se inicia sesión en el navegador.",
       sideNote: "Apps de pago único: sin suscripción, sin cuenta y nada se sube. Toca para ver detalles.",
       footerNote: "Todas las apps son proyectos personales.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Reproductor local con un muro de portadas que gira",
@@ -165,7 +170,8 @@
       empty: "Rien pour cette édition pour l'instant. Revenez bientôt.",
       note: "Les titres, extraits et images proviennent des flux RSS publics des médias ou de l'image de partage de l'article (og:image). Les droits appartiennent aux auteurs et aux médias. Les images sont liées directement depuis leur CDN d'origine : rien n'est téléchargé ni réhébergé ici. Pas d'image, pas de brève. Demandes de retrait : {email}.",
       sourcesLink: "Voir les {m} sources et mentions de droits →",
-      sideTitle: "Mes apps", webTitle: "Apps web · connexion directe", navWeb: "Connexion web", webNote: "Rien à installer : ça s'ouvre et on se connecte dans le navigateur.",
+      sideTitle: "Mes apps", "search": "Rechercher","searchPh": "Rechercher actus, apps, pages…","searchAll": "Tout","searchApps": "Apps","searchNews": "Actus","searchPages": "Pages","searchEmpty": "Aucun résultat — essayez un autre mot-clé.","searchHint": "↑↓ choisir · Entrée ouvrir · Échap fermer","searchCount": "{n} résultats","searchWeb": "Web","searchApp": "App",
+      webTitle: "Apps web · connexion directe", navWeb: "Connexion web", webNote: "Rien à installer : ça s'ouvre et on se connecte dans le navigateur.",
       sideNote: "Apps en achat unique : sans abonnement, sans compte, rien n'est envoyé. Touchez pour les détails.",
       footerNote: "Toutes les apps sont des projets personnels.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Lecteur de musique local avec un mur de pochettes qui tourne",
@@ -185,7 +191,8 @@
       empty: "Für diese Ausgabe gibt es noch keine Meldungen. Schau bald wieder rein.",
       note: "Titel, Auszüge und Bilder stammen aus den öffentlichen RSS-Feeds der Medien bzw. dem öffentlichen Teilen-Bild des Artikels (og:image). Die Rechte liegen bei den Autoren und Medien. Bilder werden direkt vom ursprünglichen CDN verlinkt – hier wird nichts heruntergeladen oder gespeichert. Ohne Bild keine Meldung. Löschwünsche: {email}.",
       sourcesLink: "Alle {m} Quellen & Rechtehinweise →",
-      sideTitle: "Meine Apps", webTitle: "Web-Apps · direkt anmelden", navWeb: "Web-Login", webNote: "Nichts zu installieren – öffnen und im Browser anmelden.",
+      sideTitle: "Meine Apps", "search": "Suchen","searchPh": "News, Apps, Seiten suchen…","searchAll": "Alle","searchApps": "Apps","searchNews": "News","searchPages": "Seiten","searchEmpty": "Nichts gefunden – versuch es mit einem anderen Begriff.","searchHint": "↑↓ wählen · Enter öffnen · Esc schließen","searchCount": "{n} Treffer","searchWeb": "Web","searchApp": "App",
+      webTitle: "Web-Apps · direkt anmelden", navWeb: "Web-Login", webNote: "Nichts zu installieren – öffnen und im Browser anmelden.",
       sideNote: "Apps sind Einmalkäufe: kein Abo, kein Konto, nichts wird hochgeladen. Tippen für Details.",
       footerNote: "Alle Apps sind persönliche Projekte.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Lokaler Musikplayer mit drehbarer Wand aus Albumcovern",
@@ -205,7 +212,8 @@
       empty: "Ainda não há notícias nesta edição. Volte em breve.",
       note: "Títulos, resumos e imagens vêm dos RSS públicos de cada veículo ou da imagem de compartilhamento do artigo (og:image). Os direitos são dos autores e veículos. As imagens são linkadas direto do CDN original; nada é baixado nem hospedado aqui. Sem imagem, sem notícia. Pedidos de remoção: {email}.",
       sourcesLink: "Ver todas as {m} fontes e notas de direitos →",
-      sideTitle: "Meus apps", webTitle: "Apps web · entrar direto", navWeb: "Login web", webNote: "Nada para instalar: abra e entre pelo navegador.",
+      sideTitle: "Meus apps", "search": "Buscar","searchPh": "Buscar notícias, apps e páginas…","searchAll": "Tudo","searchApps": "Apps","searchNews": "Notícias","searchPages": "Páginas","searchEmpty": "Nada encontrado — tente outra palavra.","searchHint": "↑↓ escolher · Enter abrir · Esc fechar","searchCount": "{n} resultados","searchWeb": "Web","searchApp": "App",
+      webTitle: "Apps web · entrar direto", navWeb: "Login web", webNote: "Nada para instalar: abra e entre pelo navegador.",
       sideNote: "Apps são compra única: sem assinatura, sem conta e nada é enviado. Toque para ver detalhes.",
       footerNote: "Todos os apps são projetos pessoais.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Player de música local com uma parede de capas que gira",
@@ -225,7 +233,8 @@
       empty: "Для этой версии пока нет новостей. Загляните позже.",
       note: "Заголовки, фрагменты и изображения взяты из открытых RSS изданий или из публичной картинки для шеринга (og:image). Права принадлежат авторам и изданиям. Картинки подключаются напрямую с исходного CDN — здесь ничего не скачивается и не хранится. Без картинки новость не публикуется. Запросы на удаление: {email}.",
       sourcesLink: "Все {m} источников и условия прав →",
-      sideTitle: "Мои приложения", webTitle: "Веб-версии · вход сразу", navWeb: "Веб-вход", webNote: "Ничего не нужно ставить: открыли и вошли в браузере.",
+      sideTitle: "Мои приложения", "search": "Поиск","searchPh": "Искать новости, приложения, страницы…","searchAll": "Все","searchApps": "Приложения","searchNews": "Новости","searchPages": "Страницы","searchEmpty": "Ничего не найдено — попробуйте другое слово.","searchHint": "↑↓ выбор · Enter открыть · Esc закрыть","searchCount": "{n} результатов","searchWeb": "Веб","searchApp": "Прил.",
+      webTitle: "Веб-версии · вход сразу", navWeb: "Веб-вход", webNote: "Ничего не нужно ставить: открыли и вошли в браузере.",
       sideNote: "Приложения покупаются один раз: без подписки, аккаунта и загрузок. Нажмите для подробностей.",
       footerNote: "Все приложения здесь — личные проекты.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Локальный музыкальный плеер со стеной вращающихся обложек",
@@ -245,7 +254,8 @@
       empty: "لا أخبار بعد لهذه النسخة. عُد قريبًا.",
       note: "العناوين والمقتطفات والصور مأخوذة من خلاصات RSS العامة لكل موقع أو من صورة المشاركة العلنية للمقال (og:image). الحقوق لأصحابها والمواقع. تُربط الصور مباشرة من خادم CDN الأصلي دون تنزيل أو إعادة استضافة. لا خبر بلا صورة. لطلبات الحذف: {email}.",
       sourcesLink: "كل المصادر ({m}) وملاحظات الحقوق →",
-      sideTitle: "تطبيقاتي", webTitle: "تطبيقات الويب · دخول مباشر", navWeb: "دخول الويب", webNote: "بلا تثبيت: افتح وسجّل الدخول من المتصفح مباشرة.",
+      sideTitle: "تطبيقاتي", "search": "بحث","searchPh": "ابحث في الأخبار والتطبيقات والصفحات…","searchAll": "الكل","searchApps": "التطبيقات","searchNews": "الأخبار","searchPages": "الصفحات","searchEmpty": "لا نتائج — جرّب كلمة أخرى.","searchHint": "↑↓ اختيار · Enter فتح · Esc إغلاق","searchCount": "{n} نتيجة","searchWeb": "ويب","searchApp": "تطبيق",
+      webTitle: "تطبيقات الويب · دخول مباشر", navWeb: "دخول الويب", webNote: "بلا تثبيت: افتح وسجّل الدخول من المتصفح مباشرة.",
       sideNote: "التطبيقات شراء لمرة واحدة: بلا اشتراك، بلا حساب، ولا يُرفع أي شيء. اضغط للتفاصيل.",
       footerNote: "كل التطبيقات هنا مشاريع شخصية.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "مشغّل موسيقى محلي بجدار من أغلفة الألبومات يدور",
@@ -268,6 +278,7 @@
 
   function applyHomeLang(code) {
     var d = I18N[code] || I18N.zh;
+    window.__i18n = d;
     var sources = document.body.getAttribute("data-sources") || "";
     var email = document.body.getAttribute("data-email") || "";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -280,6 +291,18 @@
         .replace("{email}", email)
         .replace("{n}", el.getAttribute("data-count") || "");
     });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var v = d[el.getAttribute("data-i18n-ph")];
+      if (v != null) el.setAttribute("placeholder", v);
+    });
+    document.querySelectorAll("[data-i18n-label]").forEach(function (el) {
+      var v = d[el.getAttribute("data-i18n-label")];
+      if (v != null) {
+        el.setAttribute("aria-label", v);
+        el.setAttribute("title", v + " (/)");
+      }
+    });
+    if (window.__searchSync) window.__searchSync();
     root.setAttribute("lang", LANG_HTML[code] || code);
     root.setAttribute("dir", code === "ar" ? "rtl" : "ltr");
     var cur = document.getElementById("lang-cur");
@@ -659,4 +682,277 @@
     update();
   });
   update();
+})();
+
+
+/* ---------------- 站内搜索：顶栏放大镜点开，搜软件 / 网页版 / 新闻（10 个语种）/ 页面 ---------------- */
+(function () {
+  var root = document.documentElement;
+  var layer = document.getElementById("search-layer");
+  if (!layer) return;
+  var openBtn = document.getElementById("search-btn");
+  var input = document.getElementById("search-input");
+  var results = document.getElementById("search-results");
+  var countEl = document.getElementById("search-count");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("#search-tabs .stab"));
+  var scope = "all";
+  var rowEls = [];
+  var lastRows = [];
+  var sel = -1;
+
+  function dict() { return window.__i18n || {}; }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function norm(s) { return String(s || "").toLowerCase(); }
+
+  function hl(text, tokens) {
+    var out = esc(text);
+    tokens.forEach(function (tk) {
+      if (!tk) return;
+      var safe = tk.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      try {
+        out = out.replace(new RegExp(safe, "gi"), function (m) { return "<mark>" + m + "</mark>"; });
+      } catch (e) {}
+    });
+    return out;
+  }
+
+  function matches(tokens, hay) {
+    for (var i = 0; i < tokens.length; i++) {
+      if (hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  /* 索引：软件（右栏 9 个：3 个网页版 + 6 个 App） */
+  var apps = [];
+  Array.prototype.forEach.call(document.querySelectorAll(".home-side .sapp"), function (a) {
+    var b = a.querySelector(".sapp-txt b");
+    var tg = a.querySelector(".sapp-tag");
+    var ic = a.querySelector(".app-icon");
+    apps.push({
+      href: a.getAttribute("href") || "#",
+      name: b ? b.textContent.trim() : "",
+      tag: tg ? tg.textContent.trim() : "",
+      icon: ic ? ic.getAttribute("src") || "" : "",
+      blank: a.getAttribute("target") === "_blank",
+      web: !!a.closest(".side-web")
+    });
+  });
+
+  /* 索引：新闻（10 个语种版本的全部卡片，共 ~479 条） */
+  var news = [];
+  Array.prototype.forEach.call(document.querySelectorAll("#news .ed"), function (ed) {
+    var code = ed.getAttribute("data-ed") || "zh";
+    var opt = document.querySelector('#lang-pick-menu .lang-opt[data-lang="' + code + '"]');
+    var langLabel = opt ? opt.textContent.trim() : code;
+    Array.prototype.forEach.call(ed.querySelectorAll("a.ncard"), function (a) {
+      var t = a.querySelector(".ntitle");
+      var s = a.querySelector(".ntag");
+      var by = a.querySelector(".nby");
+      var tm = a.querySelector("time");
+      var fig = a.querySelector(".nthumb");
+      news.push({
+        href: a.getAttribute("href") || "#",
+        title: t ? t.textContent.trim() : "",
+        src: s ? s.textContent.trim() : "",
+        author: by ? by.textContent.trim() : "",
+        time: tm ? tm.getAttribute("data-fallback") || tm.textContent.trim() : "",
+        langLabel: langLabel,
+        tint: fig ? (fig.style.getPropertyValue("--tint") || "").trim() : ""
+      });
+    });
+  });
+
+  /* 索引：固定页面（关键词中英双语都收，换界面语言也能搜到） */
+  var PAGES = [
+    { key: "navPricing", href: "pricing.html", kw: "定价 pricing 价格 购买 price 买断" },
+    { key: "terms", href: "terms.html", kw: "服务条款 terms 协议 条款" },
+    { key: "privacy", href: "privacy.html", kw: "隐私政策 privacy 隐私 数据" },
+    { key: "sources", href: "sources.html", kw: "新闻来源 sources rss 版权 来源" },
+    { key: "navOne", href: "potato/index.html", kw: "一件清单 onetodo todo 待办 清单 任务 日历 记账" }
+  ];
+
+  function rowHtml(kind, item, tokens) {
+    if (kind === "app") {
+      return (
+        '<a class="sr" role="option" href="' + esc(item.href) + '"' +
+        (item.blank ? ' target="_blank" rel="noopener"' : "") + ">" +
+        (item.icon
+          ? '<img class="sr-ic" src="' + esc(item.icon) + '" alt="">'
+          : '<span class="sr-src">' + esc(item.name.slice(0, 1)) + "</span>") +
+        '<span class="sr-main"><span class="sr-t">' + hl(item.name, tokens) + "</span>" +
+        '<span class="sr-sub">' + hl(item.tag, tokens) + "</span></span>" +
+        '<span class="sr-badge">' + esc(item.web ? dict().searchWeb || "Web" : dict().searchApp || "App") + "</span>" +
+        '<span class="sr-go" aria-hidden="true">' + (item.blank ? "↗" : "→") + "</span></a>"
+      );
+    }
+    if (kind === "news") {
+      return (
+        '<a class="sr" role="option" href="' + esc(item.href) + '" target="_blank" rel="noopener nofollow">' +
+        '<span class="sr-src"' + (item.tint ? ' style="--tint:' + esc(item.tint) + '"' : "") + ">" +
+        esc(item.src.slice(0, 2)) + "</span>" +
+        '<span class="sr-main"><span class="sr-t">' + hl(item.title, tokens) + "</span>" +
+        '<span class="sr-sub">' + esc(item.src) + " · " + esc(item.langLabel) +
+        (item.time ? " · " + esc(item.time) : "") + "</span></span>" +
+        '<span class="sr-go" aria-hidden="true">↗</span></a>'
+      );
+    }
+    return (
+      '<a class="sr" role="option" href="' + esc(item.href) + '">' +
+      '<span class="sr-src" style="--tint:#6c3b80">' + esc(item.label.slice(0, 1)) + "</span>" +
+      '<span class="sr-main"><span class="sr-t">' + hl(item.label, tokens) + "</span>" +
+      '<span class="sr-sub">' + esc(item.href) + "</span></span>" +
+      '<span class="sr-go" aria-hidden="true">→</span></a>'
+    );
+  }
+
+  function render() {
+    var q = input.value.trim();
+    var tokens = q ? norm(q).split(/\s+/).filter(Boolean) : [];
+    var d = dict();
+    var pages = PAGES.map(function (p) {
+      return { label: d[p.key] || p.key, href: p.href, kw: p.kw };
+    });
+    var appHits = [], pageHits = [], newsHits = [];
+
+    if (!tokens.length) {
+      appHits = apps.slice();
+      pageHits = pages.slice();
+    } else {
+      apps.forEach(function (a) {
+        if (matches(tokens, norm(a.name + " " + a.tag + " " + a.href))) appHits.push(a);
+      });
+      pages.forEach(function (p) {
+        if (matches(tokens, norm(p.label + " " + p.kw + " " + p.href))) pageHits.push(p);
+      });
+      for (var i = 0; i < news.length; i++) {
+        var n = news[i];
+        if (matches(tokens, norm(n.title + " " + n.src + " " + n.author))) newsHits.push(n);
+      }
+    }
+
+    var lim = scope === "all" ? { app: 6, page: 4, news: 8 } : { app: 40, page: 40, news: 40 };
+    var out = [];
+    lastRows = [];
+
+    function group(title, kind, arr, max) {
+      if (scope !== "all" && scope !== kind + "s") return;
+      if (!arr.length) return;
+      out.push('<div class="sr-group">' + esc(title) + "</div>");
+      arr.slice(0, max).forEach(function (it) {
+        out.push(rowHtml(kind, it, tokens));
+        lastRows.push({ blank: kind === "news" || (kind === "app" && it.blank) });
+      });
+    }
+    group(d.searchApps || "Apps", "app", appHits, lim.app);
+    group(d.searchPages || "Pages", "page", pageHits, lim.page);
+    group(d.searchNews || "News", "news", newsHits, lim.news);
+
+    if (!out.length) {
+      results.innerHTML = '<p class="search-empty">' + esc(d.searchEmpty || "No results") + "</p>";
+      countEl.textContent = "";
+    } else {
+      results.innerHTML = out.join("");
+      var total = appHits.length + pageHits.length + newsHits.length;
+      countEl.textContent = tokens.length ? (d.searchCount || "{n}").replace("{n}", total) : "";
+    }
+    results.scrollTop = 0;
+    rowEls = Array.prototype.slice.call(results.querySelectorAll(".sr"));
+    sel = -1;
+    if (rowEls.length) setSel(0, true);
+  }
+
+  function setSel(i, quiet) {
+    if (!rowEls.length) return;
+    if (i < 0) i = rowEls.length - 1;
+    if (i >= rowEls.length) i = 0;
+    if (sel >= 0 && rowEls[sel]) rowEls[sel].classList.remove("is-sel");
+    sel = i;
+    rowEls[sel].classList.add("is-sel");
+    if (!quiet) rowEls[sel].scrollIntoView({ block: "nearest" });
+  }
+
+  function setScope(next) {
+    scope = next;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-scope") === next;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  function openSearch() {
+    layer.hidden = false;
+    root.classList.add("search-open");
+    input.value = "";
+    setScope("all");
+    render();
+    setTimeout(function () { input.focus(); }, 20);
+  }
+
+  function closeSearch() {
+    if (layer.hidden) return;
+    layer.hidden = true;
+    root.classList.remove("search-open");
+    if (openBtn) openBtn.focus();
+  }
+
+  if (openBtn) openBtn.addEventListener("click", openSearch);
+  layer.addEventListener("click", function (e) {
+    if (e.target.closest("[data-search-close]") || e.target.closest("#search-close")) {
+      closeSearch();
+    }
+  });
+  input.addEventListener("input", render);
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      setScope(t.getAttribute("data-scope") || "all");
+      render();
+      input.focus();
+    });
+  });
+  results.addEventListener("click", function (e) {
+    var row = e.target.closest(".sr");
+    if (row && row.getAttribute("target") !== "_blank") closeSearch();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (layer.hidden) {
+      var t = e.target;
+      var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        openSearch();
+      }
+      return;
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeSearch();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSel(sel + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSel(sel - 1);
+    } else if (e.key === "Enter") {
+      if (sel >= 0 && rowEls[sel]) {
+        e.preventDefault();
+        rowEls[sel].click();
+      }
+    }
+  });
+
+  window.__searchSync = function () {
+    if (!layer.hidden) render();
+  };
 })();
