@@ -5233,3 +5233,37 @@ body.home .sapp-nm-short { display: none; }
   body.home .ed-more-wrap[hidden] { display: none !important; }
   body.home .news-note { clear: both; }
 }
+
+
+/* ============================================================
+   NEWS-SRC-NO-OVERLAY-1225（用户 12-25 晚）
+   去掉图片左上角压着的来源黑标签（如 "BBC Health"），图片完整露出；
+   来源名改到标题下面的元信息一行，保留出处标注（合规 + 搜索仍能按来源匹配）
+   ============================================================ */
+body.home .ncard .ntag {
+  position: static;
+  left: auto;
+  top: auto;
+  z-index: auto;
+  max-width: none;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg-2) !important;
+  font-size: 12px;
+  font-weight: 620;
+  letter-spacing: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.home .ncard .ntag::after {
+  content: "·";
+  margin-left: 6px;
+  color: var(--fg-3);
+  font-weight: 400;
+}
+body.home .ncard-lead .ntag { font-size: 12.5px; }

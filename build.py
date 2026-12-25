@@ -582,10 +582,10 @@ def news_card_html(it, src_by_id, variant="grid"):
     # 卡片点开进站内详情页（news.html?id=…），原文链接在详情页里
     return (
         '<a class="ncard ncard-%s" href="news.html?id=%s" data-source="%s" data-topic="%s">'
-        '<figure class="nthumb" style="--tint:%s">%s<span class="ntag">%s</span></figure>'
+        '<figure class="nthumb" style="--tint:%s">%s</figure>'
         '<div class="nbody">'
         '<h3 class="ntitle">%s</h3>%s'
-        '<div class="nmeta">%s'
+        '<div class="nmeta"><span class="ntag">%s</span>%s'
         '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time>'
         "</div></div></a>"
     ) % (
@@ -595,9 +595,9 @@ def news_card_html(it, src_by_id, variant="grid"):
         esc(src.get("topic") or "tech"),
         esc(tint),
         thumb,
-        esc(name),
         esc(it.get("title", "")),
         exc,
+        esc(name),
         by,
         esc(iso),
         ts,
