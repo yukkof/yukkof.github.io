@@ -603,7 +603,8 @@ def main():
             sources = []
 
     src_by_id = dict((s["id"], s) for s in sources)
-    news_items = news_data.get("items") or []
+    # 没图的不上页面（news.py 已经过滤过一遍，这里再兜一道底）  /* _fix_news_archive */
+    news_items = [it for it in (news_data.get("items") or []) if (it.get("image") or "").startswith("http")]
     news_chips, source_count = news_chips_html(sources, news_items)
 
     # 分语言版本：每个版本一块面板（头条大卡 + 卡片流），tab 切换

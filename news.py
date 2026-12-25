@@ -31,6 +31,7 @@ import html
 import json
 import os
 import re
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -62,6 +63,9 @@ DETAIL_LEN = {
 }
 DEFAULT_DETAIL = 280
 IMG_CACHE_MAX = 900   # 配图缓存最多留多少条（只留仍在用的条目）
+ARCHIVE_PATH = os.path.join(BASE, "data", "news_archive.json")
+MAX_ARCHIVE = 2400    # 归档（首页不显示、详情页 14 天内兜底能打开）最多留多少条
+ARCHIVE_EXCERPT_LEN = 140  # 归档条目把长摘要截短，压体积
 
 # 摘要尾巴上的「查看全文 / 阅读原文 / Read more」这类按钮文案，去掉
 TAIL_JUNK = re.compile(
@@ -278,6 +282,35 @@ def _page_image(url):
         final_url = resp.geturl()
     text = raw.decode("utf-8", "ignore")
     return _extract_page_image(text, final_url)
+
+
+_IMG_OK_MEMO = {}
+_IMG_OK_LOCK = threading.Lock()
+
+
+def _image_ok(url):
+    """真去把图片地址开个头：不是 200/206、Content-Type 不是 image/*、或者小得离谱的，一律当没图。"""
+    if not url or not url.startswith("http"):
+        return False
+    with _IMG_OK_LOCK:
+        if url in _IMG_OK_MEMO:
+            return _IMG_OK_MEMO[url]
+    ok = False
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": UA,
+            "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+            "Range": "bytes=0-2047",
+        })
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            ct = (resp.headers.get("Content-Type") or "").lower()
+            chunk = resp.read(2048)
+            ok = ct.startswith("image/") and len(chunk) >= 256
+    except Exception:
+        ok = False
+    with _IMG_OK_LOCK:
+        _IMG_OK_MEMO[url] = ok
+    return ok
 
 
 def _fill_images(items, src, img_cache):
@@ -545,9 +578,30 @@ def _fetch_source(src, img_cache):
             break
 
     _fill_images(out, src, img_cache)
-    # 只留抓得到配图的条目：没有图的新闻不上页面（老板要求：没图的不要来）
-    out = [it for it in out if it.get("image")]
-    return out
+
+    # 只留「配图真的打得开」的条目：没图、图挂了（404 / 403 防盗链 / 返回的压根不是图片）的一律不要
+    # （_fix_news_archive）
+    kept = []
+    for it in out:
+        img = it.get("image") or ""
+        if img and _image_ok(img):
+            kept.append(it)
+            continue
+        # RSS 带的图打不开：再试一次文章页的分享图；还不行就丢掉这一条
+        alt = ""
+        if src.get("page_image") is not False and it.get("url"):
+            alt = img_cache.get(it["url"]) or ""
+            if not alt:
+                try:
+                    alt = _page_image(it["url"])
+                except Exception:
+                    alt = ""
+                if alt:
+                    img_cache[it["url"]] = alt
+        if alt and alt != img and _image_ok(alt):
+            it["image"] = alt
+            kept.append(it)
+    return kept
 
 
 def load_sources():
@@ -586,11 +640,21 @@ def load_cache():
         return {"updatedAt": "", "items": []}
 
 
+def load_archive():
+    """归档：历次构建里出现过的新闻（详情页 news.html?id=xxx 的兜底数据，不让今天的链接明天就 404）。"""
+    try:
+        with open(ARCHIVE_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"items": []}
+
+
 def refresh(verbose=True):
     """抓一遍所有源，合并旧缓存，写回 data/news.json。永不抛异常。"""
     sources = load_sources()
     cache = load_cache()
     old_items = cache.get("items") or []
+    old_archive = load_archive().get("items") or []
     img_cache = dict(cache.get("imgCache") or {})
     fresh = []
     failed = set()
@@ -612,27 +676,30 @@ def refresh(verbose=True):
                 if verbose:
                     print("  新闻源 %-12s 失败（%s），沿用缓存" % (src.get("name", src["id"]), e))
 
-    merged = list(fresh)
-    for it in old_items:
-        if it.get("source") in failed:
-            merged.append(it)
-
-    merged.sort(key=lambda x: x.get("ts", 0), reverse=True)
     cutoff = int((datetime.now(TZ_CN) - timedelta(days=MAX_AGE_DAYS)).timestamp())
-    seen = set()
-    deduped = []
-    dropped_old = 0
-    for it in merged:
-        # 清理机制 1：超过 MAX_AGE_DAYS 天的旧闻直接丢掉
-        if int(it.get("ts") or 0) < cutoff:
-            dropped_old += 1
-            continue
-        # 保留所有语种的文字（韩文、俄文、阿拉伯文、假名…），别把非拉丁标题清成空串
-        key = re.sub(r"[\W_]+", "", (it.get("title") or "").lower())[:40]
-        if not key or key in seen:
-            continue
-        seen.add(key)
-        deduped.append(it)
+
+    def _dedupe(seq):
+        """排好序、去重、砍掉超过 MAX_AGE_DAYS 天的旧闻。"""
+        seq = sorted(seq, key=lambda x: x.get("ts", 0), reverse=True)
+        seen = set()
+        out, dropped = [], 0
+        for it in seq:
+            # 清理机制 1：超过 MAX_AGE_DAYS 天的旧闻直接丢掉
+            if int(it.get("ts") or 0) < cutoff:
+                dropped += 1
+                continue
+            # 保留所有语种的文字（韩文、俄文、阿拉伯文、假名…），别把非拉丁标题清成空串
+            key = re.sub(r"[\W_]+", "", (it.get("title") or "").lower())[:40]
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            out.append(it)
+        return out, dropped
+
+    # 这一次真正拿来排版的：本次抓到的 + 抓失败的源沿用旧缓存
+    deduped, dropped_old = _dedupe(list(fresh) + [it for it in old_items if it.get("source") in failed])
+    # 历史池：上次在首页上的 + 上次归档的（每个来源都算，不只是失败的源）→ 进归档，详情页 14 天内兜底
+    history, _ = _dedupe(list(old_items) + list(old_archive))
 
     # 按来源轮流交错排，避免被更新最勤的那一家刷屏；每家不超过自己的 limit
     limit_by_src = dict((s["id"], int(s.get("limit") or 12)) for s in sources)
@@ -670,8 +737,27 @@ def refresh(verbose=True):
         updated_at = cache.get("updatedAt", updated_at)
         updated_ts = cache.get("updatedTs", updated_ts)
 
+    # 归档：进过首页 / 上次归档过、但这次掉出「每来源最新 limit 条」窗口的 —— 首页不显示，详情页还能打开
+    shown_ids = set(it.get("id") for it in items)
+    arch, arch_seen = [], set()
+    for it in history + deduped:
+        iid = it.get("id")
+        if not iid or iid in shown_ids or iid in arch_seen:
+            continue
+        if not isinstance(it.get("image"), str) or not it.get("image").startswith("http"):
+            continue  # 没图的不要，归档也不要
+        if int(it.get("ts") or 0) < cutoff:
+            continue
+        arch_seen.add(iid)
+        c = dict(it)
+        if c.get("excerpt") and len(c["excerpt"]) > ARCHIVE_EXCERPT_LEN:
+            c["excerpt"] = _truncate(c["excerpt"], ARCHIVE_EXCERPT_LEN)
+        arch.append(c)
+    arch.sort(key=lambda x: x.get("ts", 0), reverse=True)
+    arch = arch[:MAX_ARCHIVE]
+
     # 清理机制 2：只保留还在用的配图缓存，别越滚越大
-    keep_urls = set(it.get("url") for it in items)
+    keep_urls = set(it.get("url") for it in items) | set(it.get("url") for it in arch)
     img_cache = dict((u, v) for u, v in img_cache.items() if u in keep_urls and v)
     if len(img_cache) > IMG_CACHE_MAX:
         img_cache = dict(list(img_cache.items())[-IMG_CACHE_MAX:])
@@ -682,11 +768,16 @@ def refresh(verbose=True):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, NEWS_PATH)
+    arch_tmp = ARCHIVE_PATH + ".tmp"
+    with open(arch_tmp, "w", encoding="utf-8") as f:
+        json.dump({"updatedAt": updated_at, "items": arch}, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(arch_tmp, ARCHIVE_PATH)
     if verbose:
         try:
             kb = os.path.getsize(NEWS_PATH) / 1024.0
-            print("  新闻缓存：%d 条（配图缓存 %d 条）· %.0f KB · 清掉过期 %d 条" % (
-                len(items), len(img_cache), kb, dropped_old))
+            akb = os.path.getsize(ARCHIVE_PATH) / 1024.0
+            print("  新闻缓存：%d 条（配图缓存 %d 条）· %.0f KB · 归档 %d 条 · %.0f KB · 清掉过期 %d 条" % (
+                len(items), len(img_cache), kb, len(arch), akb, dropped_old))
         except Exception:
             pass
     return data

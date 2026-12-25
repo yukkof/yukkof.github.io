@@ -829,12 +829,30 @@
     return null;
   }
 
-  /* 配图加载失败（原站防盗链、图挂了）→ 露出底下的来源色块 */
+  /* 配图加载失败（原站防盗链、图挂了）→ 先换个地址重试一次；还失败就整张卡片撤掉（没图的新闻不摆出来） */
+  function dropCard(img) {
+    img.classList.add("is-broken");
+    var card = img.closest ? img.closest(".ncard") : null;
+    if (!card) return;
+    card.setAttribute("data-noimg", "1");
+    card.hidden = true;
+    card.style.display = "none";
+    var panel = card.closest ? card.closest(".ed") : null;
+    if (panel) apply(panel.getAttribute("data-ed"));
+  }
+  function imgRetry(img) {
+    if (img.getAttribute("data-retry")) return false;
+    var src = img.getAttribute("src") || "";
+    if (!src) return false;
+    img.setAttribute("data-retry", "1");
+    img.src = src + (src.indexOf("?") >= 0 ? "&" : "?") + "ykr=1";
+    return true;
+  }
   sec.querySelectorAll(".nthumb img").forEach(function (img) {
     img.addEventListener("error", function () {
-      img.classList.add("is-broken");
+      if (!imgRetry(img)) dropCard(img);
     });
-  });
+  });  /* _fix_site_news */
 
   function renderTimes() {
     var now = Math.floor(Date.now() / 1000);
@@ -867,6 +885,7 @@
     var cards = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
 
     var hit = function (c) {
+      if (c.getAttribute("data-noimg")) return false;
       return src === "all" || c.getAttribute("data-source") === src;
     };
     if (hero) hero.hidden = !hit(hero);
@@ -1311,6 +1330,8 @@
 
   var DATA = null;
   var current = null;
+  var ARCHIVE = null;
+  var archiveTried = false;
 
   function dict() { return window.__i18n || {}; }
   function esc(s) {
@@ -1467,7 +1488,11 @@
       });
     });
     Array.prototype.forEach.call(relGrid.querySelectorAll("img"), function (im) {
-      im.addEventListener("error", function () { im.classList.add("is-broken"); });
+      im.addEventListener("error", function () {
+        im.classList.add("is-broken");
+        var card = im.closest ? im.closest(".nd-rel-card") : null;
+        if (card) card.style.display = "none";
+      });
     });
   }
 
@@ -1507,7 +1532,7 @@
       elFig.classList.remove("is-broken");
       elFig.style.setProperty("--tint", tintOf(item));
       elFig.setAttribute("data-short", shortOf(item));
-      elImg.onerror = function () { elFig.classList.add("is-broken"); };
+      elImg.onerror = function () { elFig.hidden = true; };
       elImg.src = item.image;
       elImg.alt = "";
     } else {
@@ -1534,6 +1559,11 @@
     for (var i = 0; i < items.length; i++) {
       if (items[i].id === id) return items[i];
     }
+    if (ARCHIVE && ARCHIVE.length) {
+      for (var j = 0; j < ARCHIVE.length; j++) {
+        if (ARCHIVE[j].id === id) return ARCHIVE[j];
+      }
+    }
     return null;
   }
 
@@ -1542,13 +1572,35 @@
     nd.hidden = true;
     relSec.hidden = true;
     miss.hidden = false;
+    /* 本地双击 index.html（file://）打开时浏览器不让读 data/news.json，不是新闻没了 —— 说清楚 */
+    if (location.protocol === "file:") { /* _fix_local_preview */
+      var fh = miss.querySelector("h1"), fp = miss.querySelector("p");
+      if (fh) fh.textContent = "本地预览打不开新闻详情";
+      if (fp) fp.textContent = "直接双击 index.html 时，浏览器不允许网页读取本地的新闻数据。请双击「更新网站.bat」用本地预览地址（http://127.0.0.1:8765/）打开；线上 https://yukkof.com/ 不受影响。";
+      document.title = "本地预览打不开新闻详情 · yukkof";
+      return;
+    }
     document.title = (dict().dMiss || "没找到这条新闻") + " · yukkof";
   }
 
   function loadItem(id) {
     var item = id ? findItem(id) : null;
-    if (!item) { current = null; showMissing(); return; }
-    renderItem(item);
+    if (item) { current = item; renderItem(item); return; }
+    /* 首页是构建时烤死的静态卡片，news.json 只留每来源最新若干条 —— 掉出窗口的旧闻去归档里找 */
+    if (id && !archiveTried) {
+      archiveTried = true;
+      loadingEl.hidden = false;
+      nd.hidden = true;
+      miss.hidden = true;
+      relSec.hidden = true;
+      fetch("data/news_archive.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("archive " + r.status); return r.json(); })
+        .then(function (j) { ARCHIVE = (j && j.items) || []; loadItem(id); })
+        .catch(function () { ARCHIVE = []; loadItem(id); });
+      return;
+    }
+    current = null;
+    showMissing();
   }
 
   /* 切换界面语言时：补回被首页文案覆盖的标题，并把相关新闻标题换掉 */
