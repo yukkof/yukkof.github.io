@@ -5702,3 +5702,98 @@ body.home.tts-open {
     padding-bottom: 96px;
   }
 }
+
+
+/* ============================================================
+   MOBILE-AD-1225（用户 12-25 晚）：手机端把「我的软件」穿插进新闻流，和新闻交替
+   · 头条区（5 条）之后放一块；之后最新报道里每 6 条新闻再插一块（JS 克隆 .mob-ad）
+   · 手机上这块做成独立卡片：2 列排版（图标 + 名字 + 一行介绍），不再挤成一条
+     需要横滑的窄胶囊；桌面端照旧只在右栏出现一次
+   ============================================================ */
+@media (max-width: 760px) {
+  body.home .ed .side-store.in-flow,
+  body.home .side-store.in-flow.mob-ad {
+    margin: 22px 0 8px;
+    padding: 12px 12px 4px;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  body.home .side-store.in-flow .side-head {
+    padding: 0 0 8px;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  body.home .side-store.in-flow .side-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+  body.home .side-store.in-flow .side-count {
+    min-width: 20px;
+    height: 17px;
+    padding: 0 5px;
+    font-size: 10px;
+    background: var(--accent);
+    color: #fff;
+  }
+  body.home .side-store.in-flow .side-apps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+    overflow: visible;
+    padding: 2px 0 0;
+  }
+  body.home .side-store.in-flow .sapp {
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 9px 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+  }
+  body.home .side-store.in-flow .sapp:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+  body.home .side-store.in-flow .sapp .app-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+  }
+  body.home .side-store.in-flow .sapp-txt {
+    width: auto;
+    min-width: 0;
+  }
+  body.home .side-store.in-flow .sapp-txt b {
+    font-size: 12.5px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.home .side-store.in-flow .sapp-tag {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--fg-3);
+    white-space: normal;
+    overflow: hidden;
+  }
+  body.home .side-store.in-flow .side-note {
+    display: block !important;
+    margin: 4px 0 0;
+    padding: 7px 0 4px;
+    border-top: 1px solid var(--border);
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--fg-3);
+  }
+}

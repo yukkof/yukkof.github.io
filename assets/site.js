@@ -1111,6 +1111,7 @@
         wrap.hidden = true;
       }
     }
+    layoutStoreAds(ed);
   }
 
   function syncChips(ed) {
@@ -1163,22 +1164,79 @@
     placeStore();
   }
 
-  /* 手机端（<=760px）：顶栏下面只留网页版 3 个胶囊，「我的软件」混到新闻中间
-     （头条区之后、最新报道之前）；桌面端放回右栏。窗口缩放/切语言都会自动归位。 */
+  /* 手机端（<=760px）：「我的软件」穿插进新闻流，和新闻交替往下排
+     —— 头条区（5 条）之后放一块；最新报道里每 6 条新闻再插一块（.mob-ad 克隆块）；
+     桌面端（>760px）全部收回右栏。窗口缩放 / 切语言 / 切领域 / 展开更多都会自动重排。 */
   var sideStore = document.querySelector(".home-side .side-store");
   var homeSide = document.querySelector(".home-side");
   var mqMobile = window.matchMedia("(max-width: 760px)");
-  function placeStore() {
+  var ADS_EVERY = 6;
+
+  function makeAdSlot() {
+    var slot = sideStore.cloneNode(true);
+    slot.className = ((sideStore.className || "").replace(/\bmob-ad\b/g, "").trim() + " mob-ad").trim();
+    slot.removeAttribute("id");
+    slot.removeAttribute("aria-labelledby");
+    Array.prototype.forEach.call(slot.querySelectorAll("[id]"), function (el) {
+      el.removeAttribute("id");
+    });
+    Array.prototype.forEach.call(slot.querySelectorAll("[aria-labelledby]"), function (el) {
+      el.removeAttribute("aria-labelledby");
+    });
+    return slot;
+  }
+
+  function layoutStoreAds(ed) {
     if (!sideStore || !homeSide) return;
-    if (mqMobile.matches) {
-      var panel = panelOf(active) || document.querySelector(".ed:not([hidden])");
-      var latest = panel && panel.querySelector(".ed-latest");
-      if (latest && sideStore.parentNode !== panel) {
-        panel.insertBefore(sideStore, latest);
-      }
-    } else if (sideStore.parentNode !== homeSide) {
-      homeSide.appendChild(sideStore);
+    var id = ed || active || (panels[0] && panels[0].getAttribute("data-ed"));
+    var panel = panelOf(id);
+    if (!panel) return;
+    var mobile = mqMobile.matches;
+
+    /* 原块先按屏幕宽度归位：手机放进新闻里（最新报道之前），桌面收回右栏 */
+    if (mobile) {
+      sideStore.classList.add("in-flow");
+      var latest = panel.querySelector(".ed-latest");
+      if (latest && sideStore.parentNode !== panel) panel.insertBefore(sideStore, latest);
+    } else {
+      sideStore.classList.remove("in-flow");
+      if (sideStore.parentNode !== homeSide) homeSide.appendChild(sideStore);
     }
+
+    var grid = panel.querySelector(".ed-grid");
+    var vis = grid
+      ? Array.prototype.slice.call(grid.querySelectorAll(".ncard")).filter(function (c) { return !c.hidden; })
+      : [];
+    /* 签名：版本 + 手机/桌面 + 每个广告位前面那张卡片的链接；没变就不重建（滚动时 resize 不抖） */
+    var sig = id + "|" + (mobile ? "m" : "d") + "|" + vis.length;
+    var want = 0;
+    var stops = [];
+    if (mobile && grid) {
+      for (var k = ADS_EVERY - 1; k < vis.length - 1; k += ADS_EVERY) {
+        var a = vis[k].querySelector("a[href]");
+        sig += "|" + (a ? a.getAttribute("href") : k);
+        stops.push(vis[k]);
+        want++;
+      }
+    }
+    /* 别的版本面板里残留的旧广告位清掉；当前面板签名没变、块数也对就直接保留 */
+    Array.prototype.forEach.call(document.querySelectorAll(".side-store.mob-ad"), function (n) {
+      var home = n.closest ? n.closest(".ed") : null;
+      if (home !== panel && n.parentNode) n.parentNode.removeChild(n);
+    });
+    var have = panel.querySelectorAll(".side-store.mob-ad").length;
+    if (panel.__adSig === sig && have === want) return;
+    panel.__adSig = sig;
+    Array.prototype.forEach.call(panel.querySelectorAll(".side-store.mob-ad"), function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    for (var j = 0; j < stops.length; j++) {
+      grid.insertBefore(makeAdSlot(), stops[j].nextSibling);
+    }
+  }
+
+  function placeStore() {
+    layoutStoreAds(active);
   }
   if (mqMobile.addEventListener) mqMobile.addEventListener("change", placeStore);
   else if (mqMobile.addListener) mqMobile.addListener(placeStore);
