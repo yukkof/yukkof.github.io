@@ -912,6 +912,15 @@ def refresh(verbose=True):
     if not items:
         return {"updatedAt": cache.get("updatedAt", ""), "items": []}
 
+    # PLAN-A-TR-V1：外语条目翻成简体中文（title_zh / excerpt_zh），免费接口 + 缓存 + 月度上限；
+    # 繁體版在 build.py 里转字；翻不了就保持原文，不影响抓取。
+    try:
+        import translate as tr_mod
+        tr_mod.translate_items(items, verbose=verbose)
+    except Exception as e:
+        if verbose:
+            print("  [警告] 翻译步骤跳过：%s" % e)
+
     now = datetime.now(TZ_CN)
     updated_at = now.strftime("%Y-%m-%d %H:%M")
     updated_ts = int(now.timestamp())

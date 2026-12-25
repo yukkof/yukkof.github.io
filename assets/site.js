@@ -1558,19 +1558,28 @@
     if (!it) return "";
     var v = it[key] || "";
     var w = wantScript(), s = scriptOf(it.lang);
-    if (!w || !s || w === s) return v;
+    if (!s) {
+      /* PLAN-A-TR-V1：外语条目在简体界面用抓取时的机翻中文（繁體界面仍显示原文，译文只存了简体） */
+      return (w === "hans" && it[key + "_zh"]) ? it[key + "_zh"] : v;
+    }
+    if (!w || w === s) return v;
     return it[key + "_alt"] || v;
   }
   function locExcerpt(it) {
     if (!it) return "";
     var v = it.excerpt || it.summary || "";
     var w = wantScript(), s = scriptOf(it.lang);
-    if (!w || !s || w === s) return v;
+    if (!s) {
+      var z = it.excerpt_zh || it.summary_zh || "";
+      return (w === "hans" && z) ? z : v;
+    }
+    if (!w || w === s) return v;
     return it.excerpt_alt || it.summary_alt || v;
   }
   function langAttr(it) {
     var w = wantScript(), s = scriptOf(it.lang);
     if (s && w) return w === "hant" ? "zh-TW" : "zh-CN";
+    if (!s && w === "hans" && it && (it.title_zh || it.excerpt_zh)) return "zh-CN";
     return (it && it.lang) || "zh";
   }
   function langGroup(lg) { return scriptOf(lg) ? "zh" : (lg || ""); }

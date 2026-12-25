@@ -579,6 +579,17 @@ def news_card_html(it, src_by_id, variant="grid"):
         exc = ""
     author = (it.get("author") or "").strip()
     by = '<span class="nby">%s</span>' % esc(author) if author else ""
+    # PLAN-A-TR-V1：机翻条目在来源名后标「机器翻译」（悬停看原标题），标题悬停也能看到原标题
+    mt_html = ""
+    ttl_attr = ""
+    if it.get("mt"):
+        label = it.get("mt_label") or "机器翻译"
+        orig_t = (it.get("title_orig") or "").strip()
+        pre = "原標題：" if "機" in label else "原标题："
+        mt_html = '<span class="nmt"%s>%s</span>' % (
+            (' title="%s"' % esc(pre + orig_t)) if orig_t else "", esc(label))
+        if orig_t:
+            ttl_attr = ' title="%s"' % esc(pre + orig_t)
     if it.get("video"):
         thumb += '<span class="nvid" aria-hidden="true">▶</span>'
     # DIRECT-ORIGINAL-1225：点卡片直接在新标签页打开原媒体文章，不再绕站内详情页中转
@@ -587,8 +598,8 @@ def news_card_html(it, src_by_id, variant="grid"):
         '<a class="ncard ncard-%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s" data-topic="%s">'
         '<figure class="nthumb" style="--tint:%s">%s</figure>'
         '<div class="nbody">'
-        '<h3 class="ntitle">%s</h3>%s'
-        '<div class="nmeta"><span class="ntag">%s</span>%s'
+        '<h3 class="ntitle"%s>%s</h3>%s'
+        '<div class="nmeta"><span class="ntag">%s</span>%s%s'
         '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time>'
         "</div></div></a>"
     ) % (
@@ -598,9 +609,11 @@ def news_card_html(it, src_by_id, variant="grid"):
         esc(src.get("topic") or "tech"),
         esc(tint),
         thumb,
+        ttl_attr,
         esc(it.get("title", "")),
         exc,
         esc(name),
+        mt_html,
         by,
         esc(iso),
         ts,
@@ -618,11 +631,33 @@ ZH_ALT_PAIRS = (
 
 
 def edition_item(it, eid):
-    """按版本给出要显示的条目：中文条目在简体版统一用简体文本、繁體版统一用繁體文本；
-    文字取自 news.py 预先存好的另一份（_alt），非中文条目原样返回。"""
-    script = zh_conv.script_of(it.get("lang") or "zh")
-    if not script or eid not in ZH_EDITIONS:
+    """按版本给出要显示的条目：
+    · 中文条目：简体版统一用简体文本、繁體版统一用繁體文本（另一份文字存在 title_alt 等）；
+    · 外语条目（PLAN-A-TR-V1）：简体版 / 繁體版用抓取时机翻好的中文（title_zh / excerpt_zh，
+      繁體版再转成繁體字），并标 mt 让卡片显示「机器翻译」；没译文的（还没轮到 / 没网）原样返回原文。"""
+    if eid not in ZH_EDITIONS:
         return it
+    script = zh_conv.script_of(it.get("lang") or "zh")
+    if not script:
+        t = it.get("title_zh")
+        if not t:
+            return it
+        out = dict(it)
+        out["title"] = t
+        out["title_orig"] = it.get("title") or ""
+        ex = it.get("excerpt_zh") or ""
+        if ex:
+            out["excerpt"] = ex
+            out["summary"] = ex
+        out["mt"] = True
+        out["mt_label"] = "機器翻譯" if eid == "zh-hant" else "机器翻译"
+        if eid == "zh-hant":
+            out["title"] = zh_conv.convert(out["title"], "zh-hant")
+            if out.get("excerpt"):
+                out["excerpt"] = zh_conv.convert(out["excerpt"], "zh-hant")
+            if out.get("summary"):
+                out["summary"] = zh_conv.convert(out["summary"], "zh-hant")
+        return out
     want = "hant" if eid == "zh-hant" else "hans"
     if want == script:
         return it
@@ -863,16 +898,15 @@ def main():
         by_lang.setdefault(it.get("lang") or "zh", []).append(it)
     # ZH-MERGE-CONVERT-V1：全部中文源（大陆简体 + 台港繁体）合成一批，简体版 / 繁體版共用；
     # 选哪个版本，就把标题和摘要转成哪种文字显示（不改原文内容，只换字）。
-    zh_all = sorted(
-        [it for it in news_items if (it.get("lang") or "").startswith("zh")],
-        key=lambda x: x.get("ts", 0),
-        reverse=True,
-    )
+    # PLAN-A-TR-V1：中文两个版本现在收全部新闻（中文原文 + 外语机翻成中文），按时间倒序；
+    # 还没翻到的外语条目原样显示原文；其它外语版本不受影响。
+    all_sorted = sorted(news_items, key=lambda x: x.get("ts", 0), reverse=True)
+    zh_panel_limit = 480  # 中文版最多渲染多少条（控制 index.html 体积；更早的仍在归档 / 各自外语版里）
 
     def panel_items(ed):
         eid = ed.get("id")
         if eid in ZH_EDITIONS:
-            return [edition_item(it, eid) for it in zh_all]
+            return [edition_item(it, eid) for it in all_sorted[:zh_panel_limit]]
         return by_lang.get(eid, [])
 
     active_editions = [ed for ed in editions if panel_items(ed)]
