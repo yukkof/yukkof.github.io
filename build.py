@@ -584,9 +584,10 @@ def news_card_html(it, src_by_id, variant="grid"):
     ttl_attr = ""
     if it.get("video"):
         thumb += '<span class="nvid" aria-hidden="true">▶</span>'
-    # TTS-1225：每条卡片左下角一个「朗读这条」按钮（Web Speech API，浏览器自带、免费）；
-    # 点按钮不会打开文章链接（由 site.js 拦截冒泡）；朗读文本 = 标题 + 短摘要（data-exc）。
-    thumb += (
+    # TTS-1225 / TTS-META-1225：每张卡片「来源 · 时间」右手边一个「朗读这条」小喇叭
+    # （用户 12-25 晚改：从缩略图左下角挪到时间右边）；
+    # 点它不会打开文章链接（由 site.js 拦截冒泡）；朗读文本 = 标题 + 短摘要（data-exc）。
+    spk = (
         '<span class="nspk" role="button" tabindex="0" aria-label="朗读这条新闻" title="朗读这条新闻">'
         '<svg class="spk-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -605,7 +606,7 @@ def news_card_html(it, src_by_id, variant="grid"):
         '<div class="nbody">'
         '<h3 class="ntitle"%s>%s</h3>%s'
         '<div class="nmeta"><span class="ntag">%s</span>%s%s'
-        '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time>'
+        '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time>%s'
         "</div></div></a>"
     ) % (
         variant,
@@ -625,6 +626,7 @@ def news_card_html(it, src_by_id, variant="grid"):
         ts,
         esc(date_text),
         esc(date_text),
+        spk,
     )
 
 
@@ -855,7 +857,12 @@ def main():
     try:
         import news as news_mod
         sources = news_mod.load_sources()
-        news_data = news_mod.refresh()
+        if os.environ.get("YUKKOF_NO_REFRESH") == "1":
+            # 只重排页面、不联网抓新闻（改模板 / 样式时用：YUKKOF_NO_REFRESH=1 python build.py）
+            with open(os.path.join(BASE, "data", "news.json"), "r", encoding="utf-8") as f:
+                news_data = json.load(f)
+        else:
+            news_data = news_mod.refresh()
     except Exception as e:
         print("[提示] 新闻更新失败，改用本地缓存：%s" % e)
         try:

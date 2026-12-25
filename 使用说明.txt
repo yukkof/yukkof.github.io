@@ -613,3 +613,34 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
         2 列网格、两行截断介绍、底部说明）。
   · 说明：克隆块里是同一个「我的软件」列表（6 个 App），不是额外广告；朗读只读 .ncard 卡片，
     广告块不参与朗读顺序。
+
+
+【2026-12-25 第三十次：喇叭挪到时间右边；播放条加「声音 / 语速」；在线语音优先（TTS-META-1225）】
+  · 每条新闻的朗读小喇叭：
+      - 不再压在缩略图左下角，改到「来源 · 时间」那一行的最右边（时间后面紧跟一个小圆喇叭）；
+      - 没在播时是浅灰描边小圆（悬停变黑）；正在读变成黑底白暂停图标；
+      - 点它仍然只读这一条，不打开原文链接；手机上小圆略放大到 24px 好点。
+  · 单条模式与上一条 / 下一条：
+      - 点某条的喇叭 = 单条模式：读完这一条自动停住（状态显示「已读完」，主按钮变「重听」），
+        但播放条留着；这时点上一条 / 下一条可以手动顺着当前筛选列表一条条往下读；
+      - 标题旁「朗读新闻」总按钮 = 连读模式：读完一条 1 秒多自动接下一条，直到列表末尾或手动停止。
+  · 底部播放条新增一行两个下拉：
+      - 「声音」：列出系统 / 浏览器自带语音里当前语种的语音（在线语音排前面，标「· 在线」；
+        本地语音标「· 本地」），第一项「自动（跟随系统）」；选了会记住（localStorage ttsVoice）；
+      - 「语速」：0.75× / 1× / 1.25× / 1.5× / 1.75× / 2×，选了会记住（localStorage ttsRate）；
+      - 正在读的时候改语速或换声音，会从当前这一句开头用新参数重读，不用从头再来；
+      - 播放条变高了一点，所以底部的留白（body.home.tts-open padding-bottom）跟着加到 122px（手机 142px）。
+  · 在线 TTS 优先（用户要求：在线音色明显好，再退本地）：
+      - 自动选语音的顺序改为：同语种「在线」语音（Edge 的 Online Natural / Chrome 的 Google 语音之类，
+        localService === false）→ 同语种本地语音 → 同语种其它区域 → 无；
+      - 声音下拉里在线语音也排在最前面；首选语音按语种精确匹配（zh-TW 版本优先台港语音）；
+      - 浏览器没有在线语音（如普通 Chrome 只给了本地 SAPI 语音）时照旧用本地，离线也能读，仍然完全免费。
+  · 实现位置：
+      - build.py：news_card_html 里把 .nspk 从缩略图挪到 nmeta 的 </time> 之后；新增环境变量
+        YUKKOF_NO_REFRESH=1 可只重排页面不联网抓新闻（改模板 / 样式时用）；
+      - assets/site.js：prefRate / prefVoice / RATES / voiceOnline / voiceList / fillVoiceSel /
+        refreshOptLabels / reapplyLive / finishSingle；pickVoice 改为在线优先；
+        ended 状态（已读完 / 重听）；单条模式用当前列表 + 当前索引，上一条 / 下一条可手动走；
+        各语种 I18N 增加 ttsDone / ttsReplay / ttsVoice / ttsRate / ttsVoiceAuto / ttsOnline / ttsLocal；
+      - assets/site.css：.nspk 改为元信息行小圆按钮；末尾 TTS-META-1225 样式块（.tts-opts / .tts-opt /
+        .tts-sel / .tts-voice / .tts-rate，含 RTL 与手机适配）。

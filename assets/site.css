@@ -5413,47 +5413,44 @@ body.home .ncard-lead .ntag { font-size: 12.5px; }
   display: block;
 }
 
-/* 卡片左下角单独朗读按钮 */
+/* 卡片「来源 · 时间」右手边的单独朗读小喇叭（12-25 晚从缩略图上挪到元信息行） */
 .nspk {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  z-index: 3;
-  width: 28px;
-  height: 28px;
-  display: grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-inline-start: -3px;
+  display: inline-grid;
   place-items: center;
+  border: 1px solid var(--border);
   border-radius: 50%;
-  background: rgba(10, 9, 12, 0.72);
-  color: #fff;
+  background: transparent;
+  color: var(--fg-3);
   cursor: pointer;
-  opacity: 0.92;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  transition: background 0.16s var(--ease), opacity 0.16s var(--ease), transform 0.16s var(--ease);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
 }
 
 .nspk:hover,
 .nspk:focus-visible {
-  background: rgba(10, 9, 12, 0.94);
-  opacity: 1;
+  color: var(--fg);
+  border-color: var(--fg);
+  background: var(--surface-2);
   outline: none;
 }
 
 .nspk:focus-visible {
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(10, 9, 12, 0.8);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
 }
 
 .nspk svg {
-  width: 15px;
-  height: 15px;
+  width: 12px;
+  height: 12px;
   display: block;
 }
 
 .nspk.is-playing {
-  background: #fff;
-  color: #111;
-  opacity: 1;
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
 }
 
 .nspk.is-playing .spk-i {
@@ -5795,5 +5792,110 @@ body.home.tts-open {
     font-size: 10.5px;
     line-height: 1.5;
     color: var(--fg-3);
+  }
+}
+
+
+/* ============================================================
+   TTS-META-1225（用户 12-25 晚）：
+   · 每条新闻的喇叭挪到「来源 · 时间」右手边（.nspk，小圆图标，不再是缩略图上压着的黑圆）
+   · 底部播放条加「声音」「语速」两个下拉：声音选系统/浏览器自带语音，语速 0.75×～2×
+   ============================================================ */
+.tts-opts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 4px;
+  padding-top: 2px;
+}
+
+.tts-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.tts-opt-k {
+  flex: none;
+}
+
+.tts-sel {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 24px;
+  max-width: 170px;
+  padding: 0 21px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%239aa4b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 9l7 7 7-7'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  background-size: 9px 9px;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+
+.tts-sel:hover {
+  border-color: var(--border-strong);
+}
+
+.tts-sel:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
+
+[dir="rtl"] .tts-sel {
+  padding: 0 8px 0 21px;
+  background-position: left 7px center;
+}
+
+.tts-voice {
+  max-width: 190px;
+}
+
+.tts-rate {
+  padding-right: 20px;
+}
+
+body.home.tts-open {
+  padding-bottom: 122px;
+}
+
+/* 手机：小喇叭缩一点，播放条底边距再留高一点（多了一行下拉） */
+@media (max-width: 600px) {
+  .nspk {
+    width: 24px;
+    height: 24px;
+  }
+  .nspk svg {
+    width: 13px;
+    height: 13px;
+  }
+  .nspk.is-playing {
+    width: 24px;
+    height: 24px;
+  }
+  .tts-voice {
+    max-width: 108px;
+  }
+  .tts-sel {
+    height: 26px;
+    font-size: 11.5px;
+  }
+  body.home.tts-open {
+    padding-bottom: 142px;
   }
 }
