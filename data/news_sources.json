@@ -95,7 +95,7 @@
       "tint": "#0ea5e9",
       "feed": "https://www.tmtpost.com/rss.xml",
       "lang": "zh-hans",
-      "limit": 12,
+      "limit": 16,
       "topic": "tech"
     },
     {
@@ -796,7 +796,7 @@
       "feed": "https://news.ltn.com.tw/rss/all.xml",
       "lang": "zh-hant",
       "topic": "society",
-      "limit": 8
+      "limit": 18
     },
     {
       "id": "moneyudn",

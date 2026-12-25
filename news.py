@@ -174,6 +174,29 @@ def _optimize_image(url):
     return url
 
 
+def _is_placeholder_img(url):
+    """站点级的占位图 / 默认分享图：不是文章配图，一律当没图（PLACEHOLDER-IMG-1225）。
+    · 自由時報：没图的文章 RSS 和 og:image 都给站台 logo / 栏目默认图
+      （…/assets/images/all/250_ltn.png、1200_ent.png、cache.ltn.com.tw/images/…）；
+    · 钛媒体：RSS 给无图文章统一配二维码推广图（…/images/2023/tkrss/…），
+      文章页 og:image 是固定 og_image.png。"""
+    if not url:
+        return False
+    try:
+        p = urllib.parse.urlparse(url)
+    except Exception:
+        return False
+    host = (p.hostname or "").lower()
+    path = (p.path or "").lower()
+    if host.endswith("ltn.com.tw"):
+        if "/assets/images/" in path or host.startswith("cache.ltn.com.tw"):
+            return True
+    if host.endswith("tmtpost.com"):
+        if "/tkrss/" in path or "/nuxtpic/" in path:
+            return True
+    return False
+
+
 def _clean_image_url(raw):
     u = html.unescape(str(raw or "")).strip().strip("\"'")
     if not u or u.startswith("data:"):
@@ -185,7 +208,7 @@ def _clean_image_url(raw):
     if not u.startswith("https://"):
         return ""
     u = u.replace(" ", "%20")
-    if _is_junk_img(u):
+    if _is_junk_img(u) or _is_placeholder_img(u):
         return ""
     return _optimize_image(u)
 
@@ -258,7 +281,9 @@ def _extract_page_image(html_text, base_url):
             if val and not og:
                 og = val
     if og:
-        return _clean_image_url(urllib.parse.urljoin(base_url, og))
+        cleaned = _clean_image_url(urllib.parse.urljoin(base_url, og))
+        if cleaned:
+            return cleaned
     for tag in re.findall(r"<link\b[^>]*>", head):
         a = _attrs(tag)
         if (a.get("rel") or "").lower() == "image_src" and a.get("href"):
@@ -295,7 +320,7 @@ _IMG_OK_LOCK = threading.Lock()
 
 def _image_ok(url):
     """真去把图片地址开个头：不是 200/206、Content-Type 不是 image/*、或者小得离谱的，一律当没图。"""
-    if not url or not url.startswith("http"):
+    if not url or not url.startswith("http") or _is_placeholder_img(url):
         return False
     with _IMG_OK_LOCK:
         if url in _IMG_OK_MEMO:
@@ -839,6 +864,8 @@ def refresh(verbose=True):
                     it.pop(_ak, None)  # 文字方向变了，旧译文作废，下面重算
             it["lang"] = new_lang
         ensure_alt(it)  # ZH-MERGE-CONVERT-V1
+    # PLACEHOLDER-IMG-1225：站台占位图（自由時報 logo / 钛媒体二维码推广图）当没图，旧缓存里的直接剔掉
+    deduped = [it for it in deduped if not _is_placeholder_img(it.get("image") or "")]
     # 历史池（归档用，保留一年）：上次首页上的 + 上次归档的，按 1 年窗口去重（不受首页 14 天窗口限制）  /* ARCHIVE-SHARD-V2 */
     arch_cutoff = int((datetime.now(TZ_CN) - timedelta(days=ARCHIVE_DAYS)).timestamp())
 
@@ -902,6 +929,8 @@ def refresh(verbose=True):
             continue
         if not isinstance(it.get("image"), str) or not it.get("image").startswith("http"):
             continue  # 没图的不要，归档也不要
+        if _is_placeholder_img(it.get("image") or ""):
+            continue  # PLACEHOLDER-IMG-1225：占位图也不进归档
         if int(it.get("ts") or 0) < arch_cutoff:
             continue
         if it.get("source") in src_lang:
@@ -918,7 +947,10 @@ def refresh(verbose=True):
 
     # 清理机制 2：只保留还在用的配图缓存，别越滚越大
     keep_urls = set(it.get("url") for it in items) | set(it.get("url") for it in arch)
-    img_cache = dict((u, v) for u, v in img_cache.items() if u in keep_urls and v)
+    img_cache = dict(
+        (u, v) for u, v in img_cache.items()
+        if u in keep_urls and v and not _is_placeholder_img(v)
+    )
     if len(img_cache) > IMG_CACHE_MAX:
         img_cache = dict(list(img_cache.items())[-IMG_CACHE_MAX:])
 
