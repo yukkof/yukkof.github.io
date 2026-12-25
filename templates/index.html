@@ -44,17 +44,6 @@
 
   <div class="home-main">
 
-    <!-- 左边：科技新闻（Engadget 式：头条大图 + 4 条副稿 + 最新报道三列流） -->
-    <section class="news home-news" id="news">
-      <div class="news-head">
-        <h2 class="sec-title" data-i18n="newsTitle">科技新鲜事</h2>
-        <div class="chips" id="news-chips" role="group">{{NEWS_CHIPS}}</div>
-      </div>
-      {{NEWS_PANELS}}
-      <p class="news-note" data-i18n="note">新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。</p>
-      <p class="news-note news-src-link"><a href="{{ASSETS}}sources.html" data-i18n="sourcesLink">查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →</a></p>
-    </section>
-
     <!-- 右边：上半块是网页版登录（独立边框卡片）；下半块是我的软件（原生 App 列表），两块明确隔开 -->
     <aside class="home-side" id="library">
       <section class="side-box side-web" id="web-login" aria-labelledby="side-web-title">
@@ -74,6 +63,18 @@
         <p class="side-note" data-i18n="sideNote">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情。</p>
       </section>
     </aside>
+
+    <!-- 左边：新闻（Engadget 式：头条大图 + 4 条副稿 + 最新报道满宽 4 列）；aside 放在前面是为了桌面端 float 让卡片绕过右栏 -->
+    <section class="news home-news" id="news">
+      <div class="news-head">
+        <h2 class="sec-title" data-i18n="newsTitle">科技新鲜事</h2>
+        <div class="chips" id="news-chips" role="group">{{NEWS_CHIPS}}</div>
+      </div>
+      {{NEWS_PANELS}}
+      <p class="news-note" data-i18n="note">新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。</p>
+      <p class="news-note news-src-link"><a href="{{ASSETS}}sources.html" data-i18n="sourcesLink">查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →</a></p>
+    </section>
+
 
   </div>
 

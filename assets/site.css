@@ -5168,61 +5168,68 @@ body.home .sapp-nm-short { display: none; }
   body.home .side-news { display: none !important; }
 }
 
+
 /* ============================================================
-   NEWS-4COL-FULL-1225（用户澄清版）
-   · 不要右栏「更多快讯」模块；要新闻本身从 3 列改成 4 列，并铺满整页宽度
-   · 右栏（网页版登录 + 我的软件）只在右上占第 4 列的位置；
-     下面「最新报道」4 列横跨整页，第 4 列正好落在软件下面，样式和左边 3 列完全一致
+   NEWS-4COL-WRAP-1225（满宽 4 列 + 绕过右栏的绕排版）
+   · 4 等宽列：卡片宽 = 右栏宽 = (100% - 60px) / 4，列距 20px
+   · 右栏 float:right，占右上 1 列；新闻标题/头条/最新报道/卡片全部自动绕过右栏：
+       - 默认：头条 + 副稿在右栏左边 3 列；「最新报道」在右栏结束后横跨 4 列
+       - 筛选后没有头条可显示时：最新报道和卡片立刻填到右栏左边的空白里，
+         先按 3 列排，滚过右栏底部后自动变回 4 列，不再出现一大块空白
+   · 卡片用 inline-block 排（grid 容器不会绕 float）；手机上（<=900px）仍用原布局
    ============================================================ */
 @media (min-width: 901px) {
   body.home .home-main {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 20px;
-    row-gap: 0;
-    align-items: start;
+    display: block;
   }
 
-  body.home .home-news { display: contents; }
-
-  body.home .home-news > .news-head {
-    grid-column: 1 / 4;
-    grid-row: 1;
-  }
-
+  /* 右栏：右上角 float，宽度正好 1 列 */
   body.home .home-side {
-    grid-column: 4;
-    grid-row: 1 / span 2;
-    align-self: start;
+    float: right;
+    width: calc((100% - 60px) / 4);
+    margin: 0;
     min-width: 0;
   }
 
+  body.home .home-news {
+    display: block;
+    min-width: 0;
+  }
+
+  /* 标题行、头条区、最新报道标题：都是独立块，自动避开 float（只占左边 3 列） */
+  body.home .home-news > .news-head {
+    display: flex;
+  }
   body.home .ed[hidden] { display: none !important; }
-  body.home .ed:not([hidden]) { display: contents; }
+  body.home .ed:not([hidden]) { display: block; }
+  body.home .ed-lead { display: grid; }
+  body.home .ed-latest { display: flow-root; }
 
-  body.home .ed-lead {
-    grid-column: 1 / 4;
-    grid-row: 2;
-  }
-
-  body.home .ed-latest {
-    grid-column: 1 / -1;
-    grid-row: 3;
-  }
-
+  /* 最新报道卡片：inline-block 绕排（右边 -20px 吃掉最后一张的列距） */
   body.home .ed-grid {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px 20px;
+    display: block;
+    margin-right: -20px;
+    font-size: 0;
+    line-height: 0;
   }
+  body.home .ed-grid .ncard {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(25% - 20px);
+    margin: 0 20px 28px 0;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+  body.home .ed-grid .ncard[hidden] { display: none !important; }
+  body.home .ed-grid .ntitle { font-size: 15px; }
 
   body.home .ed-more-wrap {
-    grid-column: 1 / -1;
-    grid-row: 5;
+    clear: both;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
   }
-
-  body.home .news-note {
-    grid-column: 1 / -1;
-  }
+  body.home .ed-more-wrap[hidden] { display: none !important; }
+  body.home .news-note { clear: both; }
 }
