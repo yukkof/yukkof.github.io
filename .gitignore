@@ -8,3 +8,5 @@ Thumbs.db
 .aliyun_cookie.json
 *.cookie
 _shots/
+data/generated_apps.json
+*.tmp

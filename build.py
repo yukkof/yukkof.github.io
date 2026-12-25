@@ -301,7 +301,7 @@ def card_html(app, featured=False):
     tagline = app.get("tagline", "")
     tagline_en = app.get("taglineEn") or tagline
     return (
-        '<a class="card%s" href="{{ASSETS}}apps/%s/index.html" '
+        '<a class="card%s" href="apps/%s/index.html" '
         'data-platforms="%s" data-text="%s" data-text-en="%s">%s'
         '<div class="card-top">%s'
         '<div><h3 data-zh="%s" data-en="%s">%s</h3>'
@@ -324,6 +324,114 @@ def card_html(app, featured=False):
         pills_html(app, with_version=False),
         ARROW_ICON,
     )
+
+
+# ---------------- 科技新闻 ----------------
+
+def news_cards_html(news_data, src_by_id):
+    from datetime import datetime, timedelta, timezone
+
+    items = news_data.get("items") or []
+    if not items:
+        return (
+            '<div class="news-empty" data-zh="新闻暂时没抓到，稍后再来看看。" '
+            'data-en="News could not be loaded right now — check back soon.">'
+            "新闻暂时没抓到，稍后再来看看。</div>"
+        )
+    tz = timezone(timedelta(hours=8))
+    out = []
+    for it in items:
+        ts = int(it.get("ts") or 0)
+        if not ts:
+            continue
+        src = src_by_id.get(it.get("source"), {})
+        tint = src.get("tint") or "#5b6472"
+        short = src.get("short") or (it.get("sourceName") or "?")[:2]
+        name = src.get("name") or it.get("sourceName") or ""
+        dt = datetime.fromtimestamp(ts, tz)
+        date_text = dt.strftime("%m-%d %H:%M")
+        iso = dt.isoformat()
+        summary = (it.get("summary") or "").strip()
+        excerpt = '<p class="news-excerpt">%s</p>' % esc(summary) if summary else ""
+        item_html = (
+            '<a class="news-item" href="%s" target="_blank" rel="noopener nofollow" '
+            'data-source="%s" data-ts="%d">'
+            '<span class="news-src" style="--tint:%s" aria-hidden="true">%s</span>'
+            '<span class="news-body">'
+            '<h3 class="news-title">%s</h3>%s'
+            '<span class="news-meta"><span class="news-source">%s</span>'
+            '<span class="news-sep">·</span>'
+            '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time></span>'
+            "</span>"
+            '<span class="news-arrow" aria-hidden="true">'
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M7 17L17 7M9 7h8v8"/></svg></span>'
+            "</a>"
+        ) % (
+            esc(it.get("url", "#")),
+            esc(it.get("source", "")),
+            ts,
+            esc(tint),
+            esc(short),
+            esc(it.get("title", "")),
+            excerpt,
+            esc(name),
+            esc(iso),
+            ts,
+            esc(date_text),
+            esc(date_text),
+        )
+        out.append(item_html)
+    return "".join(out)
+
+
+def news_chips_html(sources, items):
+    present = set(it.get("source") for it in items)
+    chips = [
+        '<button class="chip" type="button" data-source="all" aria-pressed="true" '
+        'data-zh="全部" data-en="All">全部</button>'
+    ]
+    for s in sources:
+        if s["id"] not in present:
+            continue
+        chips.append(
+            '<button class="chip" type="button" data-source="%s" aria-pressed="false">%s</button>'
+            % (esc(s["id"]), esc(s.get("name", s["id"])))
+        )
+    return "".join(chips), len([s for s in sources if s["id"] in present])
+
+
+# ---------------- 导航与页脚链接 ----------------
+
+def nav_links_html(home, assets, github, email):
+    links = (
+        '<a href="%s#news" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
+        '<a href="%s#library" data-zh="我的软件" data-en="Apps">我的软件</a>'
+        '<a href="%spotato/" data-zh="一件清单" data-en="One">一件清单</a>'
+        '<a href="%spricing.html" data-zh="定价" data-en="Pricing">定价</a>'
+    ) % (home, home, assets, assets)
+    if github:
+        links += '<a href="%s" target="_blank" rel="noopener">GitHub</a>' % esc(github)
+    if email:
+        links += '<a href="mailto:%s" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
+    return links
+
+
+def footer_links_html(home, assets, github, email):
+    links = (
+        '<a href="%s#news" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
+        '<a href="%s#library" data-zh="我的软件" data-en="Apps">我的软件</a>'
+        '<a href="%spotato/" data-zh="一件清单" data-en="One">一件清单</a>'
+        '<a href="%spricing.html" data-zh="定价" data-en="Pricing">定价</a>'
+        '<a href="%sterms.html" data-zh="服务条款" data-en="Terms">服务条款</a>'
+        '<a href="%sprivacy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a>'
+    ) % (home, home, assets, assets, assets, assets)
+    if github:
+        links += '<a href="%s" target="_blank" rel="noopener">GitHub</a>' % esc(github)
+    if email:
+        links += '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
+    return links
 
 
 def read(path):
@@ -354,6 +462,33 @@ def main():
     apps = [a for a in data.get("apps", []) if a.get("slug")]
     year = datetime.now().year
 
+    # ---- 科技新闻：只读各家公开 RSS，失败自动退回本地缓存 ----
+    sources = []
+    news_data = {"updatedAt": "", "items": []}
+    try:
+        import news as news_mod
+        sources = news_mod.load_sources()
+        news_data = news_mod.refresh()
+    except Exception as e:
+        print("[提示] 新闻更新失败，改用本地缓存：%s" % e)
+        try:
+            with open(os.path.join(BASE, "data", "news.json"), "r", encoding="utf-8") as f:
+                news_data = json.load(f)
+        except Exception:
+            pass
+        try:
+            with open(os.path.join(BASE, "data", "news_sources.json"), "r", encoding="utf-8") as f:
+                sources = json.load(f).get("sources", [])
+        except Exception:
+            sources = []
+
+    src_by_id = dict((s["id"], s) for s in sources)
+    news_items = news_data.get("items") or []
+    news_chips, source_count = news_chips_html(sources, news_items)
+    news_cards = news_cards_html(news_data, src_by_id)
+    updated_raw = (news_data.get("updatedAt") or "").strip()
+    news_updated = updated_raw[5:16] if len(updated_raw) >= 16 else (updated_raw or "—")
+
     index_tpl = read(os.path.join(TPL, "index.html"))
     app_tpl = read(os.path.join(TPL, "app.html"))
 
@@ -364,10 +499,10 @@ def main():
                 platforms.append(p)
     platforms.sort()
 
-    chips = ['<button class="chip" data-platform="all" aria-pressed="true" data-zh="全部" data-en="All">全部</button>']
+    chips = ['<button class="chip" type="button" data-platform="all" aria-pressed="true" data-zh="全部" data-en="All">全部</button>']
     for p in platforms:
         chips.append(
-            '<button class="chip" data-platform="%s" aria-pressed="false" data-zh="%s" data-en="%s">%s</button>'
+            '<button class="chip" type="button" data-platform="%s" aria-pressed="false" data-zh="%s" data-en="%s">%s</button>'
             % (esc(p), esc(p), esc(p), esc(p))
         )
 
@@ -380,22 +515,15 @@ def main():
     github = (site.get("github") or "").strip()
     email = (site.get("email") or "").strip()
 
-    nav_links = (
-        '<a href="{{ASSETS}}potato/" data-zh="土豆待办" data-en="Potato Todo">土豆待办</a>'
-        '<a href="{{ASSETS}}pricing.html" data-zh="定价" data-en="Pricing">定价</a>'
-    )
-    footer_links = (
-        '<a href="{{ASSETS}}potato/" data-zh="土豆待办" data-en="Potato Todo">土豆待办</a>'
-        '<a href="{{ASSETS}}pricing.html" data-zh="定价" data-en="Pricing">定价</a>'
-        '<a href="{{ASSETS}}terms.html" data-zh="服务条款" data-en="Terms">服务条款</a>'
-        '<a href="{{ASSETS}}privacy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a>'
-    )
-    if github:
-        nav_links += '<a href="%s" target="_blank" rel="noopener">GitHub</a>' % esc(github)
-        footer_links += '<a href="%s" target="_blank" rel="noopener">GitHub</a>' % esc(github)
-    if email:
-        nav_links += '<a href="mailto:%s" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
-        footer_links += '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
+    def split_tag(text):
+        for sep in ("，", ", "):
+            if sep in text:
+                a, b = text.split(sep, 1)
+                return a + ("，" if sep == "，" else ","), b.strip()
+        return text, ""
+
+    t1, t2 = split_tag(site.get("tagline", ""))
+    t1e, t2e = split_tag(site.get("taglineEn", "") or site.get("tagline", ""))
 
     common = {
         "SITE_NAME": esc(site.get("name", "我的软件")),
@@ -403,6 +531,10 @@ def main():
         "BRAND_LETTER": esc(site.get("brandLetter", "S")),
         "TAGLINE": esc(site.get("tagline", "")),
         "TAGLINE_EN": esc(site.get("taglineEn", "") or site.get("tagline", "")),
+        "TAGLINE_1": esc(t1),
+        "TAGLINE_2": esc(t2),
+        "TAGLINE_1_EN": esc(t1e),
+        "TAGLINE_2_EN": esc(t2e),
         "INTRO": esc(site.get("intro", "")),
         "INTRO_EN": esc(site.get("introEn", "") or site.get("intro", "")),
         "COPYRIGHT": esc(site.get("copyright", "")),
@@ -412,17 +544,21 @@ def main():
         "YEAR": year,
         "APP_COUNT": len(apps),
         "PLATFORM_COUNT": len(platforms),
-        "NAV_LINKS": nav_links,
-        "FOOTER_LINKS": footer_links,
+        "SOURCE_COUNT": source_count,
     }
 
     index_html = render(
         index_tpl,
         dict(
             common,
+            ASSETS="",
+            NAV_LINKS=nav_links_html("", "", github, email),
+            FOOTER_LINKS=footer_links_html("", "", github, email),
             CHIPS="".join(chips),
             CARDS=cards.replace("{{ASSETS}}", ""),
-            ASSETS="",
+            NEWS_CHIPS=news_chips,
+            NEWS_CARDS=news_cards,
+            NEWS_UPDATED=esc(news_updated),
         ),
     )
     write(os.path.join(BASE, "index.html"), index_html)
@@ -433,7 +569,15 @@ def main():
         tpl_path = os.path.join(TPL, name + ".html")
         if not os.path.exists(tpl_path):
             continue
-        doc = render(read(tpl_path), dict(common, ASSETS=""))
+        doc = render(
+            read(tpl_path),
+            dict(
+                common,
+                ASSETS="",
+                NAV_LINKS=nav_links_html("index.html", "", github, email),
+                FOOTER_LINKS=footer_links_html("index.html", "", github, email),
+            ),
+        )
         write(os.path.join(BASE, name + ".html"), doc)
         doc_pages.append(name + ".html")
 
@@ -443,6 +587,8 @@ def main():
             dict(
                 common,
                 ASSETS="{{ASSETS}}",
+                NAV_LINKS=nav_links_html("{{ASSETS}}index.html", "{{ASSETS}}", github, email),
+                FOOTER_LINKS=footer_links_html("{{ASSETS}}index.html", "{{ASSETS}}", github, email),
                 NAME=esc(a.get("name", "")),
                 NAME_EN=esc(a.get("nameEn", "") or a.get("name", "")),
                 APP_TAGLINE=esc(a.get("tagline", "")),
@@ -462,16 +608,30 @@ def main():
         body = body.replace("{{NAME}}", esc(a.get("name", "")))
         write(os.path.join(BASE, "apps", a["slug"], "index.html"), body)
 
-    # 清掉已经不存在的软件目录
+    # 只清掉以前由本脚本生成、现在已不在 apps.json 里的软件目录；
+    # 手工放的目录（例如 apps/quote-tool）不动。
+    state_path = os.path.join(BASE, "data", "generated_apps.json")
+    try:
+        with open(state_path, "r", encoding="utf-8") as f:
+            prev_generated = json.load(f)
+        if not isinstance(prev_generated, list):
+            prev_generated = []
+    except Exception:
+        prev_generated = []
+    keep = set(a["slug"] for a in apps)
     apps_dir = os.path.join(BASE, "apps")
     if os.path.isdir(apps_dir):
-        keep = set(a["slug"] for a in apps)
         for d in os.listdir(apps_dir):
             full = os.path.join(apps_dir, d)
-            if os.path.isdir(full) and d not in keep:
+            if os.path.isdir(full) and d in prev_generated and d not in keep:
                 shutil.rmtree(full, ignore_errors=True)
+    try:
+        write(state_path, json.dumps(sorted(keep), ensure_ascii=False, indent=2))
+    except Exception:
+        pass
 
-    print("生成完成：%d 个软件页面 + 1 个首页" % len(apps))
+    print("生成完成：%d 个软件页面 + 1 个首页；新闻 %d 条（%d 个来源，更新于 %s）" % (
+        len(apps), len(news_items), source_count, news_updated))
     if doc_pages:
         print("文档页：" + "、".join(doc_pages))
     print("首页：%s" % os.path.join(BASE, "index.html"))

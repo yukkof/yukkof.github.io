@@ -36,20 +36,55 @@
   <section class="hero">
     <span class="hero-eyebrow">
       <span class="dot"></span>
-      <span data-i18n="eyebrow" data-count="{{APP_COUNT}}">{{APP_COUNT}} 个作品 · 持续更新</span>
+      <span data-i18n="eyebrow" data-count="{{APP_COUNT}}" data-count2="{{SOURCE_COUNT}}">{{APP_COUNT}} 个作品 · {{SOURCE_COUNT}} 个新闻源 · 持续更新</span>
     </span>
-    <h1 data-zh="{{TAGLINE}}" data-en="{{TAGLINE_EN}}">{{TAGLINE}}</h1>
+    <h1><span data-zh="{{TAGLINE_1}}" data-en="{{TAGLINE_1_EN}}">{{TAGLINE_1}}</span><br class="hero-br"><span data-zh="{{TAGLINE_2}}" data-en="{{TAGLINE_2_EN}}">{{TAGLINE_2}}</span></h1>
     <p class="hero-sub" data-zh="{{INTRO}}" data-en="{{INTRO_EN}}">{{INTRO}}</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://todo.yukkof.com/"><span data-zh="打开一件清单" data-en="Open One">打开一件清单</span></a>
-      <a class="btn btn-ghost" href="#library" data-i18n="browse">浏览全部</a>
+      <a class="btn btn-primary" href="#news"><span data-zh="看科技新闻" data-en="Read tech news">看科技新闻</span></a>
+      <a class="btn btn-ghost" href="#library"><span data-zh="逛我的软件" data-en="Browse my apps">逛我的软件</span></a>
       <a class="btn btn-ghost" href="{{GITHUB}}" target="_blank" rel="noopener" data-i18n="onGithub">在 GitHub 上看</a>
     </div>
     <div class="hero-stats">
       <div><b>{{APP_COUNT}}</b><span data-i18n="statApps">个软件</span></div>
-      <div><b>{{PLATFORM_COUNT}}</b><span data-i18n="statPlatforms">个平台</span></div>
+      <div><b>{{SOURCE_COUNT}}</b><span data-i18n="statSources">个新闻源</span></div>
       <div><b>0</b><span data-i18n="statAds">个广告</span></div>
     </div>
+  </section>
+
+  <section class="news" id="news">
+    <div class="section-head">
+      <div>
+        <h2 class="sec-title" data-zh="科技新鲜事" data-en="Tech digest">科技新鲜事</h2>
+        <p class="section-sub" data-zh="从各家科技媒体的公开 RSS 里挑几条值得看的。只放标题和一句摘要，全文点进原站看。" data-en="A few worth-reading picks from public RSS feeds. Headline and one line of summary only — tap through for the full story.">从各家科技媒体的公开 RSS 里挑几条值得看的。只放标题和一句摘要，全文点进原站看。</p>
+      </div>
+      <span class="section-meta"><span class="live-dot"></span><span data-i18n="newsUpdated" data-time="{{NEWS_UPDATED}}">更新于 {{NEWS_UPDATED}}</span></span>
+    </div>
+    <div class="toolbar news-toolbar">
+      <div class="chips" id="news-chips">{{NEWS_CHIPS}}</div>
+    </div>
+    <div class="news-grid" id="news-grid">{{NEWS_CARDS}}</div>
+    <div class="news-more-wrap" id="news-more-wrap"><button class="btn btn-ghost" id="news-more" type="button">展开更多</button></div>
+    <p class="news-note" data-zh="新闻标题与摘要来自各媒体公开 RSS，版权归原作者及来源媒体所有；本站只做索引，全文请点标题前往原文。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。" data-en="Headlines and excerpts come from publicly available RSS feeds; copyright belongs to the original authors and publishers. This site only indexes them — tap a headline to read the full story at the source. Takedown requests: {{EMAIL}}.">新闻标题与摘要来自各媒体公开 RSS，版权归原作者及来源媒体所有；本站只做索引，全文请点标题前往原文。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。</p>
+  </section>
+
+  <section class="library" id="library">
+    <div class="section-head">
+      <div>
+        <h2 class="sec-title" data-zh="我的软件" data-en="My apps">我的软件</h2>
+        <p class="section-sub" data-zh="一次性买断，没有订阅、不用注册账号、不联网上传。点开看详情和购买入口。" data-en="One-time purchase. No subscription, no account, nothing uploaded. Tap an app for details and where to buy.">一次性买断，没有订阅、不用注册账号、不联网上传。点开看详情和购买入口。</p>
+      </div>
+      <span class="section-meta" data-i18n="worksCount" data-count="{{APP_COUNT}}">{{APP_COUNT}} 个作品</span>
+    </div>
+    <div class="toolbar">
+      <div class="chips">{{CHIPS}}</div>
+      <label class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="搜索软件" data-i18n-ph="searchPh">
+      </label>
+    </div>
+    <div class="grid" id="grid">{{CARDS}}</div>
+    <div class="empty" id="empty" style="display:none" data-i18n="empty">没有匹配的软件</div>
   </section>
 
   <section class="potato-band">
@@ -62,19 +97,6 @@
       </div>
       <a class="btn btn-primary pb-go" href="https://todo.yukkof.com/"><span data-zh="立即打开" data-en="Open now">立即打开</span></a>
     </div>
-  </section>
-
-  <section class="library" id="library">
-    <div class="toolbar">
-      <span class="toolbar-title" data-i18n="works">作品</span>
-      <div class="chips">{{CHIPS}}</div>
-      <label class="search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" autocomplete="off" placeholder="搜索软件" data-i18n-ph="searchPh">
-      </label>
-    </div>
-    <div class="grid" id="grid">{{CARDS}}</div>
-    <div class="empty" id="empty" style="display:none" data-i18n="empty">没有匹配的软件</div>
   </section>
 
 </main>

@@ -1,0 +1,77 @@
+{
+  "note": "只用各家媒体公开提供的 RSS 地址；页面只展示标题、来源、时间和一句短摘要，全文点链接回原站。想加/换来源，改这个文件后重新生成即可。",
+  "sources": [
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "short": "IT",
+      "tint": "#d9363e",
+      "feed": "https://www.ithome.com/rss/",
+      "lang": "zh",
+      "limit": 10
+    },
+    {
+      "id": "sspai",
+      "name": "少数派",
+      "short": "少",
+      "tint": "#c0392b",
+      "feed": "https://sspai.com/feed",
+      "lang": "zh",
+      "limit": 8
+    },
+    {
+      "id": "ifanr",
+      "name": "爱范儿",
+      "short": "范",
+      "tint": "#2563eb",
+      "feed": "https://www.ifanr.com/feed",
+      "lang": "zh",
+      "limit": 8
+    },
+    {
+      "id": "huxiu",
+      "name": "虎嗅",
+      "short": "虎",
+      "tint": "#b45309",
+      "feed": "https://www.huxiu.com/rss/0.xml",
+      "lang": "zh",
+      "limit": 8
+    },
+    {
+      "id": "verge",
+      "name": "The Verge",
+      "short": "V",
+      "tint": "#d9480f",
+      "feed": "https://www.theverge.com/rss/index.xml",
+      "lang": "en",
+      "limit": 8
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "short": "TC",
+      "tint": "#0f8f4d",
+      "feed": "https://techcrunch.com/feed/",
+      "lang": "en",
+      "limit": 8
+    },
+    {
+      "id": "ars",
+      "name": "Ars Technica",
+      "short": "Ars",
+      "tint": "#c2410c",
+      "feed": "https://feeds.arstechnica.com/arstechnica/index",
+      "lang": "en",
+      "limit": 8
+    },
+    {
+      "id": "hn",
+      "name": "Hacker News",
+      "short": "Y",
+      "tint": "#e8590c",
+      "feed": "https://news.ycombinator.com/rss",
+      "lang": "en",
+      "limit": 8
+    }
+  ]
+}
