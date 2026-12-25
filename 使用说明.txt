@@ -274,7 +274,7 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
 【首页的软件栏】
   · 右栏上块「网页版 · 直接登录」= 网页版直达（apps.json 里 "direct": true + "href"），
     新标签页直接打开，不生成详情页；顶栏「网页登录」分组也列着这 3 个。
-    现在 3 个：一件清单 https://todo.yukkof.com/ ；Curvora 网页版 https://curvora.yukkof.com/ ；
+    现在 3 个：一件清单 https://todo.yukkof.com/ ；Curvora 网页版 https://todo.yukkof.com/bm/web （原 curvora.yukkof.com 域名没解析，2026-12-25 第九轮改过来）；
     Arcuva 网页版 https://remote.yukkof.com/ 。
   · 右栏下块「我的软件」= 6 个原生 App，点进 apps/<slug>/index.html。
   · 2026-12-25 第六轮修正：右栏去掉了 position: sticky（之前整栏钉在顶栏下方，
@@ -290,3 +290,28 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   · favicon.svg = 青蓝→紫渐变圆角方块 + 白色等宽小写 y；
   · og.png = 白底：小字 TECH NEWS · SMALL APPS + 大字标 + 「科技新鲜事，和我的小软件」+ yukkof.com。
   归档目录：F://YUK//Software//02.YUK自已造的//0.我的网站门\yukkof.com 软件站\
+【右上角账号头像 · 一个账号免登录直达三个网页版】（2026-12-25 第九轮）
+  · 顶栏最右（主题按钮右边）是账号头像：未登录 = 细线人像圆钮，点开是登录卡。
+  · 登录卡两种方式：密码登录 / 验证码登录（邮箱 6 位码，没账号自动注册）。接口就是
+    一件清单那套 https://todo.yukkof.com/api/auth/*（同一张 users 表，一个账号四款软件通用）。
+  · 登录成功后头像变成渐变圆形 + 名字首字母 + 右下角绿点；点开是账号卡：
+    名字、邮箱、三个网页版「免登录直达」、账号中心、退出登录。
+  · 免登录直达：点顶栏网页登录图标 / 右栏网页版 / 账号卡里的行时，已登录就先调
+    POST /api/auth/sso/code 换一张一次性登录码（48 位 hex，3 分钟有效、只能用一次），
+    再以 ?oauth=<码> 打开对方网页版——三端本来就认这个参数（Google 登录同一条路），
+    所以三端前端没改一行。没登录就按原链接普通打开。
+  · 新标签页是先 window.open('about:blank') 再把 opener 置空后才跳的——不然一件清单
+    会把新标签当成 Google 登录弹窗，换完 token 自己关掉。
+  · 三个网页版地址在 data/apps.json 每条 direct 里：href（没登录时打开的地址）+ sso（已登录免登录跳转地址）：
+      一件清单      https://todo.yukkof.com/
+      Curvora 网页版 https://todo.yukkof.com/bm/web
+      Arcuva 网页版  href https://remote.yukkof.com/ ，sso https://remote.yukkof.com/app/
+  · 后端只在 一件清单 server.js 加了一条路由（SSO-V1，详见其《06_踩坑与修复记录》）：
+    POST /api/auth/sso/code（要 Bearer）→ {code, exp}。
+  · 弹层 10 语种（uAria / uTitle / … / uSigned 共 29 个键 ×10）；账号状态存在 localStorage
+    的 yk_token / yk_user；退出登录会调 /api/auth/logout 注销当前会话。
+  · 实测（2026-12-25）：线上登录 → 头像 Q；点三个入口分别在 8.6s / 1.2s / 0.5s 后免登录进到
+    一件清单主界面 / Curvora 书签 / Arcuva 我的电脑；退出后 localStorage 清空、头像回圆钮。
+    10 语种里 6 个 × 18 档宽度（320–1440）首页 0 溢出；news / 定价 / 条款 / 隐私 / 来源 /
+    软件详情 6 页 × 7 档宽度弹层都在视口内；登录卡开着时切语言：弹层不关、文案跟着换、
+    阿语 RTL 正常。
