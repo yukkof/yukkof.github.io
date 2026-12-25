@@ -176,6 +176,15 @@ def download_html(app):
             note = "从 GitHub Releases 下载，免费使用。"
             note_en = "Download from GitHub Releases. Free to use."
     elif kind == "store":
+        web = dl.get("web") or {}
+        if web.get("url"):
+            wlabel = web.get("label") or "打开网页版"
+            wlabel_en = web.get("labelEn") or "Open web app"
+            btns.append(
+                '<a class="btn btn-primary" href="%s" target="_blank" rel="noopener">'
+                '<span data-zh="%s" data-en="%s">%s</span>%s</a>'
+                % (esc(web["url"]), esc(wlabel), esc(wlabel_en), esc(wlabel), ARROW_ICON)
+            )
         stores = dl.get("stores") or []
         for s in stores:
             btns.append(store_btn(s.get("name", ""), s.get("url", "#")))
@@ -248,13 +257,12 @@ def features_html(app):
 
 def shots_html(app):
     shots = app.get("screenshots") or []
-    if shots:
-        inner = "".join(
-            '<img src="{{ASSETS}}%s" alt="%s 截图" loading="lazy">' % (esc(s), esc(app.get("name", "")))
-            for s in shots
-        )
-    else:
-        inner = '<div class="shot-ph" data-zh="截图待补" data-en="Screenshots coming">截图待补</div>'
+    if not shots:
+        return ""
+    inner = "".join(
+        '<img src="{{ASSETS}}%s" alt="%s 截图" loading="lazy">' % (esc(s), esc(app.get("name", "")))
+        for s in shots
+    )
     return (
         '<section><h2 class="sec" data-i18n="shots">截图</h2><div class="shots">%s</div></section>'
         % inner
@@ -628,7 +636,8 @@ def main():
                 platforms.append(p)
     platforms.sort()
 
-    store_apps = [a for a in apps if not a.get("direct")]
+    # hidden: 只生成自己的下载页（/apps/<slug>/），不上首页「我的软件」列表、不算进 APP_COUNT
+    store_apps = [a for a in apps if not a.get("direct") and not a.get("hidden")]
     direct_apps = [a for a in apps if a.get("direct")]
     # 右侧栏拆成两块：上面「网页版 · 直接登录」，下面「我的软件」（原生 App），明确隔开
     side_apps = "".join(app_row_html(a) for a in store_apps).replace("{{ASSETS}}", "")

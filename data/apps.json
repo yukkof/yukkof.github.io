@@ -311,6 +311,44 @@
       }
     },
     {
+      "slug": "onetodo",
+      "name": "一件清单",
+      "nameEn": "One Todo",
+      "tagline": "在线待办清单：任务、日历、记账三合一",
+      "taglineEn": "To-do list with tasks, calendar and expenses in one place",
+      "platforms": ["Web", "Android", "Windows"],
+      "status": "released",
+      "version": "2.5.241",
+      "updated": "2026-12-25",
+      "size": "安卓 25 MB · Windows 143 MB",
+      "icon": "assets/img/onetodo-icon.png",
+      "hidden": true,
+      "description": "一件清单（One Todo）是一个不啰嗦的在线待办清单：任务、日历、记账放在同一个地方，手机、平板和电脑自动同步。网页版打开浏览器就能用；安卓版在 Google Play，Windows 版在 Microsoft Store。免费版永久可用——任务、清单、甘特工程、笔记、记账都不限条数；月历有 14 天试用，附件、导出和更大的云空间在付费套餐里。没有广告，数据可以随时导出带走。",
+      "descriptionEn": "One Todo is a straightforward to-do app: tasks, calendar and expense tracking in one place, synced across phone, tablet and computer. Use it in the browser, on Android via Google Play, or on Windows via the Microsoft Store. The free plan stays free — unlimited tasks, lists, Gantt projects, notes and ledger entries; the calendar comes with a 14-day trial, while attachments, export and more cloud storage are part of the paid plans. No ads, and you can export all your data anytime.",
+      "features": ["任务、子任务、优先级、截止日期与重复规则", "日历视图与四象限视图，拖一下就能改期", "甘特工程视图，项目进度一目了然", "笔记与手写画布，支持图片和附件", "收支记账与统计，按分类和账户汇总", "多端云同步，断网照常记录、联网自动同步", "AI 助手：记事、改期、查进度、记账", "免费版不限条数，数据随时导出"],
+      "featuresEn": ["Tasks, subtasks, priority, due dates and repeat rules", "Calendar view and four-quadrant view — drag to reschedule", "Gantt project view to see progress at a glance", "Notes with a handwriting canvas, images and attachments", "Expense tracking and stats by category and account", "Cloud sync across devices; works offline and syncs back", "AI assistant: capture, reschedule, check progress, log expenses", "Free plan with no limits on item counts; export your data anytime"],
+      "download": {
+        "type": "store",
+        "note": "网页版打开浏览器就能用，不用安装；安卓版在 Google Play，Windows 版在 Microsoft Store。免费使用，无广告。",
+        "noteEn": "Use the web version right in your browser; Android on Google Play, Windows on the Microsoft Store. Free to use, no ads.",
+        "web": {
+          "url": "https://todo.yukkof.com/",
+          "label": "打开网页版",
+          "labelEn": "Open web app"
+        },
+        "stores": [
+          {
+            "name": "Google Play",
+            "url": "https://play.google.com/store/apps/details?id=com.yukkof.onetodo"
+          },
+          {
+            "name": "Microsoft Store",
+            "url": "https://apps.microsoft.com/detail/9NFKDZSM29DQ"
+          }
+        ]
+      }
+    },
+    {
       "slug": "onetodo-web",
       "name": "一件清单",
       "nameEn": "One Todo",
