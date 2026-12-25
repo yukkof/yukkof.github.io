@@ -996,14 +996,11 @@ def refresh(verbose=True):
     if not items:
         return {"updatedAt": cache.get("updatedAt", ""), "items": []}
 
-    # PLAN-A-TR-V1：外语条目翻成简体中文（title_zh / excerpt_zh），免费接口 + 缓存 + 月度上限；
-    # 繁體版在 build.py 里转字；翻不了就保持原文，不影响抓取。
-    try:
-        import translate as tr_mod
-        tr_mod.translate_items(items, verbose=verbose)
-    except Exception as e:
-        if verbose:
-            print("  [警告] 翻译步骤跳过：%s" % e)
+    # REVERT-TR-1225：机翻方案已撤掉（点进原文仍是原语种，混排反而别扭）；各语言版本只放本语种新闻。
+    # 旧缓存里残留的机翻字段顺手清掉，避免旧数据继续占体积。
+    for it in items:
+        for k in ("title_zh", "excerpt_zh", "summary_zh", "mt", "mt_label", "title_orig"):
+            it.pop(k, None)
 
     now = datetime.now(TZ_CN)
     updated_at = now.strftime("%Y-%m-%d %H:%M")

@@ -550,3 +550,18 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   · 归档只保留仍在订阅的来源（active_ids），删掉的来源不会在归档里阴魂不散。
   · 旧缓存/旧归档里这几家的条目已随本轮重建清掉；线上首页 694 张唯一图片用真实 Chromium
     逐张加载验证，全部成功且尺寸合规。
+
+二十七、撤回外语新闻机翻，恢复「各语言版本只放本语种新闻」（2026-12-25 晚）
+  · 原因：机翻只翻 RSS 的标题 + 短摘要；读者点卡片后跳去的是原媒体原文页，看到的仍是韩文 / 日文 /
+    英文原文，和首页上翻好的中文对不上，反而别扭（用户反馈「点进去那一页还是韩文，不成功」）。
+  · 回退内容（REVERT-TR-1225）：
+      1) news.py 的 refresh() 不再调用 translate.py；删除 translate.py 与 data/tr_cache.json；
+         旧缓存条目里的 title_zh / excerpt_zh / summary_zh / mt / mt_label / title_orig 字段顺手清掉。
+      2) build.py：中文版（简体 / 繁體）只收中文来源（大陆简体 + 台港繁体，合并后按所选版本转字，
+         即仍然保留 ZH-MERGE-CONVERT-V1）；外语条目不再机翻进中文版；其它语言版本各自只放本语种新闻，
+         取消 480 条上限（中文约 200 条，放得下全部中文新闻）。
+      3) build.py 去掉卡片「机器翻译」小标与 mt 字段；assets/site.js 的详情页不再读 *_zh 译文；
+         assets/site.css 去掉 .nmt 样式；templates/sources.html 去掉机器翻译说明。
+      4) 依赖与自动更新工作流不受影响（本来也不依赖翻译模块）。
+  · 结果：简体中文 / 繁體中文只看中文新闻（含台港，按所选版本转字），English / 日本語 / 한국어 /
+    Español / Français / Deutsch / Português / Русский / العربية 各看各语种原文；不再有任何机翻卡片。

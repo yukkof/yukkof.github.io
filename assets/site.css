@@ -5349,20 +5349,3 @@ body.home .ncard-lead .ntag { font-size: 12.5px; }
     margin-right: 0;
   }
 }
-
-
-/* ============================================================
-   PLAN-A-TR-V1（12-25 晚）：外语新闻机翻成中文
-   卡片元信息行里、来源名右侧的「机器翻译」小标；悬停能看到原标题。
-   ============================================================ */
-.ncard .nmt {
-  flex: none;
-  padding: 1px 5px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-size: 10.5px;
-  line-height: 1.45;
-  font-weight: 500;
-  color: var(--fg-3);
-  white-space: nowrap;
-}
