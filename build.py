@@ -1123,7 +1123,7 @@ def main():
     # 条款 / 隐私 / 新闻来源（放在根目录，路径不带前缀）；定价页已删除（APPS-PAGE-1225）
     doc_pages = []
     sources_body = sources_body_html(editions, sources)
-    for name in ("terms", "privacy", "sources", "contact", "news"):
+    for name in ("terms", "privacy", "app-privacy", "sources", "contact", "news"):
         tpl_path = os.path.join(TPL, name + ".html")
         if not os.path.exists(tpl_path):
             continue

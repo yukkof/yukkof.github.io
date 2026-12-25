@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应用隐私政策 · App Privacy Policy — {{SITE_NAME}}</title>
+<meta name="description" content="Yukkof 新闻阅读应用（Android / Windows）的隐私政策：不收集个人数据、无账号、无广告、无追踪。">
+<meta name="theme-color" content="#08090a">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="{{ASSETS}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ASSETS}}assets/site.css">
+<link rel="stylesheet" href="{{ASSETS}}assets/doc.css">
+</head>
+<body>
+
+<div class="nav-shell">
+  <nav class="nav">
+    <a class="brand" href="{{ASSETS}}index.html">
+      <span class="brand-word" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>{{BRAND_CURSOR}}
+    </a>
+    <div class="nav-links">{{NAV_LINKS}}</div>
+    <span class="nav-spacer"></span>
+    <div class="lang-switch" id="lang-switch">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    {{NAV_USER}}
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题"></button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <header class="doc-hero">
+    <span class="doc-eyebrow">App Privacy</span>
+    <h1 class="lang-zh">Yukkof 应用隐私政策</h1>
+    <h1 class="lang-en">Yukkof App Privacy Policy</h1>
+    <p class="lede lang-zh">一句话概括：Yukkof 应用不注册账号、不收集个人数据、不含广告与追踪，只负责把 yukkof.com 的新闻页面显示给你。</p>
+    <p class="lede lang-en">In one sentence: the Yukkof app has no account, collects no personal data, and contains no ads or tracking — it simply shows you the news pages of yukkof.com.</p>
+    <div class="doc-meta">
+      <span class="lang-zh">适用于：Yukkof 安卓应用（com.yukkof.news）、Yukkof Windows 应用</span>
+      <span class="lang-en">Applies to: Yukkof for Android (com.yukkof.news), Yukkof for Windows</span>
+      <span class="lang-zh">最后更新：2026 年 12 月 26 日</span>
+      <span class="lang-en">Last updated: 26 December 2026</span>
+    </div>
+  </header>
+
+  <article class="doc-body">
+
+    <!-- ================= 中文 ================= -->
+    <div class="lang-zh">
+
+      <section>
+        <h2>1. 谁在处理你的信息</h2>
+        <p>Yukkof 应用（Android 版、Windows 版，以下合称“本应用”）由黄彧（个人开发者，下称“我们”）开发与运营。就本政策涉及的个人信息，我们是控制者。联系邮箱：<a href="mailto:{{EMAIL}}">{{EMAIL}}</a>。</p>
+      </section>
+
+      <section>
+        <h2>2. 本应用做什么</h2>
+        <div class="callout">
+          <p><strong>本应用是一个新闻阅读器。</strong>它把 yukkof.com 的网页（新闻首页、我的软件、合作与联系等页面）显示在应用内，并把每条新闻链接回原始媒体网站。使用本应用<strong>不需要注册、不需要登录</strong>，我们也没有用于收集个人信息的账号系统。</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. 我们收集什么</h2>
+        <p><strong>本应用不收集任何个人数据。</strong>具体而言：</p>
+        <ul>
+          <li>不收集姓名、邮箱、电话号码、地址或任何账号信息；</li>
+          <li>不收集设备标识符、广告 ID 或位置信息；</li>
+          <li>不读取你的通讯录、相册、文件、相机或麦克风；</li>
+          <li>没有第三方统计 SDK、没有广告 SDK、没有崩溃上报 SDK；</li>
+          <li>没有广告网络、没有像素追踪、没有跨站追踪 Cookie。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. 存在你设备上的信息</h2>
+        <p>本应用只在你的设备本地保存以下偏好设置，仅你本人可读取，不会发送给我们：</p>
+        <ul>
+          <li><strong>阅读偏好</strong>：主题（浅色 / 深色）、界面语言、所选新闻领域、朗读设置；</li>
+          <li><strong>应用设置</strong>：Windows 版的窗口大小与位置。</li>
+        </ul>
+        <p>这些数据保存在应用的本地存储（localStorage）中。卸载应用或清除应用数据，即完成删除。</p>
+      </section>
+
+      <section>
+        <h2>5. 联网与第三方网站</h2>
+        <p>为了显示新闻，本应用会联网访问：</p>
+        <ul>
+          <li><strong>yukkof.com</strong>：我们的网站，提供新闻聚合页面；</li>
+          <li><strong>原始媒体与图片服务器</strong>：新闻标题、摘要与配图来自各媒体公开发布的 RSS 与图片地址，点击新闻会打开原始媒体的网页；</li>
+          <li><strong>GitHub Pages（GitHub, Inc.，美国）</strong>：yukkof.com 的托管方，与所有网站一样会自动记录访问日志（IP 地址、时间、请求路径、浏览器标识）用于安全与滥用防护，我们无法访问这些原始日志；</li>
+          <li><strong>匿名访问计数</strong>：主站页面加载时会向我们自己的服务器发一个匿名计数，不设 Cookie、不存 IP 地址、不存浏览器标识，服务器只保留按天汇总的数字，不与任何个人或账号关联，也不提供给第三方；开启「请勿追踪（DNT）」时不发送。</li>
+        </ul>
+        <p>当你打开第三方媒体网站时，该网站按其自身的隐私政策处理数据，我们无法控制。系统浏览器打开的外部链接同样如此。</p>
+      </section>
+
+      <section>
+        <h2>6. 应用权限</h2>
+        <ul>
+          <li><strong>Android 版</strong>：仅申请「网络访问（INTERNET）」与「查看网络状态（ACCESS_NETWORK_STATE）」两项权限，用于加载网页与在断网时显示提示。不申请定位、存储、相机、麦克风等任何其它权限。</li>
+          <li><strong>Windows 版</strong>：仅使用系统提供的联网能力显示网页。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. 朗读功能</h2>
+        <p>本应用的「朗读新闻」使用你设备自带的系统语音引擎（Android TextToSpeech / Windows 系统语音）把新闻文字读出来，文字仅在本机处理，不会上传。系统语音引擎由其提供方按其政策处理。</p>
+      </section>
+
+      <section>
+        <h2>8. 付款</h2>
+        <p>本应用<strong>免费</strong>，不含内购、订阅或任何虚拟商品，因此不涉及支付信息。</p>
+      </section>
+
+      <section>
+        <h2>9. 邮件往来</h2>
+        <p>当你发邮件给我们（咨询、报错、版权下架请求），我们会收到你的邮箱地址与邮件内容。这些信息仅用于回复与处理你的请求，保存在邮箱中，不用于营销，不与第三方共享。</p>
+      </section>
+
+      <section>
+        <h2>10. 我们不做的事</h2>
+        <ul>
+          <li>不向任何人出售、出租你的数据；</li>
+          <li>不把你的数据用于训练模型；</li>
+          <li>不向你发送营销邮件或推送通知；</li>
+          <li>不在本应用中植入广告或推广链接。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>11. 保存期限与删除</h2>
+        <p>偏好设置保存在你的设备上，由你掌握：卸载应用、清除应用数据或在应用内切换设置即可删除。由于我们不收集个人数据，我们这里没有需要删除的个人数据。邮件往来通常保留 24 个月，以处理可能的售后与对账，之后删除；如需提前删除，发邮件告知即可。</p>
+      </section>
+
+      <section>
+        <h2>12. 你的权利</h2>
+        <p>依据香港《个人资料（私隐）条例》及你所在地可能适用的法律（如欧盟 GDPR、英国 UK GDPR），你有权查阅、更正、删除我们持有的你的个人数据，有权反对或限制处理，有权要求数据可携带，有权向当地监管机构投诉。由于我们持有的个人数据极少（通常只有邮件往来），行使上述权利只需发一封邮件到 <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>，我们会在 30 天内回复。</p>
+      </section>
+
+      <section>
+        <h2>13. 儿童</h2>
+        <p>本应用不面向 13 岁以下的儿童，我们不会有意收集其个人信息。若你是家长或监护人，发现孩子向我们提供了个人信息，请联系我们删除。</p>
+      </section>
+
+      <section>
+        <h2>14. 安全与跨境传输</h2>
+        <p>本应用与 yukkof.com 之间全程使用 HTTPS 加密传输。网站由 GitHub（美国）托管，因此网络日志可能在美国处理；我们仅在提供服务所必需的范围内依赖该服务商。</p>
+      </section>
+
+      <section>
+        <h2>15. 政策更新</h2>
+        <p>本政策如有实质变更，我们会更新本页顶部的日期，并在变更生效前于网站首页提示。继续使用即表示接受更新后的政策。</p>
+      </section>
+
+      <section>
+        <h2>16. 联系我们</h2>
+        <p>隐私相关问题、数据删除请求：<a href="mailto:{{EMAIL}}">{{EMAIL}}</a>。运营者：黄彧 · 网站：yukkof.com。</p>
+      </section>
+
+    </div>
+
+    <!-- ================= English ================= -->
+    <div class="lang-en">
+
+      <section>
+        <h2>1. Who we are</h2>
+        <p>The Yukkof app (Android and Windows versions, together "the App") is developed and operated by Huang Yu, an independent developer ("we", "us"). We are the controller of the personal data described here. Contact: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>.</p>
+      </section>
+
+      <section>
+        <h2>2. What the App does</h2>
+        <div class="callout">
+          <p><strong>The App is a news reader.</strong> It displays pages of yukkof.com (the news home page, apps page, contact page, and so on) inside the App and links every headline back to the original publisher. <strong>No registration or sign-in is needed</strong>, and we have no account system that collects personal information.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. What we collect</h2>
+        <p><strong>The App collects no personal data.</strong> Specifically:</p>
+        <ul>
+          <li>no name, email address, phone number, postal address, or account details;</li>
+          <li>no device identifiers, advertising ID, or location data;</li>
+          <li>no access to your contacts, photos, files, camera, or microphone;</li>
+          <li>no third-party analytics SDK, no ad SDK, no crash-reporting SDK;</li>
+          <li>no ad networks, no tracking pixels, no cross-site cookies.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Data stored on your device</h2>
+        <p>The App keeps only the following preferences locally on your device, readable by you alone and never sent to us:</p>
+        <ul>
+          <li><strong>Reading preferences</strong>: theme (light / dark), interface language, selected news topics, read-aloud settings;</li>
+          <li><strong>App settings</strong>: window size and position on Windows.</li>
+        </ul>
+        <p>These are stored in the App's local storage (localStorage). Uninstalling the App or clearing its data deletes them.</p>
+      </section>
+
+      <section>
+        <h2>5. Network requests and third-party websites</h2>
+        <p>To show the news, the App connects to:</p>
+        <ul>
+          <li><strong>yukkof.com</strong>: our website, which provides the aggregated news pages;</li>
+          <li><strong>Publishers' and image servers</strong>: headlines, summaries, and images come from the public RSS feeds and image addresses of news outlets; tapping a story opens the publisher's page;</li>
+          <li><strong>GitHub Pages (GitHub, Inc., USA)</strong>: host of yukkof.com. Like any website, the host automatically records access logs (IP address, time, request path, user agent) for security and abuse prevention; we cannot access those raw logs;</li>
+          <li><strong>Anonymous page-view count</strong>: when pages of the main site load, they send an anonymous count to our own server — no cookies, no stored IP address, no stored user agent. The server keeps only daily aggregate numbers, never linked to any person or account, and not shared with third parties. Nothing is sent when Do Not Track (DNT) is on.</li>
+        </ul>
+        <p>When you open a publisher's website, that site processes data under its own privacy policy, which we do not control. The same applies to external links opened in your system browser.</p>
+      </section>
+
+      <section>
+        <h2>6. App permissions</h2>
+        <ul>
+          <li><strong>Android</strong>: only Internet access (INTERNET) and network state (ACCESS_NETWORK_STATE), used to load pages and to show an offline notice. No location, storage, camera, microphone, or other permissions are requested.</li>
+          <li><strong>Windows</strong>: uses only the system's built-in networking to display web pages.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Read-aloud</h2>
+        <p>The read-aloud feature uses your device's built-in text-to-speech engine (Android TextToSpeech / Windows Speech) to speak the news text. The text is processed on your device only and is never uploaded. Each system TTS engine is provided by its own vendor under its own policy.</p>
+      </section>
+
+      <section>
+        <h2>8. Payments</h2>
+        <p>The App is <strong>free</strong> and contains no in-app purchases, subscriptions, or virtual goods, so no payment information is involved.</p>
+      </section>
+
+      <section>
+        <h2>9. Email correspondence</h2>
+        <p>If you email us (questions, bug reports, takedown requests), we receive your email address and the message. This is used only to respond and handle your request, is kept in our mailbox, is not used for marketing, and is not shared with third parties.</p>
+      </section>
+
+      <section>
+        <h2>10. What we never do</h2>
+        <ul>
+          <li>sell or rent your data to anyone;</li>
+          <li>use your data to train models;</li>
+          <li>send you marketing email or push notifications;</li>
+          <li>embed advertising or promotional links in the App.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>11. Retention and deletion</h2>
+        <p>Preferences live on your device under your control: uninstalling the App, clearing its data, or changing settings in the App deletes them. Because we do not collect personal data, we hold no personal data to delete. Email correspondence is kept for 24 months to handle after-sales and accounting checks, then deleted; you may request earlier deletion at any time.</p>
+      </section>
+
+      <section>
+        <h2>12. Your rights</h2>
+        <p>Under the Hong Kong Personal Data (Privacy) Ordinance and any law that applies where you live (such as the EU GDPR or UK GDPR), you have the right to access, correct, and erase personal data we hold, to object to or restrict processing, to data portability, and to complain to a supervisory authority. Because we hold very little personal data (typically only email threads), exercising these rights usually takes one email to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>. We respond within 30 days.</p>
+      </section>
+
+      <section>
+        <h2>13. Children</h2>
+        <p>The App is not directed to children under 13, and we do not knowingly collect their personal data. If you are a parent or guardian and believe a child has provided us with personal data, contact us and we will delete it.</p>
+      </section>
+
+      <section>
+        <h2>14. Security and international transfers</h2>
+        <p>Traffic between the App and yukkof.com uses HTTPS throughout. The site is hosted by GitHub (USA), so network logs may be processed in the United States; we rely on this provider only as far as necessary to deliver the service.</p>
+      </section>
+
+      <section>
+        <h2>15. Changes to this policy</h2>
+        <p>If we make material changes, we will update the date at the top of this page and note it on the homepage before it takes effect. Continued use means you accept the updated policy.</p>
+      </section>
+
+      <section>
+        <h2>16. Contact</h2>
+        <p>Privacy questions and deletion requests: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>. Operator: Huang Yu · Website: yukkof.com.</p>
+      </section>
+
+    </div>
+
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</div>
+        <div class="footer-note" data-zh="{{COPYRIGHT}}" data-en="{{COPYRIGHT_EN}}">{{COPYRIGHT}}</div>
+      </div>
+      <div class="footer-links">{{FOOTER_LINKS}}</div>
+    </div>
+    <div class="footer-wordmark">{{BRAND_WORDMARK}}</div>
+  </div>
+</footer>
+
+<script src="{{ASSETS}}assets/site.js"></script>
+</body>
+</html>
