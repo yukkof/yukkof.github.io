@@ -79,7 +79,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "把 Windows 放进一块可以弯曲的带鱼屏",
       "app_onetodo-web_name": "一件清单", "app_onetodo-web_short": "一件清单", "app_onetodo-web_tag": "在线待办清单：任务、日历、记账三合一",
       "app_curvora-web_name": "Curvora 网页版", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "书签 · 收藏 · 多端同步，点开直接用",
-      "app_arcuva-web_name": "Arcuva 网页版", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用"
+      "app_arcuva-web_name": "Arcuva 网页版", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用",
+      "uAria": "登录 / 账号",
+      "uTitle": "登录 yukkof 账号",
+      "uSub": "一个账号通用全部网页版。在这里登录后，点下面三个软件直接进，不用再登。",
+      "uTabPwd": "密码登录",
+      "uTabCode": "验证码登录",
+      "uEmail": "邮箱",
+      "uPwd": "密码",
+      "uCode": "6 位验证码",
+      "uSend": "发送验证码",
+      "uSending": "发送中…",
+      "uResend": "{n} 秒后可重发",
+      "uLogin": "登录",
+      "uLogging": "登录中…",
+      "uLoginCode": "登录 / 自动注册",
+      "uNewHint": "还没有账号？用验证码登录会自动创建。",
+      "uForgot": "忘记密码",
+      "uCenter": "账号中心",
+      "uLogout": "退出登录",
+      "uWebTitle": "网页版免登录直达",
+      "uOpening": "正在免登录打开…",
+      "uErrNet": "连不上服务器，检查网络后重试",
+      "uErrBad": "邮箱或密码不对",
+      "uErrMany": "试太多次了，等一会儿再试",
+      "uErrCode": "验证码不对或已过期",
+      "uEmailBad": "邮箱格式不对",
+      "uCodeLen": "验证码是 6 位数字",
+      "uFill": "请填邮箱和密码",
+      "uSent": "验证码已发到 {email}，10 分钟内有效",
+      "uSigned": "已登录"
     },
     en: {
       navNews: "Tech News", navApps: "Apps", navOne: "OneTodo", navPricing: "Pricing",
@@ -102,7 +131,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Put Windows on a curved ultrawide you can bend",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Online to-do list: tasks, calendar and expenses in one",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Bookmarks and favorites, synced everywhere — open and go",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Remote control, screen sharing and a virtual extra display"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Remote control, screen sharing and a virtual extra display",
+      "uAria": "Sign in / Account",
+      "uTitle": "Sign in to yukkof",
+      "uSub": "One account works across every web app. Sign in here, then open any of the three below without signing in again.",
+      "uTabPwd": "Password",
+      "uTabCode": "Email code",
+      "uEmail": "Email",
+      "uPwd": "Password",
+      "uCode": "6-digit code",
+      "uSend": "Send code",
+      "uSending": "Sending…",
+      "uResend": "Resend in {n}s",
+      "uLogin": "Sign in",
+      "uLogging": "Signing in…",
+      "uLoginCode": "Sign in / Sign up",
+      "uNewHint": "No account yet? Signing in with a code creates one automatically.",
+      "uForgot": "Forgot password",
+      "uCenter": "Account center",
+      "uLogout": "Sign out",
+      "uWebTitle": "Web apps — no second sign-in",
+      "uOpening": "Opening with your account…",
+      "uErrNet": "Can't reach the server. Check your connection and try again.",
+      "uErrBad": "Wrong email or password",
+      "uErrMany": "Too many attempts. Try again a bit later.",
+      "uErrCode": "The code is wrong or has expired",
+      "uEmailBad": "That email doesn't look right",
+      "uCodeLen": "The code is 6 digits",
+      "uFill": "Enter your email and password",
+      "uSent": "Code sent to {email}. It is valid for 10 minutes.",
+      "uSigned": "Signed in"
     },
     ja: {
       navNews: "テックニュース", navApps: "マイアプリ", navOne: "OneTodo", navPricing: "料金",
@@ -125,7 +183,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows を曲がるウルトラワイドに映し出す",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "タスク・カレンダー・家計簿がひとつになったオンライン ToDo",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "ブックマークもお気に入りも多端末同期、開くだけ",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "リモート操作・画面共有・仮想サブディスプレイ"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "リモート操作・画面共有・仮想サブディスプレイ",
+      "uAria": "ログイン / アカウント",
+      "uTitle": "yukkof アカウントでログイン",
+      "uSub": "1 つのアカウントで全てのウェブ版を使えます。ここでログインすれば、下の 3 つはそのまま開けます。",
+      "uTabPwd": "パスワード",
+      "uTabCode": "認証コード",
+      "uEmail": "メールアドレス",
+      "uPwd": "パスワード",
+      "uCode": "6 桁のコード",
+      "uSend": "コードを送信",
+      "uSending": "送信中…",
+      "uResend": "あと {n} 秒で再送信",
+      "uLogin": "ログイン",
+      "uLogging": "ログイン中…",
+      "uLoginCode": "ログイン / 新規登録",
+      "uNewHint": "アカウントがなくても、コードでログインすると自動で作成されます。",
+      "uForgot": "パスワードを忘れた",
+      "uCenter": "アカウントセンター",
+      "uLogout": "ログアウト",
+      "uWebTitle": "ウェブ版へはログイン不要",
+      "uOpening": "ログイン済みのまま開いています…",
+      "uErrNet": "サーバーに接続できません。通信を確認して再試行してください",
+      "uErrBad": "メールアドレスかパスワードが違います",
+      "uErrMany": "試行回数が多すぎます。しばらくしてからお試しください",
+      "uErrCode": "コードが違うか期限切れです",
+      "uEmailBad": "メールアドレスの形式が正しくありません",
+      "uCodeLen": "コードは 6 桁の数字です",
+      "uFill": "メールアドレスとパスワードを入力してください",
+      "uSent": "{email} にコードを送信しました（10 分間有効）",
+      "uSigned": "ログイン済み"
     },
     ko: {
       navNews: "테크 뉴스", navApps: "내 앱", navOne: "OneTodo", navPricing: "요금",
@@ -148,7 +235,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows를 휘어지는 울트라와이드에 담는 원격 데스크톱",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "할 일·캘린더·가계부가 하나로 합쳐진 온라인 투두",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "북마크와 즐겨찾기를 여러 기기에서 동기화, 바로 열기",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "원격 제어·화면 공유·가상 보조 화면"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "원격 제어·화면 공유·가상 보조 화면",
+      "uAria": "로그인 / 계정",
+      "uTitle": "yukkof 계정으로 로그인",
+      "uSub": "계정 하나로 모든 웹 버전을 씁니다. 여기서 로그인하면 아래 세 개는 다시 로그인 없이 바로 열립니다.",
+      "uTabPwd": "비밀번호",
+      "uTabCode": "인증 코드",
+      "uEmail": "이메일",
+      "uPwd": "비밀번호",
+      "uCode": "6자리 코드",
+      "uSend": "코드 보내기",
+      "uSending": "보내는 중…",
+      "uResend": "{n}초 후 재전송",
+      "uLogin": "로그인",
+      "uLogging": "로그인 중…",
+      "uLoginCode": "로그인 / 자동 가입",
+      "uNewHint": "계정이 없나요? 코드로 로그인하면 자동으로 만들어집니다.",
+      "uForgot": "비밀번호 찾기",
+      "uCenter": "계정 센터",
+      "uLogout": "로그아웃",
+      "uWebTitle": "웹 버전 바로 열기 (재로그인 없음)",
+      "uOpening": "로그인 상태로 여는 중…",
+      "uErrNet": "서버에 연결할 수 없습니다. 네트워크를 확인 후 다시 시도하세요",
+      "uErrBad": "이메일 또는 비밀번호가 맞지 않습니다",
+      "uErrMany": "시도가 너무 많습니다. 잠시 후 다시 시도하세요",
+      "uErrCode": "코드가 틀렸거나 만료되었습니다",
+      "uEmailBad": "이메일 형식이 올바르지 않습니다",
+      "uCodeLen": "코드는 6자리 숫자입니다",
+      "uFill": "이메일과 비밀번호를 입력하세요",
+      "uSent": "{email}로 코드를 보냈습니다. 10분간 유효합니다",
+      "uSigned": "로그인됨"
     },
     es: {
       navNews: "Noticias tech", navApps: "Mis apps", navOne: "OneTodo", navPricing: "Precios",
@@ -171,7 +287,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Mete Windows en un ultrapanorámico que se curva",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Lista de tareas online: tareas, calendario y gastos en uno",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Marcadores y favoritos sincronizados en todos tus dispositivos",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Control remoto, compartir pantalla y monitor virtual extra"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Control remoto, compartir pantalla y monitor virtual extra",
+      "uAria": "Iniciar sesión / Cuenta",
+      "uTitle": "Inicia sesión en yukkof",
+      "uSub": "Una sola cuenta vale para todas las versiones web. Entra aquí y abre las tres de abajo sin volver a iniciar sesión.",
+      "uTabPwd": "Contraseña",
+      "uTabCode": "Código por correo",
+      "uEmail": "Correo",
+      "uPwd": "Contraseña",
+      "uCode": "Código de 6 dígitos",
+      "uSend": "Enviar código",
+      "uSending": "Enviando…",
+      "uResend": "Reenviar en {n} s",
+      "uLogin": "Entrar",
+      "uLogging": "Entrando…",
+      "uLoginCode": "Entrar / Registrarse",
+      "uNewHint": "¿Aún no tienes cuenta? Al entrar con código se crea sola.",
+      "uForgot": "Olvidé mi contraseña",
+      "uCenter": "Centro de cuenta",
+      "uLogout": "Cerrar sesión",
+      "uWebTitle": "Versiones web sin volver a entrar",
+      "uOpening": "Abriendo con tu sesión…",
+      "uErrNet": "No se puede conectar al servidor. Revisa la red e inténtalo de nuevo",
+      "uErrBad": "Correo o contraseña incorrectos",
+      "uErrMany": "Demasiados intentos. Espera un poco y vuelve a probar",
+      "uErrCode": "El código es incorrecto o ha caducado",
+      "uEmailBad": "El correo no tiene un formato válido",
+      "uCodeLen": "El código son 6 dígitos",
+      "uFill": "Escribe tu correo y contraseña",
+      "uSent": "Código enviado a {email}. Vale 10 minutos.",
+      "uSigned": "Sesión iniciada"
     },
     fr: {
       navNews: "Actu tech", navApps: "Mes apps", navOne: "OneTodo", navPricing: "Tarifs",
@@ -194,7 +339,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Mettez Windows dans un ultra-large qui se courbe",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "To-do en ligne : tâches, calendrier et dépenses réunis",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Favoris et signets synchronisés partout, on ouvre et c'est prêt",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Prise en main à distance, partage d'écran et écran virtuel"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Prise en main à distance, partage d'écran et écran virtuel",
+      "uAria": "Connexion / Compte",
+      "uTitle": "Connexion au compte yukkof",
+      "uSub": "Un seul compte pour toutes les versions web. Connectez-vous ici, puis ouvrez les trois ci-dessous sans vous reconnecter.",
+      "uTabPwd": "Mot de passe",
+      "uTabCode": "Code par e-mail",
+      "uEmail": "E-mail",
+      "uPwd": "Mot de passe",
+      "uCode": "Code à 6 chiffres",
+      "uSend": "Envoyer le code",
+      "uSending": "Envoi…",
+      "uResend": "Renvoyer dans {n} s",
+      "uLogin": "Se connecter",
+      "uLogging": "Connexion…",
+      "uLoginCode": "Connexion / Inscription",
+      "uNewHint": "Pas encore de compte ? La connexion par code en crée un automatiquement.",
+      "uForgot": "Mot de passe oublié",
+      "uCenter": "Espace compte",
+      "uLogout": "Se déconnecter",
+      "uWebTitle": "Versions web sans reconnexion",
+      "uOpening": "Ouverture avec votre session…",
+      "uErrNet": "Serveur injoignable. Vérifiez votre réseau et réessayez",
+      "uErrBad": "E-mail ou mot de passe incorrect",
+      "uErrMany": "Trop de tentatives. Réessayez un peu plus tard",
+      "uErrCode": "Code incorrect ou expiré",
+      "uEmailBad": "Format d'e-mail invalide",
+      "uCodeLen": "Le code comporte 6 chiffres",
+      "uFill": "Saisissez votre e-mail et votre mot de passe",
+      "uSent": "Code envoyé à {email}. Valable 10 minutes.",
+      "uSigned": "Connecté"
     },
     de: {
       navNews: "Tech-News", navApps: "Meine Apps", navOne: "OneTodo", navPricing: "Preise",
@@ -217,7 +391,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows auf einem biegsamen Ultrabreitbild",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Online-To-do: Aufgaben, Kalender und Ausgaben in einem",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Lesezeichen und Favoriten auf allen Geräten synchron",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Fernsteuerung, Bildschirmfreigabe und virtueller Zusatzbildschirm"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Fernsteuerung, Bildschirmfreigabe und virtueller Zusatzbildschirm",
+      "uAria": "Anmelden / Konto",
+      "uTitle": "Bei yukkof anmelden",
+      "uSub": "Ein Konto gilt für alle Web-Versionen. Hier anmelden, dann lassen sich die drei unten ohne weitere Anmeldung öffnen.",
+      "uTabPwd": "Passwort",
+      "uTabCode": "E-Mail-Code",
+      "uEmail": "E-Mail",
+      "uPwd": "Passwort",
+      "uCode": "6-stelliger Code",
+      "uSend": "Code senden",
+      "uSending": "Wird gesendet…",
+      "uResend": "Erneut senden in {n} s",
+      "uLogin": "Anmelden",
+      "uLogging": "Anmeldung…",
+      "uLoginCode": "Anmelden / Registrieren",
+      "uNewHint": "Noch kein Konto? Mit dem Code-Login wird automatisch eines angelegt.",
+      "uForgot": "Passwort vergessen",
+      "uCenter": "Kontocenter",
+      "uLogout": "Abmelden",
+      "uWebTitle": "Web-Versionen ohne erneute Anmeldung",
+      "uOpening": "Wird mit deiner Anmeldung geöffnet…",
+      "uErrNet": "Server nicht erreichbar. Verbindung prüfen und erneut versuchen",
+      "uErrBad": "E-Mail oder Passwort falsch",
+      "uErrMany": "Zu viele Versuche. Bitte später noch mal",
+      "uErrCode": "Code falsch oder abgelaufen",
+      "uEmailBad": "Ungültiges E-Mail-Format",
+      "uCodeLen": "Der Code hat 6 Ziffern",
+      "uFill": "E-Mail und Passwort eingeben",
+      "uSent": "Code an {email} gesendet. 10 Minuten gültig.",
+      "uSigned": "Angemeldet"
     },
     pt: {
       navNews: "Notícias de tech", navApps: "Meus apps", navOne: "OneTodo", navPricing: "Preços",
@@ -240,7 +443,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Coloque o Windows num ultrawide que se curva",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Lista de tarefas online: tarefas, agenda e gastos num só lugar",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Favoritos e marcadores sincronizados em todos os aparelhos",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Controle remoto, compartilhamento de tela e monitor virtual extra"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Controle remoto, compartilhamento de tela e monitor virtual extra",
+      "uAria": "Entrar / Conta",
+      "uTitle": "Entrar na conta yukkof",
+      "uSub": "Uma conta vale para todas as versões web. Entre aqui e abra as três abaixo sem precisar entrar de novo.",
+      "uTabPwd": "Senha",
+      "uTabCode": "Código por e-mail",
+      "uEmail": "E-mail",
+      "uPwd": "Senha",
+      "uCode": "Código de 6 dígitos",
+      "uSend": "Enviar código",
+      "uSending": "Enviando…",
+      "uResend": "Reenviar em {n} s",
+      "uLogin": "Entrar",
+      "uLogging": "Entrando…",
+      "uLoginCode": "Entrar / Cadastrar",
+      "uNewHint": "Ainda não tem conta? Entrar com código cria uma automaticamente.",
+      "uForgot": "Esqueci a senha",
+      "uCenter": "Central da conta",
+      "uLogout": "Sair",
+      "uWebTitle": "Versões web sem novo login",
+      "uOpening": "Abrindo com sua sessão…",
+      "uErrNet": "Não foi possível falar com o servidor. Verifique a rede e tente de novo",
+      "uErrBad": "E-mail ou senha incorretos",
+      "uErrMany": "Tentativas demais. Tente de novo daqui a pouco",
+      "uErrCode": "Código incorreto ou expirado",
+      "uEmailBad": "Formato de e-mail inválido",
+      "uCodeLen": "O código tem 6 dígitos",
+      "uFill": "Preencha e-mail e senha",
+      "uSent": "Código enviado para {email}. Vale por 10 minutos.",
+      "uSigned": "Conectado"
     },
     ru: {
       navNews: "Технологии", navApps: "Мои приложения", navOne: "OneTodo", navPricing: "Тарифы",
@@ -263,7 +495,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows на изогнутом сверхшироком экране",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Онлайн-список дел: задачи, календарь и расходы в одном",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Закладки и избранное синхронизируются на всех устройствах",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Удалённое управление, передача экрана и виртуальный монитор"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Удалённое управление, передача экрана и виртуальный монитор",
+      "uAria": "Вход / Аккаунт",
+      "uTitle": "Вход в аккаунт yukkof",
+      "uSub": "Один аккаунт для всех веб-версий. Войдите здесь — и три приложения ниже откроются без повторного входа.",
+      "uTabPwd": "Пароль",
+      "uTabCode": "Код на почту",
+      "uEmail": "Почта",
+      "uPwd": "Пароль",
+      "uCode": "Код из 6 цифр",
+      "uSend": "Отправить код",
+      "uSending": "Отправка…",
+      "uResend": "Повторить через {n} с",
+      "uLogin": "Войти",
+      "uLogging": "Вход…",
+      "uLoginCode": "Войти / Регистрация",
+      "uNewHint": "Нет аккаунта? При входе по коду он создастся автоматически.",
+      "uForgot": "Забыли пароль",
+      "uCenter": "Центр аккаунта",
+      "uLogout": "Выйти",
+      "uWebTitle": "Веб-версии без повторного входа",
+      "uOpening": "Открываем с вашим входом…",
+      "uErrNet": "Сервер недоступен. Проверьте сеть и попробуйте снова",
+      "uErrBad": "Неверная почта или пароль",
+      "uErrMany": "Слишком много попыток. Попробуйте позже",
+      "uErrCode": "Код неверный или истёк",
+      "uEmailBad": "Неверный формат почты",
+      "uCodeLen": "Код состоит из 6 цифр",
+      "uFill": "Введите почту и пароль",
+      "uSent": "Код отправлен на {email}. Действует 10 минут.",
+      "uSigned": "Вы вошли"
     },
     ar: {
       navNews: "أخبار التقنية", navApps: "تطبيقاتي", navOne: "OneTodo", navPricing: "الأسعار",
@@ -286,7 +547,36 @@
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "ضع Windows على شاشة عريضة منحنية",
       "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "قائمة مهام أونلاين: مهام وتقويم ومصروفات في مكان واحد",
       "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "إشارات مرجعية ومفضلات متزامنة على كل الأجهزة",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "تحكم عن بُعد ومشاركة شاشة وشاشة افتراضية إضافية"
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "تحكم عن بُعد ومشاركة شاشة وشاشة افتراضية إضافية",
+      "uAria": "تسجيل الدخول / الحساب",
+      "uTitle": "تسجيل الدخول إلى حساب yukkof",
+      "uSub": "حساب واحد يكفي لكل إصدارات الويب. سجّل الدخول هنا ثم افتح الثلاثة أدناه دون تسجيل دخول آخر.",
+      "uTabPwd": "كلمة المرور",
+      "uTabCode": "رمز بالبريد",
+      "uEmail": "البريد الإلكتروني",
+      "uPwd": "كلمة المرور",
+      "uCode": "رمز من 6 أرقام",
+      "uSend": "إرسال الرمز",
+      "uSending": "جارٍ الإرسال…",
+      "uResend": "إعادة الإرسال بعد {n} ث",
+      "uLogin": "تسجيل الدخول",
+      "uLogging": "جارٍ الدخول…",
+      "uLoginCode": "دخول / تسجيل تلقائي",
+      "uNewHint": "ليس لديك حساب؟ الدخول بالرمز ينشئ حسابًا تلقائيًا.",
+      "uForgot": "نسيت كلمة المرور",
+      "uCenter": "مركز الحساب",
+      "uLogout": "تسجيل الخروج",
+      "uWebTitle": "إصدارات الويب دون إعادة دخول",
+      "uOpening": "جارٍ الفتح بحسابك…",
+      "uErrNet": "تعذّر الاتصال بالخادم. تحقق من الشبكة وحاول مجددًا",
+      "uErrBad": "البريد أو كلمة المرور غير صحيحة",
+      "uErrMany": "محاولات كثيرة جدًا. حاول بعد قليل",
+      "uErrCode": "الرمز غير صحيح أو منتهي الصلاحية",
+      "uEmailBad": "صيغة البريد غير صحيحة",
+      "uCodeLen": "الرمز يتكوّن من 6 أرقام",
+      "uFill": "أدخل البريد وكلمة المرور",
+      "uSent": "أُرسل الرمز إلى {email}، صالح 10 دقائق.",
+      "uSigned": "تم تسجيل الدخول"
     }
   };
 
@@ -387,6 +677,7 @@
         b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
       });
     }
+    if (window.__userSync) window.__userSync();
   }
 
   var isHome = document.body.classList.contains("home");
@@ -1289,4 +1580,454 @@
   }).catch(function () {
     showMissing();
   });
+})();
+
+/* ---------------- 第九轮 · 右上角账号头像：一个 yukkof 账号，网页版免登录直达 ----------------
+   未登录：细线人像圆钮，点开是登录卡（密码 / 邮箱验证码两种方式；接口就是一件清单那套 /api/auth/*）。
+   已登录：渐变圆形头像（首字母）+ 绿点，点开是账号卡（免登录直达三个网页版 / 账号中心 / 退出）。
+   免登录直达：点网页版链接时先拿当前账号换一张一次性登录码（POST /api/auth/sso/code），
+   再以 ?oauth=<48位hex> 打开对方网页版 —— 对方本来就会拿这个码换会话（和 Google 登录那条路同一套），
+   所以不用再登一次。码 3 分钟有效、只能用一次。 */
+(function () {
+  var API = "https://todo.yukkof.com";
+  var host = document.getElementById("nav-user");
+  if (!host) return;
+  var btn = document.getElementById("user-btn");
+  var av = document.getElementById("user-av");
+  var K_TOK = "yk_token", K_USR = "yk_user";
+  var WEB = [];
+  try { WEB = JSON.parse(host.getAttribute("data-web") || "[]") || []; } catch (e) {}
+  var state = { token: "", user: null, tab: "pwd", email: "", msg: "", ok: "", left: 0, timer: 0 };
+  var pop = null, view = "form";
+
+  function load() {
+    try { state.token = localStorage.getItem(K_TOK) || ""; } catch (e) {}
+    try { state.user = JSON.parse(localStorage.getItem(K_USR) || "null"); } catch (e) {}
+    if (!state.token) state.user = null;
+  }
+  function save() {
+    try {
+      if (state.token) {
+        localStorage.setItem(K_TOK, state.token);
+        localStorage.setItem(K_USR, JSON.stringify(state.user || {}));
+      } else {
+        localStorage.removeItem(K_TOK);
+        localStorage.removeItem(K_USR);
+      }
+    } catch (e) {}
+  }
+  function cleared() { state.token = ""; state.user = null; save(); }
+
+  function D() {
+    if (window.__i18n) return window.__i18n;
+    var m = window.__I18N || {}, l = "zh";
+    try { l = localStorage.getItem("lang") || "zh"; } catch (e) {}
+    return m[l] || m.zh || {};
+  }
+  function T(k, fb) { var v = D()[k]; return v == null ? fb : v; }
+  function isZh() { return /^zh/i.test(document.documentElement.getAttribute("lang") || "zh"); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(sel) { return pop ? pop.querySelector(sel) : null; }
+
+  function api(method, path, body, token) {
+    var opt = { method: method, headers: {} };
+    if (body !== undefined) {
+      opt.headers["Content-Type"] = "application/json";
+      opt.body = JSON.stringify(body);
+    }
+    if (token) opt.headers["Authorization"] = "Bearer " + token;
+    return fetch(API + path, opt).then(function (r) {
+      return r.text().then(function (t) {
+        var j = {};
+        try { j = t ? JSON.parse(t) : {}; } catch (e) {}
+        return { status: r.status, body: j };
+      });
+    }).catch(function () { return { status: 0, body: {} }; });
+  }
+
+  function initial(u) {
+    var s = String((u && (u.name || u.email)) || "?").trim();
+    return (s.charAt(0) || "?").toUpperCase();
+  }
+
+  function paint() {
+    var on = !!(state.token && state.user);
+    host.classList.toggle("is-in", on);
+    if (av) { av.hidden = !on; av.textContent = on ? initial(state.user) : ""; }
+    if (btn) {
+      var lb = on
+        ? ((state.user.name || state.user.email || "yukkof") + " · " + T("uSigned", "已登录"))
+        : T("uAria", "登录 / 账号");
+      btn.setAttribute("aria-label", lb);
+      btn.setAttribute("title", lb);
+      btn.setAttribute("aria-expanded", String(!!pop && !pop.hidden));
+    }
+  }
+
+  function iconHTML(w) {
+    if (w.icon) return '<img class="app-icon up-ic" src="' + esc(w.icon) + '" alt="">';
+    return '<span class="app-icon up-ic up-ic-ph">' + esc((w.name || "?").charAt(0)) + '</span>';
+  }
+  function appsHTML() {
+    if (!WEB.length) return "";
+    return '<div class="up-apps">' + WEB.map(function (w) {
+      var nm = T("app_" + w.slug + "_short", w.name || w.slug);
+      return '<a class="up-app" href="' + esc(w.href || w.sso) + '" data-sso="' + esc(w.sso || "") + '" target="_blank" rel="noopener">'
+        + iconHTML(w) + '<span class="up-app-n">' + esc(nm) + '</span><span class="up-app-go" aria-hidden="true">→</span></a>';
+    }).join("") + "</div>";
+  }
+
+  function meHTML() {
+    var u = state.user || {};
+    return '<div class="up-head">'
+      + '<div class="up-av" aria-hidden="true">' + esc(initial(u)) + '</div>'
+      + '<div class="up-who"><b>' + esc(u.name || u.email || "yukkof") + '</b><span>' + esc(u.email || "") + '</span></div>'
+      + '<span class="up-badge">' + esc(T("uSigned", "已登录")) + '</span>'
+      + '</div>'
+      + '<div class="up-sec">' + esc(T("uWebTitle", "网页版免登录直达")) + '</div>'
+      + appsHTML()
+      + '<div class="up-acts">'
+      + '<a class="up-ghost" href="' + esc(API + "/") + '" target="_blank" rel="noopener">' + esc(T("uCenter", "账号中心")) + '</a>'
+      + '<button class="up-ghost up-out" type="button" data-up="logout">' + esc(T("uLogout", "退出登录")) + '</button>'
+      + '</div>';
+  }
+
+  function formHTML() {
+    var tab = state.tab === "code" ? "code" : "pwd";
+    var head = '<div class="up-head up-head-l">'
+      + '<div class="up-title">' + esc(T("uTitle", "登录 yukkof 账号")) + '</div>'
+      + '<p class="up-sub">' + esc(T("uSub", "")) + '</p></div>';
+    var tabs = '<div class="up-tabs" role="tablist">'
+      + '<button class="up-tab' + (tab === "pwd" ? " is-on" : "") + '" type="button" role="tab" aria-selected="' + (tab === "pwd") + '" data-up="tab" data-tab="pwd">' + esc(T("uTabPwd", "密码登录")) + '</button>'
+      + '<button class="up-tab' + (tab === "code" ? " is-on" : "") + '" type="button" role="tab" aria-selected="' + (tab === "code") + '" data-up="tab" data-tab="code">' + esc(T("uTabCode", "验证码登录")) + '</button>'
+      + '</div>';
+    var emailField = '<label class="up-f"><span>' + esc(T("uEmail", "邮箱")) + '</span>'
+      + '<input class="up-in" id="up-email" type="email" inputmode="email" autocomplete="username" spellcheck="false" autocapitalize="off" placeholder="you@example.com" value="' + esc(state.email) + '"></label>';
+    var body;
+    if (tab === "pwd") {
+      body = emailField
+        + '<label class="up-f"><span>' + esc(T("uPwd", "密码")) + '</span>'
+        + '<input class="up-in" id="up-pwd" type="password" autocomplete="current-password" placeholder="••••••••"></label>';
+    } else {
+      body = emailField
+        + '<div class="up-f"><span>' + esc(T("uCode", "6 位验证码")) + '</span><div class="up-row">'
+        + '<input class="up-in" id="up-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">'
+        + '<button class="up-btn up-send" type="button" data-up="send">' + esc(T("uSend", "发送验证码")) + '</button>'
+        + '</div></div>';
+    }
+    var msg = '<p class="up-msg' + (state.msg ? " is-err" : state.ok ? " is-ok" : "") + '" role="status" aria-live="polite">' + esc(state.msg || state.ok || "") + '</p>';
+    return head + tabs + '<form class="up-form" id="up-form" novalidate>' + body
+      + '<button class="up-btn up-go" type="submit">' + esc(tab === "code" ? T("uLoginCode", "登录 / 自动注册") : T("uLogin", "登录")) + '</button>'
+      + msg + '</form>'
+      + '<div class="up-foot"><span>' + esc(T("uNewHint", "还没有账号？用验证码登录会自动创建。")) + '</span>'
+      + '<a href="' + esc(API + "/") + '" target="_blank" rel="noopener">' + esc(T("uForgot", "忘记密码")) + '</a></div>';
+  }
+
+  function panelHTML() {
+    return (view === "me" && state.token && state.user) ? meHTML() : formHTML();
+  }
+
+  function render() {
+    if (!pop || pop.hidden) return;
+    var keepId = null, keepPos = null, a = document.activeElement;
+    if (a && pop.contains(a) && a.id) {
+      keepId = a.id;
+      try { keepPos = a.selectionStart; } catch (e) {}
+    }
+    pop.innerHTML = panelHTML();
+    pop.setAttribute("aria-label", (view === "me" && state.token && state.user) ? T("uWebTitle", "网页版免登录直达") : T("uTitle", "登录 yukkof 账号"));
+    if (keepId) {
+      var el = document.getElementById(keepId);
+      if (el && pop.contains(el)) {
+        try {
+          el.focus({ preventScroll: true });
+          if (keepPos != null && el.setSelectionRange) el.setSelectionRange(keepPos, keepPos);
+        } catch (e) {}
+      }
+    }
+    tick();
+  }
+
+  function startCount() {
+    if (state.timer) clearInterval(state.timer);
+    state.left = 60;
+    tick();
+    state.timer = setInterval(function () {
+      state.left -= 1;
+      if (state.left <= 0) { state.left = 0; clearInterval(state.timer); state.timer = 0; }
+      tick();
+    }, 1000);
+  }
+  function tick() {
+    var b = $('[data-up="send"]');
+    if (!b) return;
+    if (state.left > 0) {
+      b.disabled = true;
+      b.textContent = T("uResend", "{n} 秒后可重发").replace("{n}", state.left);
+    } else {
+      b.disabled = false;
+      b.textContent = T("uSend", "发送验证码");
+    }
+  }
+
+  function errText(r, kind) {
+    var b = r.body || {};
+    if (r.status === 0) return T("uErrNet", "连不上服务器，检查网络后重试");
+    if (isZh()) {
+      if (b.message) return b.message;
+      if (b.error && b.error !== "too_many_tries") return b.error;
+    }
+    if (r.status === 429) return T("uErrMany", "试太多次了，等一会儿再试");
+    if (r.status === 401) return T("uErrBad", "邮箱或密码不对");
+    if (kind === "code") return T("uErrCode", "验证码不对或已过期");
+    if (kind === "email") return T("uEmailBad", "邮箱格式不对");
+    return T("uErrBad", "邮箱或密码不对");
+  }
+
+  function refreshMe() {
+    if (!state.token) return;
+    api("GET", "/api/auth/me", null, state.token).then(function (r) {
+      if (r.status === 200 && r.body && r.body.user) {
+        state.user = r.body.user;
+        save();
+        paint();
+        if (pop && !pop.hidden && view === "me") render();
+      } else if (r.status === 401) {
+        cleared();
+        view = "form";
+        paint();
+        if (pop && !pop.hidden) render();
+      }
+    });
+  }
+
+  function sendCode() {
+    var emEl = $("#up-email");
+    var em = (emEl ? emEl.value : state.email || "").trim();
+    state.email = em;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+      state.ok = ""; state.msg = T("uEmailBad", "邮箱格式不对");
+      render();
+      return;
+    }
+    var b = $('[data-up="send"]');
+    if (b) { b.disabled = true; b.textContent = T("uSending", "发送中…"); }
+    api("POST", "/api/auth/email/send", { email: em }).then(function (r) {
+      if (r.status === 200) {
+        state.msg = "";
+        state.ok = T("uSent", "验证码已发到 {email}，10 分钟内有效").replace("{email}", em);
+        render();
+        startCount();
+        var c = $("#up-code");
+        if (c) c.focus();
+      } else {
+        state.ok = ""; state.msg = errText(r, "email");
+        render();
+      }
+    });
+  }
+
+  function submitForm(e) {
+    if (e) e.preventDefault();
+    var isCode = state.tab === "code";
+    var emEl = $("#up-email");
+    var em = (emEl ? emEl.value : state.email || "").trim();
+    state.email = em;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+      state.ok = ""; state.msg = T("uEmailBad", "邮箱格式不对");
+      render();
+      var f = $("#up-email"); if (f) f.focus();
+      return;
+    }
+    var path, body, kind;
+    if (isCode) {
+      var cdEl = $("#up-code");
+      var code = String((cdEl && cdEl.value) || "").replace(/\D/g, "");
+      if (code.length !== 6) {
+        state.ok = ""; state.msg = T("uCodeLen", "验证码是 6 位数字");
+        render();
+        return;
+      }
+      path = "/api/auth/email/verify"; body = { email: em, code: code }; kind = "code";
+    } else {
+      var pwEl = $("#up-pwd");
+      var pw = pwEl ? pwEl.value : "";
+      if (!pw) {
+        state.ok = ""; state.msg = T("uFill", "请填邮箱和密码");
+        render();
+        return;
+      }
+      path = "/api/auth/login"; body = { email: em, password: pw }; kind = "pwd";
+    }
+    state.msg = ""; state.ok = "";
+    var sb = $(".up-go");
+    if (sb) { sb.disabled = true; sb.textContent = T("uLogging", "登录中…"); }
+    api("POST", path, body).then(function (r) {
+      if (r.status === 200 && r.body && r.body.token) {
+        state.token = r.body.token;
+        state.user = r.body.user || { email: em };
+        save();
+        view = "me";
+        state.msg = ""; state.ok = "";
+        paint();
+        render();
+        refreshMe();
+        return;
+      }
+      state.ok = ""; state.msg = errText(r, kind);
+      render();
+    });
+  }
+
+  function doLogout() {
+    var t = state.token;
+    cleared();
+    view = "form"; state.tab = "pwd"; state.msg = ""; state.ok = ""; state.left = 0;
+    if (state.timer) { clearInterval(state.timer); state.timer = 0; }
+    tick();
+    paint();
+    render();
+    if (t) api("POST", "/api/auth/logout", {}, t);
+  }
+
+  function mergeCode(base, code) {
+    return base + (base.indexOf("?") >= 0 ? "&" : "?") + "oauth=" + encodeURIComponent(code);
+  }
+  function loadingPage(w) {
+    try {
+      w.opener = null;
+    } catch (e) {}
+    try {
+      var cs = getComputedStyle(document.body);
+      w.document.title = "yukkof";
+      w.document.body.style.cssText = "margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif";
+      w.document.body.style.background = cs.backgroundColor || "";
+      w.document.body.style.color = cs.color || "";
+      w.document.body.innerHTML = '<p style="padding:42px 32px;margin:0">' + esc(T("uOpening", "正在免登录打开…")) + '</p>';
+    } catch (e) {}
+  }
+  function openWithSSO(a) {
+    var href = a.getAttribute("href") || "";
+    var sso = a.getAttribute("data-sso") || "";
+    var w = null;
+    try { w = window.open("about:blank", "_blank"); } catch (e) {}
+    if (w) loadingPage(w);
+    api("POST", "/api/auth/sso/code", {}, state.token).then(function (r) {
+      if (r.status === 200 && r.body && r.body.code) {
+        var target = mergeCode(sso || href, r.body.code);
+        if (w) { try { w.location.replace(target); } catch (e) { location.href = target; } }
+        else location.href = target;
+        return;
+      }
+      if (r.status === 401) { cleared(); view = "form"; paint(); }
+      if (w) { try { w.location.replace(href || sso); } catch (e) { location.href = href || sso; } }
+      else location.href = (href || sso);
+    });
+  }
+
+  function ensurePop() {
+    if (pop) return;
+    pop = document.createElement("div");
+    pop.className = "user-pop";
+    pop.id = "user-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", T("uTitle", "登录 yukkof 账号"));
+    pop.hidden = true;
+    host.appendChild(pop);
+    pop.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("[data-up]") : null;
+      if (!el) return;
+      var act = el.getAttribute("data-up");
+      if (act === "tab") {
+        state.tab = el.getAttribute("data-tab") === "code" ? "code" : "pwd";
+        state.msg = ""; state.ok = "";
+        render();
+        var f = $("#up-email");
+        if (f) { try { f.focus({ preventScroll: true }); } catch (e2) {} }
+      } else if (act === "send") {
+        sendCode();
+      } else if (act === "logout") {
+        doLogout();
+      }
+    });
+    pop.addEventListener("submit", submitForm);
+    pop.addEventListener("input", function (e) {
+      if (e.target && e.target.id === "up-email") state.email = e.target.value;
+    });
+  }
+  function openPop() {
+    ensurePop();
+    view = (state.token && state.user) ? "me" : "form";
+    state.msg = ""; state.ok = "";
+    pop.hidden = false;
+    host.classList.add("open");
+    render();
+    paint();
+    if (view === "form" && window.innerWidth > 700) {
+      var f = $("#up-email");
+      if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    }
+  }
+  function closePop() {
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    host.classList.remove("open");
+    paint();
+  }
+
+  load();
+  paint();
+  if (state.token) refreshMe();
+
+  if (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (pop && !pop.hidden) closePop(); else openPop();
+    });
+  }
+  document.addEventListener("click", function (e) {
+    if (!pop || pop.hidden) return;
+    /* 用 composedPath：点了弹层里的按钮后可能已经把 innerHTML 重画过，e.target 已脱离文档 */
+    var path = e.composedPath ? e.composedPath() : [];
+    if (path.indexOf(host) >= 0 || host.contains(e.target)) return;
+    var lp = document.getElementById("lang-pick");
+    if (lp && path.indexOf(lp) >= 0) return; /* 在语言下拉里点选不算“点外面”，弹层留着并跟着换语言 */
+    closePop();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && pop && !pop.hidden) {
+      closePop();
+      if (btn) { try { btn.focus(); } catch (e2) {} }
+    }
+  });
+  /* 网页版链接（顶栏 nw / 右栏 sapp-direct / 账号卡里的行）已登录时走一次性码免登录；没登录就按原链接打开 */
+  document.addEventListener("click", function (e) {
+    if (!(state.token && state.user)) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[data-sso]") : null;
+    if (!a) return;
+    e.preventDefault();
+    if (pop && !pop.hidden) closePop();
+    openWithSSO(a);
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === K_TOK || e.key === K_USR) {
+      load();
+      paint();
+      if (pop && !pop.hidden) render();
+    }
+  });
+
+  window.__userSync = function () {
+    paint();
+    if (pop && !pop.hidden) render();
+  };
+  var prevAfter = window.__afterLang;
+  window.__afterLang = function (code) {
+    if (prevAfter) { try { prevAfter(code); } catch (e) {} }
+    window.__userSync();
+  };
 })();

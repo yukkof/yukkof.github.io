@@ -320,7 +320,8 @@
       "status": "released",
       "icon": "assets/img/onetodo-icon.png",
       "direct": true,
-      "href": "https://todo.yukkof.com/"
+      "href": "https://todo.yukkof.com/",
+      "sso": "https://todo.yukkof.com/"
     },
     {
       "slug": "curvora-web",
@@ -332,7 +333,8 @@
       "status": "released",
       "icon": "assets/img/curvora-icon.jpg",
       "direct": true,
-      "href": "https://curvora.yukkof.com/"
+      "href": "https://todo.yukkof.com/bm/web",
+      "sso": "https://todo.yukkof.com/bm/web"
     },
     {
       "slug": "arcuva-web",
@@ -344,7 +346,8 @@
       "status": "released",
       "icon": "assets/img/arcuva-icon.jpg",
       "direct": true,
-      "href": "https://remote.yukkof.com/"
+      "href": "https://remote.yukkof.com/",
+      "sso": "https://remote.yukkof.com/app/"
     }
   ]
 }

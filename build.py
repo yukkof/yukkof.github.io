@@ -295,11 +295,41 @@ def app_row_html(app):
         "</span>"
     ) % (icon_html(app, "sm"), esc(slug), esc(name), esc(slug), esc(tagline))
     if app.get("direct") and app.get("href"):
+        # data-sso：已登录 yukkof 账号时，site.js 先换一张一次性登录码再带 ?oauth= 跳过去（免再登）
+        sso = (' data-sso="%s"' % esc(app["sso"])) if app.get("sso") else ""
         return (
-            '<a class="sapp sapp-direct" href="%s" target="_blank" rel="noopener">'
+            '<a class="sapp sapp-direct" href="%s"%s target="_blank" rel="noopener">'
             '%s<span class="sapp-go" aria-hidden="true">↗</span></a>'
-        ) % (esc(app["href"]), body)
+        ) % (esc(app["href"]), sso, body)
     return '<a class="sapp" href="apps/%s/index.html">%s</a>' % (esc(slug), body)
+
+
+def nav_user_html(direct_apps):
+    """顶栏右上角的账号头像入口。未登录 = 细线人像圆钮；已登录 = 渐变圆形头像（首字母）+ 绿点。
+    登录弹层 / 账号菜单的内容由 site.js 按状态现画（文案走它自己的 10 语种字典）。
+    data-web：三个网页版的直达配置（href 普通打开用，sso 已登录免登录跳转用），
+    统一从 data/apps.json 的 direct 条目来，避免前端再抄一份地址。"""
+    web = []
+    for a in direct_apps:
+        web.append({
+            "slug": a["slug"],
+            "name": a.get("name", ""),
+            "href": a.get("href", ""),
+            "sso": a.get("sso") or "",
+            "icon": ("{{ASSETS}}" + a["icon"]) if a.get("icon") else "",
+        })
+    web_attr = esc(json.dumps(web, ensure_ascii=False, separators=(",", ":")))
+    return (
+        '<div class="nav-user" id="nav-user" data-web="%s">'
+        '<button class="user-btn" id="user-btn" type="button" aria-haspopup="dialog" aria-expanded="false"'
+        ' aria-label="登录 / 账号" title="登录 / 账号">'
+        '<svg class="user-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+        ' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-3.5 3.7-6 7.5-6s6.9 2.5 7.5 6"/></svg>'
+        '<span class="user-av" id="user-av" aria-hidden="true" hidden></span>'
+        "</button>"
+        "</div>"
+    ) % web_attr
 
 
 def nav_web_html(direct_apps):
@@ -310,10 +340,11 @@ def nav_web_html(direct_apps):
     for a in direct_apps:
         slug = a["slug"]
         name = a.get("name", "")
+        sso = (' data-sso="%s"' % esc(a["sso"])) if a.get("sso") else ""
         links.append(
-            '<a class="nw" href="%s" target="_blank" rel="noopener" title="%s">'
+            '<a class="nw" href="%s"%s target="_blank" rel="noopener" title="%s">'
             '%s<span class="nw-nm" data-i18n="app_%s_short">%s</span></a>'
-            % (esc(a.get("href", "")), esc(name), icon_html(a, "nw-ic"), esc(slug), esc(name))
+            % (esc(a.get("href", "")), sso, esc(name), icon_html(a, "nw-ic"), esc(slug), esc(name))
         )
     return (
         '<div class="nav-web" role="group" aria-label="网页版登录">'
@@ -643,6 +674,7 @@ def main():
         "WEB_COUNT": len(direct_apps),
         "PLATFORM_COUNT": len(platforms),
         "SOURCE_COUNT": source_count,
+        "NAV_USER": nav_user_html(direct_apps),
     }
 
     index_html = render(
