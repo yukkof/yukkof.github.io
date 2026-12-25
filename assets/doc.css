@@ -457,3 +457,406 @@ html[lang="en"] .lang-en {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================
+   APPS-OVERVIEW-1225（2026-12-25 晚，用户要求）：「我的软件」总览页（apps.html）
+   顶栏「我的软件」点开 = 这一页：先列全部原生 App（封面 + 图标 + 名字 + 一句话 +
+   一段简介 + 平台 + 查看详情），再列全部网页版（点开直接进）。
+   全部沿用 site.css 的变量，明暗主题自动适配；文案走前端 10 语种字典。
+   ============================================================ */
+.wrap-apps {
+  padding-top: 112px;
+  padding-bottom: 20px;
+}
+
+.apps-hero {
+  padding: 16px 0 30px;
+}
+
+.apps-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.apps-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.apps-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  font-weight: 680;
+  color: var(--fg);
+}
+
+.apps-lede {
+  margin: 0 0 18px;
+  max-width: 660px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--fg-2);
+}
+
+.apps-plats-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.apps-plat-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 11.5px;
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.apps-sec {
+  padding: 20px 0 6px;
+}
+
+.apps-sec + .apps-sec {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.apps-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.apps-sec-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.apps-sec-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 23px;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- 原生 App 大卡片 ---------- */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.appc {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 12px 34px -26px rgba(0, 0, 0, 0.6);
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+
+.appc:hover,
+.appc:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+
+.appc:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+}
+
+.appc-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(128, 145, 255, 0.2), rgba(69, 214, 155, 0.1));
+}
+
+.appc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.appc:hover .appc-media img {
+  transform: scale(1.035);
+}
+
+.appc-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 15px 17px 15px;
+}
+
+.appc-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+
+.appc-ico {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 6px 16px -9px rgba(0, 0, 0, 0.7);
+}
+
+.appc-ttl {
+  min-width: 0;
+}
+
+.appc-name {
+  margin: 0 0 2px;
+  font-size: 15.5px;
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.appc-tag {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+.appc-desc {
+  flex: 1;
+  margin: 0 0 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: var(--fg-3);
+}
+
+.appc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+}
+
+.appc-plats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.appc-plat {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 10.5px;
+  font-weight: 620;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.appc-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.appc-arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease);
+}
+
+.appc:hover .appc-arrow {
+  transform: translateX(3px);
+}
+
+[dir="rtl"] .appc-arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .appc:hover .appc-arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+
+/* ---------- 网页版小卡片 ---------- */
+.apps-web-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.appw {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.appw:hover,
+.appw:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+
+.appw:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+}
+
+.appw-ico {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.appw-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.appw-name {
+  font-size: 14px;
+  font-weight: 680;
+  line-height: 1.3;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appw-tag {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fg-3);
+}
+
+.appw-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.apps-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+
+.apps-foot-note {
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 980px) {
+  .apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .apps-web-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .wrap-apps {
+    padding-top: 88px;
+  }
+  .apps-hero {
+    padding: 10px 0 22px;
+  }
+  .apps-sec + .apps-sec {
+    margin-top: 30px;
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .apps-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .appc-media {
+    aspect-ratio: 16 / 8.8;
+  }
+  .appc-body {
+    padding: 14px 15px;
+  }
+  .appc-desc {
+    -webkit-line-clamp: 4;
+  }
+}

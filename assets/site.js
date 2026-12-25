@@ -779,6 +779,90 @@
   });
 
   window.__I18N = I18N;
+  /* APPS-OVERVIEW-1225（2026-12-25 晚）：「我的软件」总览页 apps.html 的 10 语种文案 */
+  var APPS_PAGE_I18N = {
+    zh: {
+      appsPageTitle: "我的软件",
+      appsPageLede: "这里放着自己做的小软件：visionOS、Windows、Android 上的原生 App，也有不用安装、打开浏览器就能用的网页版。点开任意一个看详细介绍。",
+      appsStoreTitle: "原生 App",
+      appMore: "查看详情",
+      appOpen: "打开"
+    },
+    "zh-hant": {
+      appsPageTitle: "我的軟體",
+      appsPageLede: "這裡放著自己做的小軟體：visionOS、Windows、Android 上的原生 App，也有不用安裝、打開瀏覽器就能用的網頁版。點開任意一個看詳細介紹。",
+      appsStoreTitle: "原生 App",
+      appMore: "查看詳情",
+      appOpen: "開啟"
+    },
+    en: {
+      appsPageTitle: "My apps",
+      appsPageLede: "Small apps I build myself: native apps for visionOS, Windows and Android, plus web versions that open right in your browser. Open any one for details.",
+      appsStoreTitle: "Native apps",
+      appMore: "Details",
+      appOpen: "Open"
+    },
+    ja: {
+      appsPageTitle: "マイアプリ",
+      appsPageLede: "ここにあるのは自分で作った小さなアプリ。visionOS・Windows・Android のネイティブアプリと、インストール不要でブラウザから使えるウェブ版があります。気になるものを開いてみてください。",
+      appsStoreTitle: "ネイティブアプリ",
+      appMore: "詳細を見る",
+      appOpen: "開く"
+    },
+    ko: {
+      appsPageTitle: "내 앱",
+      appsPageLede: "제가 직접 만든 작은 앱들입니다. visionOS·Windows·Android 네이티브 앱과 설치 없이 브라우저에서 바로 쓰는 웹 버전이 있습니다. 아무거나 눌러 자세히 보세요.",
+      appsStoreTitle: "네이티브 앱",
+      appMore: "자세히 보기",
+      appOpen: "열기"
+    },
+    es: {
+      appsPageTitle: "Mis apps",
+      appsPageLede: "Pequeñas apps hechas por mí: apps nativas para visionOS, Windows y Android, y versiones web que se abren en el navegador. Abre cualquiera para ver los detalles.",
+      appsStoreTitle: "Apps nativas",
+      appMore: "Ver detalles",
+      appOpen: "Abrir"
+    },
+    fr: {
+      appsPageTitle: "Mes apps",
+      appsPageLede: "De petites apps que je fais moi-même : natives pour visionOS, Windows et Android, et des versions web qui s'ouvrent dans le navigateur. Ouvrez-en une pour les détails.",
+      appsStoreTitle: "Apps natives",
+      appMore: "Voir les détails",
+      appOpen: "Ouvrir"
+    },
+    de: {
+      appsPageTitle: "Meine Apps",
+      appsPageLede: "Kleine Apps, die ich selbst baue: native Apps für visionOS, Windows und Android, dazu Web-Versionen, die direkt im Browser laufen. Einfach eine öffnen für Details.",
+      appsStoreTitle: "Native Apps",
+      appMore: "Details ansehen",
+      appOpen: "Öffnen"
+    },
+    pt: {
+      appsPageTitle: "Meus apps",
+      appsPageLede: "Pequenos apps que eu mesmo faço: apps nativos para visionOS, Windows e Android, e versões web que abrem no navegador. Abra qualquer um para ver os detalhes.",
+      appsStoreTitle: "Apps nativos",
+      appMore: "Ver detalhes",
+      appOpen: "Abrir"
+    },
+    ru: {
+      appsPageTitle: "Мои приложения",
+      appsPageLede: "Небольшие приложения, которые я делаю сам: нативные для visionOS, Windows и Android, а также веб-версии, открывающиеся прямо в браузере. Откройте любое, чтобы узнать подробности.",
+      appsStoreTitle: "Нативные приложения",
+      appMore: "Подробнее",
+      appOpen: "Открыть"
+    },
+    ar: {
+      appsPageTitle: "تطبيقاتي",
+      appsPageLede: "تطبيقات صغيرة أصنعها بنفسي: تطبيقات أصلية لـ visionOS وWindows وAndroid، ونسخ ويب تعمل مباشرة في المتصفح. افتح أيًّا منها لمعرفة التفاصيل.",
+      appsStoreTitle: "تطبيقات أصلية",
+      appMore: "التفاصيل",
+      appOpen: "فتح"
+    }
+  };
+  Object.keys(APPS_PAGE_I18N).forEach(function (c) {
+    if (!I18N[c]) return;
+    Object.keys(APPS_PAGE_I18N[c]).forEach(function (k) { I18N[c][k] = APPS_PAGE_I18N[c][k]; });
+  });
 
   function pickLang() {
     var saved = "";
@@ -806,6 +890,11 @@
       var v = d[el.getAttribute("data-i18n-ph")];
       if (v != null) el.setAttribute("placeholder", v);
     });
+    /* 简体 / 繁體：带 data-zh-hant 的简介跟着版本换字（英文由 applyDocLang 处理，其它语种保留原文） */
+    document.querySelectorAll("[data-zh-hant]").forEach(function (el) {
+      var v = code === "zh-hant" ? el.getAttribute("data-zh-hant") : (code === "zh" || code === "zh-hans" ? el.getAttribute("data-zh") : null);
+      if (v) el.textContent = v;
+    });
     document.querySelectorAll("[data-i18n-label]").forEach(function (el) {
       var v = d[el.getAttribute("data-i18n-label")];
       if (v != null) {
@@ -823,6 +912,14 @@
       document.title = hm.title;
       var md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute("content", hm.desc);
+    }
+    /* 内页（我的软件总览页）：标题 / 描述换成这一页自己的，不沿用首页标题 */
+    if (document.body && document.body.classList.contains("apps-page")) {
+      var bw = document.querySelector(".brand-word");
+      var sn = (bw && bw.textContent.trim()) || "yukkof";
+      document.title = sn + " — " + (d.navApps || "我的软件");
+      var md2 = document.querySelector('meta[name="description"]');
+      if (md2 && d.appsPageLede) md2.setAttribute("content", d.appsPageLede);
     }
     document.querySelectorAll(".lang-opt").forEach(function (o) {
       o.setAttribute("aria-selected", String(o.getAttribute("data-lang") === code));
@@ -975,6 +1072,7 @@
       applyHomeLang(pickLang());
       wireLangPick(function (code) {
         localStorage.setItem("lang", code);
+        applyDocLang(code === "en" ? "en" : "zh");
         applyHomeLang(code);
       });
     }
@@ -1464,10 +1562,10 @@
 
   /* 索引：固定页面（关键词中英双语都收，换界面语言也能搜到） */
   var PAGES = [
-    { key: "navPricing", href: "pricing.html", kw: "定价 pricing 价格 购买 price 买断" },
     { key: "terms", href: "terms.html", kw: "服务条款 terms 协议 条款" },
     { key: "privacy", href: "privacy.html", kw: "隐私政策 privacy 隐私 数据" },
     { key: "sources", href: "sources.html", kw: "新闻来源 sources rss 版权 来源" },
+    { key: "navApps", href: "apps.html", kw: "我的软件 软件 apps 作品 产品 下载 买断 总览 全部软件" },
     { key: "navOne", href: "potato/index.html", kw: "一件清单 onetodo todo 待办 清单 任务 日历 记账" }
   ];
 
@@ -3226,4 +3324,11 @@
   window.addEventListener("beforeunload", function () {
     try { synth.cancel(); } catch (e) {}
   });
+})();
+
+/* APPS-OVERVIEW-1225：我的软件总览页（apps.html）顶栏高亮「我的软件」 */
+(function () {
+  if (!document.body || !document.body.classList.contains("apps-page")) return;
+  var a = document.querySelector('.nav-links a[data-i18n="navApps"]');
+  if (a) a.classList.add("is-active");
 })();

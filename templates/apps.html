@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的软件 — {{SITE_NAME}}</title>
+<meta name="description" content="{{INTRO}}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="我的软件 — {{SITE_NAME}}">
+<meta property="og:description" content="{{TAGLINE}}">
+<meta property="og:image" content="{{ASSETS}}assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ASSETS}}assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<link rel="stylesheet" href="{{ASSETS}}assets/site.css">
+<link rel="stylesheet" href="{{ASSETS}}assets/doc.css">
+</head>
+<body class="apps-page" data-sources="{{SOURCE_COUNT}}" data-email="{{EMAIL}}">
+
+<div class="nav-shell">
+  <nav class="nav">
+    <a class="brand" href="{{ASSETS}}index.html">
+      <span class="brand-word" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>{{BRAND_CURSOR}}
+    </a>
+    <div class="nav-links">{{NAV_LINKS}}</div>
+    <span class="nav-spacer"></span>
+    <div class="lang-pick" id="lang-pick">
+      <button class="lang-pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span id="lang-cur">简体中文</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div class="lang-pick-menu" id="lang-pick-menu" role="listbox">{{LANG_OPTIONS}}</div>
+    </div>
+    {{NAV_USER}}
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题"></button>
+  </nav>
+</div>
+
+<main class="wrap wrap-apps">
+
+  <header class="apps-hero">
+    <span class="apps-eyebrow">My Apps</span>
+    <h1 data-i18n="appsPageTitle">我的软件</h1>
+    <p class="apps-lede" data-i18n="appsPageLede">放在这里的是我自己做的小软件：visionOS、Windows、Android 上的原生 App，也有不用安装、打开浏览器就能用的网页版。点开任意一个看详细介绍。</p>
+    <div class="apps-plats-hero">{{HERO_PLATS}}</div>
+  </header>
+
+  <section class="apps-sec" aria-labelledby="apps-store-title">
+    <div class="apps-sec-head">
+      <h2 class="apps-sec-title" id="apps-store-title" data-i18n="appsStoreTitle">原生 App</h2>
+      <span class="apps-sec-count">{{APP_COUNT}}</span>
+    </div>
+    <div class="apps-grid">{{APPS_GRID}}</div>
+  </section>
+
+  <section class="apps-sec apps-sec-web" aria-labelledby="apps-web-title">
+    <div class="apps-sec-head">
+      <h2 class="apps-sec-title" id="apps-web-title" data-i18n="webTitle">网页版 · 直接登录</h2>
+      <span class="apps-sec-count">{{WEB_COUNT}}</span>
+    </div>
+    <div class="apps-web-grid">{{WEB_GRID}}</div>
+    <p class="apps-note" data-i18n="webNote">不用安装，点开就在浏览器里登录使用。</p>
+  </section>
+
+  <p class="apps-note apps-foot-note" data-i18n="sideNote">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情。</p>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</div>
+        <div class="footer-note" data-zh="{{COPYRIGHT}}" data-en="{{COPYRIGHT_EN}}">{{COPYRIGHT}}</div>
+      </div>
+      <div class="footer-links">{{FOOTER_LINKS}}</div>
+    </div>
+    <div class="footer-wordmark">{{BRAND_WORDMARK}}</div>
+  </div>
+</footer>
+
+<script src="{{ASSETS}}assets/site.js"></script>
+</body>
+</html>

@@ -490,6 +490,94 @@ def app_row_html(app):
     return '<a class="sapp" href="apps/%s/index.html">%s</a>' % (esc(slug), body)
 
 
+def _clip_text(s, n):
+    s = re.sub(r"\s+", " ", (s or "")).strip()
+    return s if len(s) <= n else s[: n - 1].rstrip("，,。.；; ") + "…"
+
+
+def app_overview_card_html(app):
+    """「我的软件」总览页（apps.html）里的原生 App 大卡片：
+    封面截图 + 图标 + 名字 + 一句话（10 语种）+ 一段简介（中/英）+ 平台标签 + 查看详情。"""
+    slug = app["slug"]
+    name = app.get("name", "")
+    tagline = app.get("tagline", "")
+    zh = (app.get("description") or "").strip()
+    en = (app.get("descriptionEn") or zh).strip()
+    zh1 = _clip_text(zh.split("\n")[0] if zh else tagline, 88)
+    en_lines = [x.strip() for x in en.split("\n") if x.strip()]
+    en1 = _clip_text(en_lines[0] if en_lines else zh1, 160)
+    # 繁體版也有一份繁体简介（OpenCC s2t；没装 OpenCC 时退回简体）
+    try:
+        import zh_conv
+        zh1_hant = zh_conv.convert(zh1, "zh-hant")
+    except Exception:
+        zh1_hant = zh1
+    shots = [x for x in (app.get("screenshots") or []) if isinstance(x, str) and x]
+    shot = shots[0] if shots else ""
+    if shot:
+        media = '<div class="appc-media"><img src="%s" alt="" loading="lazy" decoding="async"></div>' % esc(shot)
+    else:
+        media = '<div class="appc-media appc-media-empty" aria-hidden="true"></div>'
+    icon = app.get("icon") or ""
+    ico = (
+        '<img class="appc-ico" src="%s" alt="" decoding="async" width="46" height="46">' % esc(icon)
+        if icon
+        else ""
+    )
+    plats = "".join('<span class="appc-plat">%s</span>' % esc(p) for p in (app.get("platforms") or []))
+    return (
+        '<a class="appc" href="apps/%s/index.html">'
+        "%s"
+        '<div class="appc-body">'
+        '<div class="appc-head">%s<div class="appc-ttl">'
+        '<h3 class="appc-name" data-i18n="app_%s_name">%s</h3>'
+        '<p class="appc-tag" data-i18n="app_%s_tag">%s</p>'
+        "</div></div>"
+        '<p class="appc-desc" data-zh="%s" data-zh-hant="%s" data-en="%s">%s</p>'
+        '<div class="appc-foot"><span class="appc-plats">%s</span>'
+        '<span class="appc-more"><span data-i18n="appMore">查看详情</span>'
+        '<span class="appc-arrow" aria-hidden="true">→</span></span></div>'
+        "</div></a>"
+    ) % (
+        esc(slug),
+        media,
+        ico,
+        esc(slug),
+        esc(name),
+        esc(slug),
+        esc(tagline),
+        esc(zh1),
+        esc(zh1_hant),
+        esc(en1),
+        esc(zh1),
+        plats,
+    )
+
+
+def web_overview_card_html(app):
+    """总览页里的网页版小卡片（点开直接进对应网页版；已登录时 data-sso 免登录）。"""
+    slug = app["slug"]
+    name = app.get("name", "")
+    tagline = app.get("tagline", "")
+    sso = (' data-sso="%s"' % esc(app["sso"])) if app.get("sso") else ""
+    icon = app.get("icon") or ""
+    ico = (
+        '<img class="appw-ico" src="%s" alt="" decoding="async" width="42" height="42">' % esc(icon)
+        if icon
+        else ""
+    )
+    return (
+        '<a class="appw" href="%s"%s target="_blank" rel="noopener">'
+        "%s"
+        '<span class="appw-txt">'
+        '<b class="appw-name" data-i18n="app_%s_name">%s</b>'
+        '<span class="appw-tag" data-i18n="app_%s_tag">%s</span>'
+        "</span>"
+        '<span class="appw-go"><span data-i18n="appOpen">打开</span>'
+        '<span aria-hidden="true">↗</span></span></a>'
+    ) % (esc(app.get("href") or "#"), sso, ico, esc(slug), esc(name), esc(slug), esc(tagline))
+
+
 def nav_user_html(direct_apps):
     """顶栏右上角的账号头像入口。未登录 = 细线人像圆钮；已登录 = 渐变圆形头像（首字母）+ 绿点。
     登录弹层 / 账号菜单的内容由 site.js 按状态现画（文案走它自己的 10 语种字典）。
@@ -789,26 +877,26 @@ def sources_body_html(editions, sources):
 # ---------------- 导航与页脚链接 ----------------
 
 def nav_links_html(home, assets, github, email):
+    # APPS-PAGE-1225：「我的软件」指向独立总览页 apps.html（不再跳首页右栏 #library）；定价入口已删除
     links = (
         '<a href="%s#news" data-i18n="navNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
-        '<a href="%s#library" data-i18n="navApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
-        '<a href="%spricing.html" data-i18n="navPricing" data-zh="定价" data-en="Pricing">定价</a>'
-    ) % (home, home, assets)
+        '<a href="%sapps.html" data-i18n="navApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
+    ) % (home, assets)
     if email:
         links += '<a href="mailto:%s" data-i18n="navContact" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
     return links
 
 
 def footer_links_html(home, assets, github, email):
+    # APPS-PAGE-1225：页脚「我的软件」同样指向 apps.html；「定价」入口已删除
     links = (
         '<a href="%s#news" data-i18n="footerNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
-        '<a href="%s#library" data-i18n="footerApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
+        '<a href="%sapps.html" data-i18n="footerApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
         '<a href="%spotato/" data-i18n="footerOne" data-zh="一件清单" data-en="OneTodo">一件清单</a>'
-        '<a href="%spricing.html" data-i18n="footerPricing" data-zh="定价" data-en="Pricing">定价</a>'
         '<a href="%sterms.html" data-i18n="footerTerms" data-zh="服务条款" data-en="Terms">服务条款</a>'
         '<a href="%sprivacy.html" data-i18n="footerPrivacy" data-zh="隐私政策" data-en="Privacy">隐私政策</a>'
         '<a href="%ssources.html" data-i18n="footerSources" data-zh="新闻来源" data-en="News sources">新闻来源</a>'
-    ) % (home, home, assets, assets, assets, assets, assets)
+    ) % (home, assets, assets, assets, assets, assets)
     if email:
         links += '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
     return links
@@ -994,10 +1082,10 @@ def main():
     )
     write(os.path.join(BASE, "index.html"), index_html)
 
-    # 条款 / 隐私 / 定价 / 新闻来源（放在根目录，路径不带前缀）
+    # 条款 / 隐私 / 新闻来源（放在根目录，路径不带前缀）；定价页已删除（APPS-PAGE-1225）
     doc_pages = []
     sources_body = sources_body_html(editions, sources)
-    for name in ("terms", "privacy", "pricing", "sources", "news"):
+    for name in ("terms", "privacy", "sources", "news"):
         tpl_path = os.path.join(TPL, name + ".html")
         if not os.path.exists(tpl_path):
             continue
@@ -1014,6 +1102,26 @@ def main():
         )
         write(os.path.join(BASE, name + ".html"), doc)
         doc_pages.append(name + ".html")
+
+    # 「我的软件」总览页（apps.html）：顶栏 / 页脚点「我的软件」打开这一页
+    apps_tpl_path = os.path.join(TPL, "apps.html")
+    if os.path.exists(apps_tpl_path):
+        hero_plats = "".join('<span class="apps-plat-chip">%s</span>' % esc(p) for p in platforms)
+        apps_doc = render(
+            read(apps_tpl_path),
+            dict(
+                common,
+                ASSETS="",
+                NAV_LINKS=nav_links_html("index.html", "", github, email),
+                FOOTER_LINKS=footer_links_html("index.html", "", github, email),
+                LANG_OPTIONS=lang_options,
+                APPS_GRID="".join(app_overview_card_html(a) for a in store_apps),
+                WEB_GRID="".join(web_overview_card_html(a) for a in direct_apps),
+                HERO_PLATS=hero_plats,
+            ),
+        )
+        write(os.path.join(BASE, "apps.html"), apps_doc)
+        doc_pages.append("apps.html")
 
     for a in page_apps:
         body = render(

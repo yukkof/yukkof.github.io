@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的软件 — yukkof</title>
+<meta name="description" content="每天从各家媒体公开的 RSS 里挑值得看的新闻——科技之外还有财经、科学、汽车、游戏、健康、体育、文化、社会；也顺便放着我做的小软件：给 Apple Vision Pro 的空间影院、CAD 查看器、空间看图、曲面远程桌面、弧形标签页浏览器，还有 Windows 和安卓的本地音乐播放器。一次性买断，没有订阅、不用注册账号、不联网也不上传。">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="我的软件 — yukkof">
+<meta property="og:description" content="每日新鲜事，和我的小软件">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body class="apps-page" data-sources="81" data-email="495509885@qq.com">
+
+<div class="nav-shell">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-word" data-zh="yukkof" data-en="yukkof">yukkof</span><span class="brand-cursor" aria-hidden="true"></span>
+    </a>
+    <div class="nav-links"><a href="index.html#news" data-i18n="navNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a><a href="apps.html" data-i18n="navApps" data-zh="我的软件" data-en="Apps">我的软件</a><a href="mailto:495509885@qq.com" data-i18n="navContact" data-zh="联系" data-en="Contact">联系</a></div>
+    <span class="nav-spacer"></span>
+    <div class="lang-pick" id="lang-pick">
+      <button class="lang-pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span id="lang-cur">简体中文</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div class="lang-pick-menu" id="lang-pick-menu" role="listbox"><button class="lang-opt" type="button" role="option" data-lang="zh-hans" lang="zh-hans" aria-selected="true">简体中文</button><button class="lang-opt" type="button" role="option" data-lang="zh-hant" lang="zh-hant" aria-selected="false">繁體中文</button><button class="lang-opt" type="button" role="option" data-lang="en" lang="en" aria-selected="false">English</button><button class="lang-opt" type="button" role="option" data-lang="ja" lang="ja" aria-selected="false">日本語</button><button class="lang-opt" type="button" role="option" data-lang="ko" lang="ko" aria-selected="false">한국어</button><button class="lang-opt" type="button" role="option" data-lang="es" lang="es" aria-selected="false">Español</button><button class="lang-opt" type="button" role="option" data-lang="fr" lang="fr" aria-selected="false">Français</button><button class="lang-opt" type="button" role="option" data-lang="de" lang="de" aria-selected="false">Deutsch</button><button class="lang-opt" type="button" role="option" data-lang="pt" lang="pt" aria-selected="false">Português</button><button class="lang-opt" type="button" role="option" data-lang="ru" lang="ru" aria-selected="false">Русский</button><button class="lang-opt" type="button" role="option" data-lang="ar" lang="ar" aria-selected="false">العربية</button></div>
+    </div>
+    <div class="nav-user" id="nav-user" data-web="[{&quot;slug&quot;:&quot;onetodo-web&quot;,&quot;name&quot;:&quot;一件清单&quot;,&quot;href&quot;:&quot;https://todo.yukkof.com/&quot;,&quot;sso&quot;:&quot;https://todo.yukkof.com/&quot;,&quot;icon&quot;:&quot;assets/img/onetodo-icon.png&quot;},{&quot;slug&quot;:&quot;curvora-web&quot;,&quot;name&quot;:&quot;Curvora 网页版&quot;,&quot;href&quot;:&quot;https://todo.yukkof.com/bm/web&quot;,&quot;sso&quot;:&quot;https://todo.yukkof.com/bm/web&quot;,&quot;icon&quot;:&quot;assets/img/curvora-icon.jpg&quot;},{&quot;slug&quot;:&quot;arcuva-web&quot;,&quot;name&quot;:&quot;Arcuva 网页版&quot;,&quot;href&quot;:&quot;https://remote.yukkof.com/&quot;,&quot;sso&quot;:&quot;https://remote.yukkof.com/app/&quot;,&quot;icon&quot;:&quot;assets/img/arcuva-icon.jpg&quot;}]"><button class="user-btn" id="user-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="登录 / 账号" title="登录 / 账号"><svg class="user-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-3.5 3.7-6 7.5-6s6.9 2.5 7.5 6"/></svg><span class="user-av" id="user-av" aria-hidden="true" hidden></span></button></div>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题"></button>
+  </nav>
+</div>
+
+<main class="wrap wrap-apps">
+
+  <header class="apps-hero">
+    <span class="apps-eyebrow">My Apps</span>
+    <h1 data-i18n="appsPageTitle">我的软件</h1>
+    <p class="apps-lede" data-i18n="appsPageLede">放在这里的是我自己做的小软件：visionOS、Windows、Android 上的原生 App，也有不用安装、打开浏览器就能用的网页版。点开任意一个看详细介绍。</p>
+    <div class="apps-plats-hero"><span class="apps-plat-chip">Android</span><span class="apps-plat-chip">Web</span><span class="apps-plat-chip">Windows</span><span class="apps-plat-chip">visionOS</span></div>
+  </header>
+
+  <section class="apps-sec" aria-labelledby="apps-store-title">
+    <div class="apps-sec-head">
+      <h2 class="apps-sec-title" id="apps-store-title" data-i18n="appsStoreTitle">原生 App</h2>
+      <span class="apps-sec-count">6</span>
+    </div>
+    <div class="apps-grid"><a class="appc" href="apps/duskflow/index.html"><div class="appc-media"><img src="assets/img/duskflow-1.jpg" alt="" loading="lazy" decoding="async"></div><div class="appc-body"><div class="appc-head"><img class="appc-ico" src="assets/img/duskflow-icon.jpg" alt="" decoding="async" width="46" height="46"><div class="appc-ttl"><h3 class="appc-name" data-i18n="app_duskflow_name">Duskflow</h3><p class="appc-tag" data-i18n="app_duskflow_tag">本地音乐播放器，专辑封面摆成一面可以转动的墙</p></div></div><p class="appc-desc" data-zh="Duskflow 是一个本地音乐播放器。它不联网、不接管你的音乐库、不复制也不转换文件——你放在哪里的歌，它就在哪里播。" data-zh-hant="Duskflow 是一個本地音樂播放器。它不聯網、不接管你的音樂庫、不復制也不轉換文件——你放在哪裏的歌，它就在哪裏播。" data-en="Duskflow is a local music player. It never goes online, never takes over your library, and never copies or converts your files — your music plays right where i…">Duskflow 是一个本地音乐播放器。它不联网、不接管你的音乐库、不复制也不转换文件——你放在哪里的歌，它就在哪里播。</p><div class="appc-foot"><span class="appc-plats"><span class="appc-plat">visionOS</span><span class="appc-plat">Windows</span><span class="appc-plat">Android</span></span><span class="appc-more"><span data-i18n="appMore">查看详情</span><span class="appc-arrow" aria-hidden="true">→</span></span></div></div></a><a class="appc" href="apps/skytela/index.html"><div class="appc-media"><img src="assets/img/skytela-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="appc-body"><div class="appc-head"><img class="appc-ico" src="assets/img/skytela-icon.jpg" alt="" decoding="async" width="46" height="46"><div class="appc-ttl"><h3 class="appc-name" data-i18n="app_skytela_name">Skytela Player</h3><p class="appc-tag" data-i18n="app_skytela_tag">躺着看的空间私人影院，全格式解码</p></div></div><p class="appc-desc" data-zh="给 Apple Vision Pro 做的空间视频播放器。屏幕可以放到墙上、半空、或者头顶，然后躺下看。" data-zh-hant="給 Apple Vision Pro 做的空間視頻播放器。屏幕可以放到牆上、半空、或者頭頂，然後躺下看。" data-en="A spatial video player for Apple Vision Pro. Put the screen on a wall, in mid-air, or overhead — then lie back.">给 Apple Vision Pro 做的空间视频播放器。屏幕可以放到墙上、半空、或者头顶，然后躺下看。</p><div class="appc-foot"><span class="appc-plats"><span class="appc-plat">visionOS</span></span><span class="appc-more"><span data-i18n="appMore">查看详情</span><span class="appc-arrow" aria-hidden="true">→</span></span></div></div></a><a class="appc" href="apps/photo3dx/index.html"><div class="appc-media"><img src="assets/img/photo3dx-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="appc-body"><div class="appc-head"><img class="appc-ico" src="assets/img/photo3dx-icon.jpg" alt="" decoding="async" width="46" height="46"><div class="appc-ttl"><h3 class="appc-name" data-i18n="app_photo3dx_name">Photo3DX</h3><p class="appc-tag" data-i18n="app_photo3dx_tag">空间看图，全景照片把你整个人包住</p></div></div><p class="appc-desc" data-zh="Photo3DX 把照片变成可以走进去的空间，同时也是一套完整的文件管理器。全景照片会完全包围你，普通照片会获得真实的深度感，设备上和云盘里的文件都能像在电脑上一样整理。" data-zh-hant="Photo3DX 把照片變成可以走進去的空間，同時也是一套完整的文件管理器。全景照片會完全包圍你，普通照片會獲得真實的深度感，設備上和雲盤裏的文件都能像在電腦上一樣整理。" data-en="Photo3DX turns pictures into places you can step into — and it is a full file manager as well. Panoramas wrap all the way around you, ordinary photos gain real…">Photo3DX 把照片变成可以走进去的空间，同时也是一套完整的文件管理器。全景照片会完全包围你，普通照片会获得真实的深度感，设备上和云盘里的文件都能像在电脑上一样整理。</p><div class="appc-foot"><span class="appc-plats"><span class="appc-plat">visionOS</span></span><span class="appc-more"><span data-i18n="appMore">查看详情</span><span class="appc-arrow" aria-hidden="true">→</span></span></div></div></a><a class="appc" href="apps/isomira/index.html"><div class="appc-media"><img src="assets/img/isomira-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="appc-body"><div class="appc-head"><img class="appc-ico" src="assets/img/isomira-icon.jpg" alt="" decoding="async" width="46" height="46"><div class="appc-ttl"><h3 class="appc-name" data-i18n="app_isomira_name">IsomiraCAD</h3><p class="appc-tag" data-i18n="app_isomira_tag">把三维 CAD 模型从屏幕里拿出来，摆在真实空间</p></div></div><p class="appc-desc" data-zh="IsomiraCAD 是一款专为 Apple Vision Pro 打造的 CAD 查看器。它用自建的几何内核在本地解析 STEP、STL、OBJ、USDZ 文件，一比一还原…" data-zh-hant="IsomiraCAD 是一款專爲 Apple Vision Pro 打造的 CAD 查看器。它用自建的幾何內核在本地解析 STEP、STL、OBJ、USDZ 文件，一比一還原…" data-en="IsomiraCAD is a CAD viewer built for Apple Vision Pro. Its own geometry kernel parses STEP, STL, OBJ and USDZ locally, true to scale, with no network and no up…">IsomiraCAD 是一款专为 Apple Vision Pro 打造的 CAD 查看器。它用自建的几何内核在本地解析 STEP、STL、OBJ、USDZ 文件，一比一还原…</p><div class="appc-foot"><span class="appc-plats"><span class="appc-plat">visionOS</span></span><span class="appc-more"><span data-i18n="appMore">查看详情</span><span class="appc-arrow" aria-hidden="true">→</span></span></div></div></a><a class="appc" href="apps/curvora/index.html"><div class="appc-media"><img src="assets/img/curvora-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="appc-body"><div class="appc-head"><img class="appc-ico" src="assets/img/curvora-icon.jpg" alt="" decoding="async" width="46" height="46"><div class="appc-ttl"><h3 class="appc-name" data-i18n="app_curvora_name">Curvora Browser</h3><p class="appc-tag" data-i18n="app_curvora_tag">标签页沿着弧线展开的 visionOS 浏览器</p></div></div><p class="appc-desc" data-zh="Curvora Browser 是一个干净、快速的网页浏览器，按你在空间里真实的浏览习惯来做。" data-zh-hant="Curvora Browser 是一個乾淨、快速的網頁瀏覽器，按你在空間裏真實的瀏覽習慣來做。" data-en="Curvora Browser is a clean, fast web browser built for the way you actually browse in space.">Curvora Browser 是一个干净、快速的网页浏览器，按你在空间里真实的浏览习惯来做。</p><div class="appc-foot"><span class="appc-plats"><span class="appc-plat">visionOS</span></span><span class="appc-more"><span data-i18n="appMore">查看详情</span><span class="appc-arrow" aria-hidden="true">→</span></span></div></div></a><a class="appc" href="apps/arcuva/index.html"><div class="appc-media"><img src="assets/img/arcuva-1.jpg" alt="" loading="lazy" decoding="async"></div><div class="appc-body"><div class="appc-head"><img class="appc-ico" src="assets/img/arcuva-icon.jpg" alt="" decoding="async" width="46" height="46"><div class="appc-ttl"><h3 class="appc-name" data-i18n="app_arcuva_name">Arcuva Remote desktop</h3><p class="appc-tag" data-i18n="app_arcuva_tag">把 Windows 放进一块可以弯曲的带鱼屏</p></div></div><p class="appc-desc" data-zh="弧境 Arcuva 是为 Apple Vision Pro 设计的空间计算远程桌面。它把你的 Windows 电脑放进一块可以弯曲的超宽屏：曲率、尺寸、视距都能调，从平面一直…" data-zh-hant="弧境 Arcuva 是爲 Apple Vision Pro 設計的空間計算遠程桌面。它把你的 Windows 電腦放進一塊可以彎曲的超寬屏：曲率、尺寸、視距都能調，從平面一直…" data-en="Arcuva is a spatial computing remote desktop app for Apple Vision Pro. It puts your Windows PC on a curved ultrawide screen: adjust curvature, size and viewing…">弧境 Arcuva 是为 Apple Vision Pro 设计的空间计算远程桌面。它把你的 Windows 电脑放进一块可以弯曲的超宽屏：曲率、尺寸、视距都能调，从平面一直…</p><div class="appc-foot"><span class="appc-plats"><span class="appc-plat">visionOS</span></span><span class="appc-more"><span data-i18n="appMore">查看详情</span><span class="appc-arrow" aria-hidden="true">→</span></span></div></div></a></div>
+  </section>
+
+  <section class="apps-sec apps-sec-web" aria-labelledby="apps-web-title">
+    <div class="apps-sec-head">
+      <h2 class="apps-sec-title" id="apps-web-title" data-i18n="webTitle">网页版 · 直接登录</h2>
+      <span class="apps-sec-count">3</span>
+    </div>
+    <div class="apps-web-grid"><a class="appw" href="https://todo.yukkof.com/" data-sso="https://todo.yukkof.com/" target="_blank" rel="noopener"><img class="appw-ico" src="assets/img/onetodo-icon.png" alt="" decoding="async" width="42" height="42"><span class="appw-txt"><b class="appw-name" data-i18n="app_onetodo-web_name">一件清单</b><span class="appw-tag" data-i18n="app_onetodo-web_tag">在线待办清单：任务、日历、记账三合一</span></span><span class="appw-go"><span data-i18n="appOpen">打开</span><span aria-hidden="true">↗</span></span></a><a class="appw" href="https://todo.yukkof.com/bm/web" data-sso="https://todo.yukkof.com/bm/web" target="_blank" rel="noopener"><img class="appw-ico" src="assets/img/curvora-icon.jpg" alt="" decoding="async" width="42" height="42"><span class="appw-txt"><b class="appw-name" data-i18n="app_curvora-web_name">Curvora 网页版</b><span class="appw-tag" data-i18n="app_curvora-web_tag">书签 · 收藏 · 多端同步，点开直接用</span></span><span class="appw-go"><span data-i18n="appOpen">打开</span><span aria-hidden="true">↗</span></span></a><a class="appw" href="https://remote.yukkof.com/" data-sso="https://remote.yukkof.com/app/" target="_blank" rel="noopener"><img class="appw-ico" src="assets/img/arcuva-icon.jpg" alt="" decoding="async" width="42" height="42"><span class="appw-txt"><b class="appw-name" data-i18n="app_arcuva-web_name">Arcuva 网页版</b><span class="appw-tag" data-i18n="app_arcuva-web_tag">远程控制 · 屏幕分享 · 虚拟副屏，点开直接用</span></span><span class="appw-go"><span data-i18n="appOpen">打开</span><span aria-hidden="true">↗</span></span></a></div>
+    <p class="apps-note" data-i18n="webNote">不用安装，点开就在浏览器里登录使用。</p>
+  </section>
+
+  <p class="apps-note apps-foot-note" data-i18n="sideNote">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情。</p>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand" data-zh="yukkof" data-en="yukkof">yukkof</div>
+        <div class="footer-note" data-zh="本站所有软件均为个人作品" data-en="All apps here are personal projects.">本站所有软件均为个人作品</div>
+      </div>
+      <div class="footer-links"><a href="index.html#news" data-i18n="footerNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a><a href="apps.html" data-i18n="footerApps" data-zh="我的软件" data-en="Apps">我的软件</a><a href="potato/" data-i18n="footerOne" data-zh="一件清单" data-en="OneTodo">一件清单</a><a href="terms.html" data-i18n="footerTerms" data-zh="服务条款" data-en="Terms">服务条款</a><a href="privacy.html" data-i18n="footerPrivacy" data-zh="隐私政策" data-en="Privacy">隐私政策</a><a href="sources.html" data-i18n="footerSources" data-zh="新闻来源" data-en="News sources">新闻来源</a><a href="mailto:495509885@qq.com">495509885@qq.com</a></div>
+    </div>
+    <div class="footer-wordmark">yukkof</div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

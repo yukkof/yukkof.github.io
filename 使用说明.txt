@@ -644,3 +644,31 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
         各语种 I18N 增加 ttsDone / ttsReplay / ttsVoice / ttsRate / ttsVoiceAuto / ttsOnline / ttsLocal；
       - assets/site.css：.nspk 改为元信息行小圆按钮；末尾 TTS-META-1225 样式块（.tts-opts / .tts-opt /
         .tts-sel / .tts-voice / .tts-rate，含 RTL 与手机适配）。
+
+
+【2026-12-25 第三十一次：顶栏「我的软件」改成独立总览页；删掉定价；手机顶栏收起三个图标和文字导航（APPS-OVERVIEW-1225）】
+  · 「我的软件」独立总览页（新文件 apps.html，模板 templates/apps.html，由 build.py 生成）：
+      - 顶栏 / 页脚里的「我的软件」都改成指向 apps.html，不再跳到首页右栏的 #library；
+      - 页面结构：标题区（我的软件 + 一段说明 + 平台胶囊）→「原生 App」6 张大卡片（封面截图 +
+        图标 + 名字 + 一句话 + 一段简介 + 平台标签 + 查看详情）→「网页版 · 直接登录」3 张小卡片
+        （点开直接进对应网页版，已登录走 data-sso 免登录）→ 底部说明；
+      - 卡片上的名字 / 一句话 / 按钮文案走 10 语种字典（site.js 新增 APPS_PAGE_I18N：appsPageTitle /
+        appsPageLede / appsStoreTitle / appMore / appOpen）；简介有简体（data-zh）、繁體（data-zh-hant，
+        build.py 用 zh_conv 转出）、英文（data-en）三份；右上角语言下拉可切换 10 语种；
+      - 顶栏「我的软件」在总览页保持高亮（.is-active）；浏览器标签标题 = 「yukkof — 我的软件」；
+      - 软件详情页左上角「全部软件」返回链接改为 ../../apps.html（回总览页）。
+  · 删除定价：
+      - 顶栏、页脚、站内搜索固定页面里都不再有「定价」；
+      - 删除 pricing.html 与 templates/pricing.html；sitemap.xml 里换成 apps.html；
+      - terms.html 第 6 节原来指向定价页的文字改成「具体价格以对应软件详情页或应用商店页面为准」；
+      - potato/index.html 页脚里的定价链接同步删除。
+  · 手机 / 窄屏顶栏（<=980px，site.css 末尾 NAV-MOBILE-1225）：
+      - 3 个网页版快捷图标（.nav-web）不再显示；
+      - 文字导航（新闻 / 我的软件 / 联系）一并隐藏（原来 <=860 就隐藏，现在扩到 <=980）；
+      - 手机顶栏只剩：logo + 搜索（首页）+ 语言 + 账号 + 主题。
+  · 其它：
+      - 内页语言下拉切换时先 applyDocLang（中/英）再 applyHomeLang，让带 data-zh / data-en 的简介、
+        页脚等也随语言即时切换（之前只切 data-i18n 文案）；
+      - 首页 / 内页搜索里搜「我的软件」会出来 apps.html 页面条目。
+  · 验证：Chromium 实测 1440 / 1024 / 768 / 414 / 360 / 320 宽无横向溢出（3 / 2 / 1 列自适应）；
+    明暗主题、简繁英日阿（RTL）切换正常；首页手机顶栏三个图标已隐藏、卡片与朗读不受影响。
