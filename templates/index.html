@@ -1,31 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{SITE_NAME}} — {{TAGLINE}}</title>
 <meta name="description" content="{{INTRO}}">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{SITE_NAME}} — {{TAGLINE}}">
 <meta property="og:description" content="{{INTRO}}">
 <meta property="og:image" content="{{ASSETS}}assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ASSETS}}assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <link rel="stylesheet" href="{{ASSETS}}assets/site.css">
 </head>
-<body class="home">
+<body class="home" data-sources="{{SOURCE_COUNT}}" data-email="{{EMAIL}}">
 
 <div class="nav-shell">
   <nav class="nav">
     <a class="brand" href="{{ASSETS}}index.html">
-      {{BRAND_MARK}}<span data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
+      {{BRAND_MARK}}<span class="brand-word" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
     </a>
     <div class="nav-links">{{NAV_LINKS}}</div>
     <span class="nav-spacer"></span>
-    <div class="lang-switch" id="lang-switch">
-      <button type="button" data-lang="zh" aria-pressed="true">中</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="lang-pick" id="lang-pick">
+      <button class="lang-pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span id="lang-cur">中文</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div class="lang-pick-menu" id="lang-pick-menu" role="listbox">{{LANG_OPTIONS}}</div>
     </div>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题"></button>
   </nav>
@@ -33,52 +37,30 @@
 
 <main class="wrap wrap-home">
 
-  <section class="hero">
-    <span class="hero-eyebrow">
-      <span class="dot"></span>
-      <span data-i18n="eyebrow" data-count="{{APP_COUNT}}" data-count2="{{SOURCE_COUNT}}">{{APP_COUNT}} 个作品 · {{SOURCE_COUNT}} 个新闻源 · 持续更新</span>
-    </span>
-    <h1><span data-zh="{{TAGLINE_1}}" data-en="{{TAGLINE_1_EN}}">{{TAGLINE_1}}</span><br class="hero-br"><span data-zh="{{TAGLINE_2}}" data-en="{{TAGLINE_2_EN}}">{{TAGLINE_2}}</span></h1>
-    <p class="hero-sub" data-zh="{{INTRO}}" data-en="{{INTRO_EN}}">{{INTRO}}</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#news"><span data-zh="看科技新闻" data-en="Read tech news">看科技新闻</span></a>
-      <a class="btn btn-ghost" href="#library"><span data-zh="逛我的软件" data-en="Browse my apps">逛我的软件</span></a>
-    </div>
-    <div class="hero-stats">
-      <div><b>{{APP_COUNT}}</b><span data-i18n="statApps">个软件</span></div>
-      <div><b>{{SOURCE_COUNT}}</b><span data-i18n="statSources">个新闻源</span></div>
-      <div><b>0</b><span data-i18n="statAds">个广告</span></div>
-    </div>
-  </section>
-
   <div class="home-main">
 
-    <!-- 左边：科技新闻（头条大图 + 图文卡片流） -->
+    <!-- 左边：科技新闻（Engadget 式：头条大图 + 4 条副稿 + 最新报道三列流） -->
     <section class="news home-news" id="news">
-      <div class="section-head">
-        <h2 class="sec-title" data-zh="科技新鲜事" data-en="Tech news">科技新鲜事</h2>
-      </div>
-      <div class="news-bar">
-        <div class="ed-tabs" id="ed-tabs" role="tablist" aria-label="语言版本 / Editions">{{EDITION_TABS}}</div>
+      <div class="news-head">
+        <h2 class="sec-title" data-i18n="newsTitle">科技新鲜事</h2>
         <div class="chips" id="news-chips" role="group">{{NEWS_CHIPS}}</div>
       </div>
       {{NEWS_PANELS}}
-      <p class="news-note" data-zh="新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。" data-en="Headlines, bylines, excerpts and photos come from publishers' public RSS feeds (or the article's public share image, og:image). Copyright stays with the original authors and publishers. Photos are hot-linked straight from the original CDN — nothing is downloaded or re-hosted here; stories without an image are left out. Takedown requests: {{EMAIL}}.">新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。</p>
-      <p class="news-note news-src-link"><a href="{{ASSETS}}sources.html" data-zh="查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →" data-en="See all {{SOURCE_COUNT}} sources &amp; copyright notes →">查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →</a></p>
+      <p class="news-note" data-i18n="note">新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。</p>
+      <p class="news-note news-src-link"><a href="{{ASSETS}}sources.html" data-i18n="sourcesLink">查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →</a></p>
     </section>
 
     <!-- 右边：我的软件，一行一个：图标 + 名字 + 介绍 -->
     <aside class="home-side" id="library">
       <div class="side-head">
-        <h2 class="side-title" data-zh="我的软件" data-en="My apps">我的软件</h2>
-        <span class="side-count" data-zh="{{APP_COUNT}} 个" data-en="{{APP_COUNT}} apps">{{APP_COUNT}} 个</span>
+        <h2 class="side-title" data-i18n="sideTitle">我的软件</h2>
+        <span class="side-count">{{APP_COUNT}}</span>
       </div>
       <div class="side-apps">{{SIDE_APPS}}</div>
-      <p class="side-note" data-zh="App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。" data-en="Apps are one-time purchases — no subscription, no account, nothing uploaded. Web apps open straight away.">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。</p>
+      <p class="side-note" data-i18n="sideNote">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。</p>
     </aside>
 
   </div>
-
 
 </main>
 
@@ -86,8 +68,8 @@
   <div class="wrap">
     <div class="footer-inner">
       <div>
-        <div class="footer-brand" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</div>
-        <div class="footer-note" data-zh="{{COPYRIGHT}}" data-en="{{COPYRIGHT_EN}}">{{COPYRIGHT}}</div>
+        <div class="footer-brand">{{SITE_NAME}}</div>
+        <div class="footer-note" data-i18n="footerNote">{{COPYRIGHT}}</div>
       </div>
       <div class="footer-links">{{FOOTER_LINKS}}</div>
     </div>

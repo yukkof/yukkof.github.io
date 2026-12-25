@@ -12,7 +12,7 @@
   a. RSS 里自带的图：media:content / media:thumbnail / enclosure（type=image/*）/ Atom 的 link rel=enclosure；
   b. RSS 的 description / content 里的第一张 <img>（跳过表情、图标、头像这类小图）；
   c. 上面都没有时，打开这篇文章自己的网页，读它公开的 og:image / twitter:image 分享图；
-  d. 仍没有（或站点拒绝）就留空，页面上用来源色块兜底，不硬凑图。
+  d. 仍没有（或站点拒绝）就丢弃该条：没有配图的新闻不上页面。
   c 这一步的结果缓存在 news.json 的 imgCache 里，不会每次重复请求。
 
 用法：双击「更新网站.bat」，或者命令行 python build.py（build.py 会自动调用这里）。
@@ -40,14 +40,15 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
 )
-MAX_ITEMS = 280       # 一共存多少条
+MAX_ITEMS = 520       # 一共存多少条（硬上限，超出按来源轮流截断）
+MAX_AGE_DAYS = 14     # 超过这么多天的旧闻自动清掉
 TITLE_LEN = 96        # 标题最多留多少字
 EXCERPT_LEN = {
     "zh": 84, "en": 118, "ja": 76, "ko": 68, "es": 118,
     "fr": 118, "de": 118, "pt": 118, "ru": 110, "ar": 100,
 }  # 摘要最多留多少字（按语言）
 DEFAULT_EXCERPT = 88
-IMG_CACHE_MAX = 400   # 配图缓存最多留多少条
+IMG_CACHE_MAX = 900   # 配图缓存最多留多少条（只留仍在用的条目）
 
 # 看起来像表情、图标、头像、统计像素的图，一律不要
 IMG_JUNK = (
@@ -352,7 +353,7 @@ def _fetch_source(src, img_cache):
     lang = src.get("lang", "zh")
     excerpt_len = EXCERPT_LEN.get(lang, DEFAULT_EXCERPT)
     out = []
-    limit = int(src.get("limit") or 8)
+    limit = int(src.get("limit") or 12)
     for ent in entries:
         title_c = _clean(ent["title"], TITLE_LEN)
         link = (ent["link"] or "").strip()
@@ -471,9 +472,15 @@ def refresh(verbose=True):
             merged.append(it)
 
     merged.sort(key=lambda x: x.get("ts", 0), reverse=True)
+    cutoff = int((datetime.now(TZ_CN) - timedelta(days=MAX_AGE_DAYS)).timestamp())
     seen = set()
     deduped = []
+    dropped_old = 0
     for it in merged:
+        # 清理机制 1：超过 MAX_AGE_DAYS 天的旧闻直接丢掉
+        if int(it.get("ts") or 0) < cutoff:
+            dropped_old += 1
+            continue
         # 保留所有语种的文字（韩文、俄文、阿拉伯文、假名…），别把非拉丁标题清成空串
         key = re.sub(r"[\W_]+", "", (it.get("title") or "").lower())[:40]
         if not key or key in seen:
@@ -481,17 +488,25 @@ def refresh(verbose=True):
         seen.add(key)
         deduped.append(it)
 
-    # 按来源轮流交错排，避免被更新最勤的那一家刷屏
+    # 按来源轮流交错排，避免被更新最勤的那一家刷屏；每家不超过自己的 limit
+    limit_by_src = dict((s["id"], int(s.get("limit") or 12)) for s in sources)
     buckets = {}
     for it in deduped:
-        buckets.setdefault(it.get("source"), []).append(it)
+        sid = it.get("source")
+        bucket = buckets.setdefault(sid, [])
+        if len(bucket) < limit_by_src.get(sid, 12) * 2:
+            bucket.append(it)
     items = []
+    taken = {}
     while len(items) < MAX_ITEMS:
         added = False
         for s in sources:
-            bucket = buckets.get(s["id"])
-            if bucket:
+            sid = s["id"]
+            bucket = buckets.get(sid)
+            cap = limit_by_src.get(sid, 12)
+            if bucket and taken.get(sid, 0) < cap:
                 items.append(bucket.pop(0))
+                taken[sid] = taken.get(sid, 0) + 1
                 added = True
                 if len(items) >= MAX_ITEMS:
                     break
@@ -509,17 +524,25 @@ def refresh(verbose=True):
         updated_at = cache.get("updatedAt", updated_at)
         updated_ts = cache.get("updatedTs", updated_ts)
 
-    # 只保留还在用的配图缓存，别越滚越大
+    # 清理机制 2：只保留还在用的配图缓存，别越滚越大
     keep_urls = set(it.get("url") for it in items)
     img_cache = dict((u, v) for u, v in img_cache.items() if u in keep_urls and v)
     if len(img_cache) > IMG_CACHE_MAX:
         img_cache = dict(list(img_cache.items())[-IMG_CACHE_MAX:])
 
+    # 清理机制 3：整份新闻缓存体积上限（单文件约 0.8KB/条，520 条 ≈ 0.5MB；图片全在外站，不占本机）
     data = {"updatedAt": updated_at, "updatedTs": updated_ts, "items": items, "imgCache": img_cache}
     tmp = NEWS_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, NEWS_PATH)
+    if verbose:
+        try:
+            kb = os.path.getsize(NEWS_PATH) / 1024.0
+            print("  新闻缓存：%d 条（配图缓存 %d 条）· %.0f KB · 清掉过期 %d 条" % (
+                len(items), len(img_cache), kb, dropped_old))
+        except Exception:
+            pass
     return data
 
 

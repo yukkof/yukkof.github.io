@@ -17,8 +17,8 @@
     var syncTheme = function () {
       var dark = root.getAttribute("data-theme") !== "light";
       btn.innerHTML = dark
-        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
-        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
       btn.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
     };
     syncTheme();
@@ -30,57 +30,293 @@
     });
   }
 
-  /* ---------------- 语言 ---------------- */
-  var DICT = {
+  /* ---------------- 首页：10 语种整页文案（界面 + 软件介绍 + 新闻版本统一） ---------------- */
+  var LANG_LABELS = {
+    zh: "中文", en: "English", ja: "日本語", ko: "한국어", es: "Español",
+    fr: "Français", de: "Deutsch", pt: "Português", ru: "Русский", ar: "العربية"
+  };
+  var LANG_HTML = {
+    zh: "zh-CN", en: "en", ja: "ja", ko: "ko", es: "es",
+    fr: "fr", de: "de", pt: "pt", ru: "ru", ar: "ar"
+  };
+  var HEAD_META = {
+    zh: { title: "yukkof — 科技新鲜事，和我的小软件", desc: "每天从各家科技媒体的公开 RSS 里挑几条值得看的科技新闻，也顺便放着我做的小软件。" },
+    en: { title: "yukkof — Tech news, and small apps I build.", desc: "A daily pick of tech news from public RSS feeds, plus the small apps I build for Apple Vision Pro, Windows and Android." },
+    ja: { title: "yukkof — テックニュースと小さなアプリ", desc: "各メディアの公開 RSS から毎日届くテックニュースと、自作の小さなアプリ。" },
+    ko: { title: "yukkof — 테크 뉴스와 작은 앱들", desc: "공개 RSS에서 매일 고른 테크 뉴스와 직접 만든 작은 앱들." },
+    es: { title: "yukkof — Noticias tech y mis pequeñas apps", desc: "Cada día, una selección de noticias tech de RSS públicos y mis pequeñas apps." },
+    fr: { title: "yukkof — Actu tech et mes petites apps", desc: "Chaque jour, une sélection d'actu tech tirée des RSS publics, et mes petites apps." },
+    de: { title: "yukkof — Tech-News und meine kleinen Apps", desc: "Täglich ausgewählte Tech-News aus öffentlichen RSS-Feeds und meine kleinen Apps." },
+    pt: { title: "yukkof — Notícias de tech e meus pequenos apps", desc: "Todos os dias, notícias de tecnologia dos RSS públicos e meus pequenos apps." },
+    ru: { title: "yukkof — Технологии и мои маленькие приложения", desc: "Каждый день — подборка техноновостей из открытых RSS и мои маленькие приложения." },
+    ar: { title: "yukkof — أخبار التقنية وتطبيقاتي الصغيرة", desc: "كل يوم، مختارات من أخبار التقنية من خلاصات RSS العامة وتطبيقاتي الصغيرة." }
+  };
+  var ALIAS = {
+    footerNews: "navNews", footerApps: "navApps", footerOne: "navOne",
+    footerPricing: "navPricing", footerTerms: "terms", footerPrivacy: "privacy",
+    footerSources: "sources", navContact: "contact"
+  };
+
+  var I18N = {
     zh: {
-      eyebrow: "{n} 个作品 · {m} 个新闻源 · 持续更新",
-      browse: "浏览全部",
-      onGithub: "在 GitHub 上看",
-      statApps: "个软件",
-      statPlatforms: "个平台",
-      statSources: "个新闻源",
-      statAds: "个广告",
-      works: "作品",
-      worksCount: "{n} 个作品",
-      newsUpdated: "更新于 {t}",
-      searchPh: "搜索软件",
-      empty: "没有匹配的软件",
-      back: "全部软件",
-      about: "介绍",
-      features: "功能",
-      shots: "截图",
-      logs: "更新记录",
-      getApp: "获取这个软件",
-      download: "下载",
-      notYet: "暂未发布"
+      navNews: "科技新闻", navApps: "我的软件", navOne: "一件清单", navPricing: "定价",
+      contact: "联系", terms: "服务条款", privacy: "隐私政策", sources: "新闻来源",
+      newsTitle: "科技新鲜事", latest: "最新报道", all: "全部", more: "展开更多",
+      empty: "这个版本暂时没抓到新闻，稍后再来看看。",
+      note: "新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {email}，会马上处理。",
+      sourcesLink: "查看全部 {m} 家来源与版权说明 →",
+      sideTitle: "我的软件", sideSep: "网页版 · 点开直接用",
+      sideNote: "App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。",
+      footerNote: "本站所有软件均为个人作品",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "本地音乐播放器，专辑封面摆成一面可以转动的墙",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "躺着看的空间私人影院，全格式解码",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "空间看图，全景照片把你整个人包住",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "把三维 CAD 模型从屏幕里拿出来，摆在真实空间",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "标签页沿着弧线展开的 visionOS 浏览器",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "把 Windows 放进一块可以弯曲的带鱼屏",
+      "app_onetodo-web_name": "一件清单", "app_onetodo-web_tag": "在线待办清单：任务、日历、记账三合一",
+      "app_curvora-web_name": "Curvora 网页版", "app_curvora-web_tag": "书签 · 收藏 · 多端同步，点开直接用",
+      "app_arcuva-web_name": "Arcuva 网页版", "app_arcuva-web_tag": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用"
     },
     en: {
-      eyebrow: "{n} apps · {m} news sources · always fresh",
-      browse: "Browse all",
-      onGithub: "View on GitHub",
-      statApps: "apps",
-      statPlatforms: "platforms",
-      statSources: "news sources",
-      statAds: "ads",
-      works: "Works",
-      worksCount: "{n} apps",
-      newsUpdated: "Updated {t}",
-      searchPh: "Search apps",
-      empty: "Nothing matches that search",
-      back: "All apps",
-      about: "About",
-      features: "Features",
-      shots: "Screenshots",
-      logs: "Changelog",
-      getApp: "Get this app",
-      download: "Download",
-      notYet: "Coming soon"
+      navNews: "Tech News", navApps: "Apps", navOne: "OneTodo", navPricing: "Pricing",
+      contact: "Contact", terms: "Terms", privacy: "Privacy", sources: "News sources",
+      newsTitle: "Tech news", latest: "Latest stories", all: "All", more: "Show more",
+      empty: "Nothing here yet for this edition — check back soon.",
+      note: "Headlines, excerpts and photos come from publishers' public RSS feeds (or the article's public share image, og:image). Copyright stays with the original authors and publishers. Photos are hot-linked straight from the original CDN — nothing is downloaded or re-hosted here; stories without an image are left out. Takedown requests: {email}.",
+      sourcesLink: "See all {m} sources & copyright notes →",
+      sideTitle: "My apps", sideSep: "Web apps · open instantly",
+      sideNote: "Apps are one-time purchases — no subscription, no account, nothing uploaded. Tap an app for details; web apps open straight away.",
+      footerNote: "All apps here are personal projects.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Local music player with a wall of album covers you can spin",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "A private spatial cinema for lying back — plays every format",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "Spatial photo viewer that wraps panoramas all around you",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Pull 3D CAD models off the screen and place them in your room",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "A visionOS browser whose tabs fan out along a curve",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Put Windows on a curved ultrawide you can bend",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Online to-do list: tasks, calendar and expenses in one",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Bookmarks and favorites, synced everywhere — open and go",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Remote control, screen sharing and a virtual extra display"
+    },
+    ja: {
+      navNews: "テックニュース", navApps: "マイアプリ", navOne: "OneTodo", navPricing: "料金",
+      contact: "お問い合わせ", terms: "利用規約", privacy: "プライバシー", sources: "配信元",
+      newsTitle: "テックニュース", latest: "最新ニュース", all: "すべて", more: "もっと見る",
+      empty: "この版はまだ記事がありません。しばらくしてからどうぞ。",
+      note: "見出し・要約・画像は各メディアの公開 RSS、または記事ページの公開シェア画像（og:image）からの引用です。著作権は元の著者と媒体にあります。画像は元の配信元 URL を直接参照しており、当サイトでは保存・転載しません。画像のない記事は掲載していません。削除のご依頼は {email} まで。",
+      sourcesLink: "全 {m} 社の配信元と著作権について →",
+      sideTitle: "マイアプリ", sideSep: "Web 版 · すぐ使える",
+      sideNote: "アプリは買い切り。サブスクなし・アカウント登録なし・アップロードなし。タップで詳細へ。Web 版はそのまま開けます。",
+      footerNote: "掲載アプリはすべて個人制作です。",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "アルバムカバーが回る壁になるローカル音楽プレーヤー",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "寝ながら観る空間プライベートシアター。全フォーマット対応",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "パノラマ写真に包まれる空間写真ビューアー",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "3D CAD モデルを画面から取り出して現実空間に配置",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "タブが弧を描いて並ぶ visionOS ブラウザー",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows を曲がるウルトラワイドに映し出す",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "タスク・カレンダー・家計簿がひとつになったオンライン ToDo",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "ブックマークもお気に入りも多端末同期、開くだけ",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "リモート操作・画面共有・仮想サブディスプレイ"
+    },
+    ko: {
+      navNews: "테크 뉴스", navApps: "내 앱", navOne: "OneTodo", navPricing: "요금",
+      contact: "문의", terms: "이용약관", privacy: "개인정보", sources: "출처",
+      newsTitle: "테크 뉴스", latest: "최신 뉴스", all: "전체", more: "더 보기",
+      empty: "이 버전은 아직 기사가 없습니다. 곧 다시 확인해 주세요.",
+      note: "제목·요약·이미지는 각 매체의 공개 RSS 또는 기사 페이지의 공개 공유 이미지(og:image)에서 가져옵니다. 저작권은 원저자와 매체에 있습니다. 이미지는 원본 CDN 주소를 그대로 참조하며 이 사이트에 저장·재게시하지 않습니다. 이미지가 없는 기사는 싣지 않습니다. 삭제 요청: {email}.",
+      sourcesLink: "전체 {m}개 출처와 저작권 안내 →",
+      sideTitle: "내 앱", sideSep: "웹 버전 · 바로 열기",
+      sideNote: "앱은 일회성 구매입니다. 구독·계정 등록·업로드 없음. 눌러서 자세히 보기; 웹 버전은 바로 열립니다.",
+      footerNote: "이곳의 모든 앱은 개인 제작물입니다.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "앨범 커버가 돌아가는 벽이 되는 로컬 뮤직 플레이어",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "누워서 보는 공간 프라이빗 시네마, 모든 포맷 재생",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "파노라마 사진에 온몸이 감기는 공간 사진 뷰어",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "3D CAD 모델을 화면 밖으로 꺼내 현실 공간에 배치",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "탭이 곡선을 따라 펼쳐지는 visionOS 브라우저",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows를 휘어지는 울트라와이드에 담는 원격 데스크톱",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "할 일·캘린더·가계부가 하나로 합쳐진 온라인 투두",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "북마크와 즐겨찾기를 여러 기기에서 동기화, 바로 열기",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "원격 제어·화면 공유·가상 보조 화면"
+    },
+    es: {
+      navNews: "Noticias tech", navApps: "Mis apps", navOne: "OneTodo", navPricing: "Precios",
+      contact: "Contacto", terms: "Términos", privacy: "Privacidad", sources: "Fuentes",
+      newsTitle: "Noticias tech", latest: "Últimas noticias", all: "Todo", more: "Ver más",
+      empty: "Esta edición aún no tiene noticias. Vuelve pronto.",
+      note: "Los titulares, extractos e imágenes proceden de los RSS públicos de cada medio o de la imagen para compartir del artículo (og:image). Los derechos son de sus autores y medios. Las imágenes se enlazan directamente desde su CDN original; aquí no se descargan ni se alojan. Sin imagen no hay noticia. Solicitudes de retirada: {email}.",
+      sourcesLink: "Ver las {m} fuentes y notas de copyright →",
+      sideTitle: "Mis apps", sideSep: "Apps web · abrir al instante",
+      sideNote: "Apps de pago único: sin suscripción, sin cuenta y nada se sube. Toca para ver detalles; las apps web se abren al instante.",
+      footerNote: "Todas las apps son proyectos personales.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Reproductor local con un muro de portadas que gira",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "Cine espacial privado para ver tumbado, con todos los formatos",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "Visor de fotos espacial que te envuelve con panoramas",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Saca modelos 3D de CAD de la pantalla y colócalos en tu espacio",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Navegador para visionOS con pestañas en arco",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Mete Windows en un ultrapanorámico que se curva",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Lista de tareas online: tareas, calendario y gastos en uno",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Marcadores y favoritos sincronizados en todos tus dispositivos",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Control remoto, compartir pantalla y monitor virtual extra"
+    },
+    fr: {
+      navNews: "Actu tech", navApps: "Mes apps", navOne: "OneTodo", navPricing: "Tarifs",
+      contact: "Contact", terms: "Conditions", privacy: "Confidentialité", sources: "Sources",
+      newsTitle: "Actu tech", latest: "Dernières actus", all: "Tous", more: "Afficher plus",
+      empty: "Rien pour cette édition pour l'instant. Revenez bientôt.",
+      note: "Les titres, extraits et images proviennent des flux RSS publics des médias ou de l'image de partage de l'article (og:image). Les droits appartiennent aux auteurs et aux médias. Les images sont liées directement depuis leur CDN d'origine : rien n'est téléchargé ni réhébergé ici. Pas d'image, pas de brève. Demandes de retrait : {email}.",
+      sourcesLink: "Voir les {m} sources et mentions de droits →",
+      sideTitle: "Mes apps", sideSep: "Apps web · à ouvrir tout de suite",
+      sideNote: "Apps en achat unique : sans abonnement, sans compte, rien n'est envoyé. Touchez pour les détails ; les apps web s'ouvrent directement.",
+      footerNote: "Toutes les apps sont des projets personnels.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Lecteur de musique local avec un mur de pochettes qui tourne",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "Cinéma spatial privé pour regarder allongé, tous formats",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "Visionneuse de photos spatiales qui enveloppe vos panoramas",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Sortez vos modèles 3D CAO de l'écran pour les poser dans la pièce",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Navigateur visionOS dont les onglets s'ouvrent en arc",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Mettez Windows dans un ultra-large qui se courbe",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "To-do en ligne : tâches, calendrier et dépenses réunis",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Favoris et signets synchronisés partout, on ouvre et c'est prêt",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Prise en main à distance, partage d'écran et écran virtuel"
+    },
+    de: {
+      navNews: "Tech-News", navApps: "Meine Apps", navOne: "OneTodo", navPricing: "Preise",
+      contact: "Kontakt", terms: "AGB", privacy: "Datenschutz", sources: "Quellen",
+      newsTitle: "Tech-News", latest: "Neueste Meldungen", all: "Alle", more: "Mehr anzeigen",
+      empty: "Für diese Ausgabe gibt es noch keine Meldungen. Schau bald wieder rein.",
+      note: "Titel, Auszüge und Bilder stammen aus den öffentlichen RSS-Feeds der Medien bzw. dem öffentlichen Teilen-Bild des Artikels (og:image). Die Rechte liegen bei den Autoren und Medien. Bilder werden direkt vom ursprünglichen CDN verlinkt – hier wird nichts heruntergeladen oder gespeichert. Ohne Bild keine Meldung. Löschwünsche: {email}.",
+      sourcesLink: "Alle {m} Quellen & Rechtehinweise →",
+      sideTitle: "Meine Apps", sideSep: "Web-Apps · sofort öffnen",
+      sideNote: "Apps sind Einmalkäufe: kein Abo, kein Konto, nichts wird hochgeladen. Tippen für Details; Web-Apps öffnen sofort.",
+      footerNote: "Alle Apps sind persönliche Projekte.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Lokaler Musikplayer mit drehbarer Wand aus Albumcovern",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "Privates Raumkino fürs Liegen – alle Formate",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "Räumlicher Fotobetrachter, der Panoramen um dich legt",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "3D-CAD-Modelle vom Bildschirm holen und im Raum platzieren",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "visionOS-Browser mit Tabs entlang einer Kurve",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows auf einem biegsamen Ultrabreitbild",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Online-To-do: Aufgaben, Kalender und Ausgaben in einem",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Lesezeichen und Favoriten auf allen Geräten synchron",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Fernsteuerung, Bildschirmfreigabe und virtueller Zusatzbildschirm"
+    },
+    pt: {
+      navNews: "Notícias de tech", navApps: "Meus apps", navOne: "OneTodo", navPricing: "Preços",
+      contact: "Contato", terms: "Termos", privacy: "Privacidade", sources: "Fontes",
+      newsTitle: "Notícias de tech", latest: "Últimas notícias", all: "Tudo", more: "Ver mais",
+      empty: "Ainda não há notícias nesta edição. Volte em breve.",
+      note: "Títulos, resumos e imagens vêm dos RSS públicos de cada veículo ou da imagem de compartilhamento do artigo (og:image). Os direitos são dos autores e veículos. As imagens são linkadas direto do CDN original; nada é baixado nem hospedado aqui. Sem imagem, sem notícia. Pedidos de remoção: {email}.",
+      sourcesLink: "Ver todas as {m} fontes e notas de direitos →",
+      sideTitle: "Meus apps", sideSep: "Apps web · abrir na hora",
+      sideNote: "Apps são compra única: sem assinatura, sem conta e nada é enviado. Toque para ver detalhes; apps web abrem na hora.",
+      footerNote: "Todos os apps são projetos pessoais.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Player de música local com uma parede de capas que gira",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "Cinema espacial privado para ver deitado, em todos os formatos",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "Visualizador de fotos espacial que envolve você em panoramas",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Tire modelos 3D de CAD da tela e coloque-os no seu espaço",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Navegador para visionOS com abas abertas em curva",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Coloque o Windows num ultrawide que se curva",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Lista de tarefas online: tarefas, agenda e gastos num só lugar",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Favoritos e marcadores sincronizados em todos os aparelhos",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Controle remoto, compartilhamento de tela e monitor virtual extra"
+    },
+    ru: {
+      navNews: "Технологии", navApps: "Мои приложения", navOne: "OneTodo", navPricing: "Тарифы",
+      contact: "Контакты", terms: "Условия", privacy: "Конфиденциальность", sources: "Источники",
+      newsTitle: "Технологии", latest: "Последние новости", all: "Все", more: "Показать ещё",
+      empty: "Для этой версии пока нет новостей. Загляните позже.",
+      note: "Заголовки, фрагменты и изображения взяты из открытых RSS изданий или из публичной картинки для шеринга (og:image). Права принадлежат авторам и изданиям. Картинки подключаются напрямую с исходного CDN — здесь ничего не скачивается и не хранится. Без картинки новость не публикуется. Запросы на удаление: {email}.",
+      sourcesLink: "Все {m} источников и условия прав →",
+      sideTitle: "Мои приложения", sideSep: "Веб-версии · открыть сразу",
+      sideNote: "Приложения покупаются один раз: без подписки, аккаунта и загрузок. Нажмите для подробностей; веб-версии открываются сразу.",
+      footerNote: "Все приложения здесь — личные проекты.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Локальный музыкальный плеер со стеной вращающихся обложек",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "Личный пространственный кинотеатр для просмотра лёжа, все форматы",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "Просмотрщик пространственных фото, обнимающий вас панорамой",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Доставайте 3D-модели CAD с экрана и ставьте их в комнате",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Браузер для visionOS с вкладками, раскрытыми по дуге",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows на изогнутом сверхшироком экране",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Онлайн-список дел: задачи, календарь и расходы в одном",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Закладки и избранное синхронизируются на всех устройствах",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Удалённое управление, передача экрана и виртуальный монитор"
+    },
+    ar: {
+      navNews: "أخبار التقنية", navApps: "تطبيقاتي", navOne: "OneTodo", navPricing: "الأسعار",
+      contact: "تواصل", terms: "الشروط", privacy: "الخصوصية", sources: "المصادر",
+      newsTitle: "أخبار التقنية", latest: "آخر الأخبار", all: "الكل", more: "عرض المزيد",
+      empty: "لا أخبار بعد لهذه النسخة. عُد قريبًا.",
+      note: "العناوين والمقتطفات والصور مأخوذة من خلاصات RSS العامة لكل موقع أو من صورة المشاركة العلنية للمقال (og:image). الحقوق لأصحابها والمواقع. تُربط الصور مباشرة من خادم CDN الأصلي دون تنزيل أو إعادة استضافة. لا خبر بلا صورة. لطلبات الحذف: {email}.",
+      sourcesLink: "كل المصادر ({m}) وملاحظات الحقوق →",
+      sideTitle: "تطبيقاتي", sideSep: "تطبيقات الويب · افتح مباشرة",
+      sideNote: "التطبيقات شراء لمرة واحدة: بلا اشتراك، بلا حساب، ولا يُرفع أي شيء. اضغط للتفاصيل؛ تطبيقات الويب تُفتح مباشرة.",
+      footerNote: "كل التطبيقات هنا مشاريع شخصية.",
+      "app_duskflow_name": "Duskflow", "app_duskflow_tag": "مشغّل موسيقى محلي بجدار من أغلفة الألبومات يدور",
+      "app_skytela_name": "Skytela Player", "app_skytela_tag": "سينما مكانية خاصة للمشاهدة مستلقيًا بجميع الصيغ",
+      "app_photo3dx_name": "Photo3DX", "app_photo3dx_tag": "عارض صور مكانية يحيط بك بالصور البانورامية",
+      "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "أخرج نماذج CAD ثلاثية الأبعاد من الشاشة وضعها في مساحتك",
+      "app_curvora_name": "Curvora Browser", "app_curvora_tag": "متصفح visionOS تنسدل علامات التبويب فيه على منحنى",
+      "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "ضع Windows على شاشة عريضة منحنية",
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "قائمة مهام أونلاين: مهام وتقويم ومصروفات في مكان واحد",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "إشارات مرجعية ومفضلات متزامنة على كل الأجهزة",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "تحكم عن بُعد ومشاركة شاشة وشاشة افتراضية إضافية"
     }
   };
 
-  function applyLang(lang) {
-    var d = DICT[lang] || DICT.zh;
+  function pickLang() {
+    var saved = "";
+    try { saved = localStorage.getItem("lang") || ""; } catch (e) {}
+    return I18N[saved] ? saved : "zh";
+  }
 
+  function applyHomeLang(code) {
+    var d = I18N[code] || I18N.zh;
+    var sources = document.body.getAttribute("data-sources") || "";
+    var email = document.body.getAttribute("data-email") || "";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      var v = d[k];
+      if (v == null && ALIAS[k]) v = d[ALIAS[k]];
+      if (v == null) return;
+      el.textContent = v
+        .replace("{m}", sources)
+        .replace("{email}", email)
+        .replace("{n}", el.getAttribute("data-count") || "");
+    });
+    root.setAttribute("lang", LANG_HTML[code] || code);
+    root.setAttribute("dir", code === "ar" ? "rtl" : "ltr");
+    var cur = document.getElementById("lang-cur");
+    if (cur) cur.textContent = LANG_LABELS[code] || code;
+    var hm = HEAD_META[code] || HEAD_META.zh;
+    if (hm) {
+      document.title = hm.title;
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute("content", hm.desc);
+    }
+    document.querySelectorAll(".lang-opt").forEach(function (o) {
+      o.setAttribute("aria-selected", String(o.getAttribute("data-lang") === code));
+    });
+  }
+
+  /* ---------------- 非首页（文档页 / 软件详情页）：沿用中 / 英切换 ---------------- */
+  var DOC_DICT = {
+    zh: {
+      browse: "浏览全部", onGithub: "在 GitHub 上看", statApps: "个软件",
+      statPlatforms: "个平台", statSources: "个新闻源", statAds: "个广告",
+      works: "作品", worksCount: "{n} 个作品", newsUpdated: "更新于 {t}",
+      searchPh: "搜索软件", empty: "没有匹配的软件", back: "全部软件",
+      about: "介绍", features: "功能", shots: "截图", logs: "更新记录",
+      getApp: "获取这个软件", download: "下载", notYet: "暂未发布"
+    },
+    en: {
+      browse: "Browse all", onGithub: "View on GitHub", statApps: "apps",
+      statPlatforms: "platforms", statSources: "news sources", statAds: "ads",
+      works: "Works", worksCount: "{n} apps", newsUpdated: "Updated {t}",
+      searchPh: "Search apps", empty: "Nothing matches that search", back: "All apps",
+      about: "About", features: "Features", shots: "Screenshots", logs: "Changelog",
+      getApp: "Get this app", download: "Download", notYet: "Coming soon"
+    }
+  };
+
+  function applyDocLang(lang) {
+    var d = DOC_DICT[lang] || DOC_DICT.zh;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       if (!d[key]) return;
@@ -89,96 +325,126 @@
         .replace("{m}", el.getAttribute("data-count2") || "")
         .replace("{t}", el.getAttribute("data-time") || "");
     });
-
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-ph");
       if (d[key]) el.setAttribute("placeholder", d[key]);
     });
-
     document.querySelectorAll("[data-zh]").forEach(function (el) {
       var v = el.getAttribute("data-" + lang) || el.getAttribute("data-zh");
       if (v) el.textContent = v;
     });
-
     root.setAttribute("lang", lang === "en" ? "en" : "zh-CN");
-
+    root.setAttribute("dir", "ltr");
     var sw = document.getElementById("lang-switch");
     if (sw) {
       sw.querySelectorAll("button").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
       });
     }
-
-    if (window.__newsRefresh) window.__newsRefresh();
-    if (window.__newsSetEdition) window.__newsSetEdition(lang === "en" ? "en" : "zh");
   }
 
-  var savedLang = localStorage.getItem("lang");
-  var lang = savedLang === "en" || savedLang === "zh" ? savedLang : "zh";
-  applyLang(lang);
+  var isHome = document.body.classList.contains("home");
 
-  var sw = document.getElementById("lang-switch");
-  if (sw) {
-    sw.querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        lang = b.dataset.lang === "en" ? "en" : "zh";
-        localStorage.setItem("lang", lang);
-        applyLang(lang);
+  /* 文档页的筛选 / 搜索（没有 #grid 就跳过） */
+  var applyFilter = function () {};
+  var grid = document.getElementById("grid");
+  if (grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+    var fchips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+    var input = document.getElementById("q");
+    var empty = document.getElementById("empty");
+    var state = { platform: "all", q: "" };
+
+    applyFilter = function () {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var plats = (card.dataset.platforms || "").toLowerCase();
+        var text = ((card.dataset.text || "") + " " + (card.dataset.textEn || "")).toLowerCase();
+        var okPlat =
+          state.platform === "all" || plats.indexOf(state.platform.toLowerCase()) > -1;
+        var okText = !state.q || text.indexOf(state.q) > -1;
+        var ok = okPlat && okText;
+        card.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      if (empty) empty.style.display = shown ? "none" : "";
+    };
+
+    fchips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        fchips.forEach(function (c) {
+          c.setAttribute("aria-pressed", String(c === chip));
+        });
+        state.platform = chip.dataset.platform || "all";
         applyFilter();
       });
     });
-  }
 
-  /* ---------------- 筛选与搜索 ---------------- */
-  var grid = document.getElementById("grid");
-  if (!grid) return;
-
-  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var input = document.getElementById("q");
-  var empty = document.getElementById("empty");
-  var state = { platform: "all", q: "" };
-
-  function applyFilter() {
-    if (!cards) return;
-    var shown = 0;
-    cards.forEach(function (card) {
-      var plats = (card.dataset.platforms || "").toLowerCase();
-      var text = ((card.dataset.text || "") + " " + (card.dataset.textEn || "")).toLowerCase();
-      var okPlat =
-        state.platform === "all" || plats.indexOf(state.platform.toLowerCase()) > -1;
-      var okText = !state.q || text.indexOf(state.q) > -1;
-      var ok = okPlat && okText;
-      card.style.display = ok ? "" : "none";
-      if (ok) shown++;
-    });
-    if (empty) empty.style.display = shown ? "none" : "";
-  }
-
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chips.forEach(function (c) {
-        c.setAttribute("aria-pressed", String(c === chip));
+    if (input) {
+      input.addEventListener("input", function () {
+        state.q = input.value.trim().toLowerCase();
+        applyFilter();
       });
-      state.platform = chip.dataset.platform || "all";
-      applyFilter();
-    });
-  });
+    }
+  }
 
-  if (input) {
-    input.addEventListener("input", function () {
-      state.q = input.value.trim().toLowerCase();
-      applyFilter();
-    });
+  if (!isHome) {
+    var savedDoc = localStorage.getItem("lang");
+    var docLang = savedDoc === "en" ? "en" : "zh";
+    applyDocLang(docLang);
+    var sw = document.getElementById("lang-switch");
+    if (sw) {
+      sw.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          docLang = b.dataset.lang === "en" ? "en" : "zh";
+          localStorage.setItem("lang", docLang);
+          applyDocLang(docLang);
+          applyFilter();
+        });
+      });
+    }
+  } else {
+    var homeLang = pickLang();
+    applyHomeLang(homeLang);
+
+    var pick = document.getElementById("lang-pick");
+    if (pick) {
+      var pickBtn = pick.querySelector(".lang-pick-btn");
+      var menu = document.getElementById("lang-pick-menu");
+      var setOpen = function (open) {
+        pick.classList.toggle("open", open);
+        pickBtn.setAttribute("aria-expanded", String(open));
+        if (menu) menu.hidden = !open;
+      };
+      setOpen(false);
+      pickBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setOpen(menu.hidden);
+      });
+      document.addEventListener("click", function (e) {
+        if (!pick.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setOpen(false);
+      });
+      menu.querySelectorAll(".lang-opt").forEach(function (o) {
+        o.addEventListener("click", function () {
+          homeLang = o.getAttribute("data-lang") || "zh";
+          localStorage.setItem("lang", homeLang);
+          applyHomeLang(homeLang);
+          setOpen(false);
+          if (window.__newsSetEdition) window.__newsSetEdition(homeLang);
+        });
+      });
+    }
   }
 })();
 
-/* ---------------- 科技新闻：语言版本 / 来源筛选 / 展开更多 / 相对时间 ---------------- */
+/* ---------------- 科技新闻：来源筛选 / 展开更多 / 相对时间 ---------------- */
 (function () {
   var sec = document.getElementById("news");
   if (!sec) return;
 
-  var tabs = Array.prototype.slice.call(sec.querySelectorAll(".ed-tab"));
   var panels = Array.prototype.slice.call(sec.querySelectorAll(".ed"));
   if (!panels.length) return;
 
@@ -243,17 +509,25 @@
     if (!panel) return;
     var st = state[ed];
     var d = T[ed] || T.zh;
-    var hero = panel.querySelector(".ncard-hero");
+    var src = st.src;
+    var hero = panel.querySelector(".ncard-lead");
+    var sideCards = Array.prototype.slice.call(panel.querySelectorAll(".ed-side .ncard"));
     var cards = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
 
-    if (hero) {
-      hero.hidden = !(st.src === "all" || hero.getAttribute("data-source") === st.src);
-    }
-
-    var matched = cards.filter(function (c) {
-      return st.src === "all" || c.getAttribute("data-source") === st.src;
+    var hit = function (c) {
+      return src === "all" || c.getAttribute("data-source") === src;
+    };
+    if (hero) hero.hidden = !hit(hero);
+    var sideShown = 0;
+    sideCards.forEach(function (c) {
+      var ok = hit(c);
+      c.hidden = !ok;
+      if (ok) sideShown++;
     });
+    var leadWrap = panel.querySelector(".ed-lead");
+    if (leadWrap) leadWrap.hidden = !(sideShown || (hero && !hero.hidden));
 
+    var matched = cards.filter(hit);
     cards.forEach(function (c) {
       c.hidden = true;
     });
@@ -284,36 +558,19 @@
 
   function setEdition(ed) {
     if (!panelOf(ed)) ed = panels[0].getAttribute("data-ed");
+    if (!state[ed]) return;
     if (ed !== active) {
       /* 换版本时回到「全部来源 + 第一页」 */
       state[ed].src = "all";
       state[ed].shown = PAGE;
     }
     active = ed;
-    tabs.forEach(function (t) {
-      var on = t.getAttribute("data-ed") === ed;
-      t.setAttribute("aria-pressed", String(on));
-      /* 选中的版本如果在横向滚动条外面，把它滚进可视区（只动 tab 条，不动页面） */
-      if (on && t.parentElement) {
-        var strip = t.parentElement;
-        var tr = t.getBoundingClientRect();
-        var sr = strip.getBoundingClientRect();
-        if (tr.left < sr.left) strip.scrollLeft -= sr.left - tr.left + 8;
-        else if (tr.right > sr.right) strip.scrollLeft += tr.right - sr.right + 8;
-      }
-    });
     panels.forEach(function (p) {
       p.hidden = p.getAttribute("data-ed") !== ed;
     });
     syncChips(ed);
     apply(ed);
   }
-
-  tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      setEdition(t.getAttribute("data-ed"));
-    });
-  });
 
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
@@ -345,49 +602,61 @@
     if (active) apply(active);
   };
 
-  /* 首屏：跟着站点语言走（中文界面看中文版，English 看英文版） */
-  var savedLang = localStorage.getItem("lang") === "en" ? "en" : "zh";
-  setEdition(savedLang === "en" && panelOf("en") ? "en" : panels[0].getAttribute("data-ed"));
+  /* 首屏：跟着整站语言走（页面语言 = 新闻版本） */
+  var savedLang = "";
+  try { savedLang = localStorage.getItem("lang") || ""; } catch (e) {}
+  var startEd = T[savedLang] && panelOf(savedLang) ? savedLang : panels[0].getAttribute("data-ed");
+  setEdition(startEd);
   renderTimes();
 })();
 
-/* ---------------- 导航高亮：滚动到新闻 / 软件区时对应链接点亮 ---------------- */
+/* ---------------- 导航高亮：在新闻 / 软件栏之间切换 ---------------- */
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
-  var pairs = [];
+  var news = null, lib = null, newsLink = null, libLink = null;
   links.forEach(function (a) {
     var href = a.getAttribute("href") || "";
-    var m = href.match(/#(news|library)$/);
-    if (!m) return;
-    var sec = document.getElementById(m[1]);
-    if (!sec) return;
-    pairs.push({ a: a, sec: sec });
+    if (/#news$/.test(href)) { news = document.getElementById("news"); newsLink = a; }
+    if (/#library$/.test(href)) { lib = document.getElementById("library"); libLink = a; }
   });
-  if (!pairs.length) return;
+  if (!newsLink) return;
+
+  var prefer = location.hash === "#library" ? "library" : "";
+  (function () {
+    links.forEach(function (a) {
+      a.addEventListener("click", function () {
+        var href = a.getAttribute("href") || "";
+        if (/#news$/.test(href)) prefer = "news";
+        if (/#library$/.test(href)) prefer = "library";
+        setTimeout(update, 0);
+      });
+    });
+  })();
 
   var ticking = false;
   function update() {
     ticking = false;
-    var line = 132; /* 导航下沿往下一点 */
-    var current = null;
-    pairs.forEach(function (p) {
-      var top = p.sec.getBoundingClientRect().top;
-      if (top <= line) current = p;
-    });
     var doc = document.documentElement;
-    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
-      current = pairs[pairs.length - 1];
-    }
-    pairs.forEach(function (p) {
-      p.a.classList.toggle("is-active", p === current);
-    });
+    var atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
+    var y = window.scrollY;
+    var show = "";
+    if (atBottom && libLink) show = "library";
+    else if (prefer === "library" && y < 160) show = "library";
+    else if (y > 90 || prefer === "news") show = "news";
+    if (newsLink) newsLink.classList.toggle("is-active", show === "news");
+    if (libLink) libLink.classList.toggle("is-active", show === "library");
   }
   function onScroll() {
+    if (window.scrollY > 160 && prefer === "library") prefer = "";
     if (ticking) return;
     ticking = true;
     window.requestAnimationFrame(update);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
+  window.addEventListener("hashchange", function () {
+    prefer = location.hash === "#library" ? "library" : "";
+    update();
+  });
   update();
 })();

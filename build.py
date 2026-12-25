@@ -281,28 +281,18 @@ def changelog_html(app):
 
 
 def app_row_html(app):
-    """右侧软件栏的一行：图标 + 名字 + 一句介绍。
+    """右侧软件栏的一行：图标 + 名字 + 一句介绍（文案走前端 10 语种字典）。
     带 direct=true + href 的网页版软件：点一下直接打开对应网页（新窗口）。"""
     slug = app["slug"]
     name = app.get("name", "")
-    name_en = app.get("nameEn") or name
     tagline = app.get("tagline", "")
-    tagline_en = app.get("taglineEn") or tagline
     body = (
         "%s"
         '<span class="sapp-txt">'
-        '<b data-zh="%s" data-en="%s">%s</b>'
-        '<span class="sapp-tag" data-zh="%s" data-en="%s">%s</span>'
+        '<b data-i18n="app_%s_name">%s</b>'
+        '<span class="sapp-tag" data-i18n="app_%s_tag">%s</span>'
         "</span>"
-    ) % (
-        icon_html(app, "sm"),
-        esc(name),
-        esc(name_en),
-        esc(name),
-        esc(tagline),
-        esc(tagline_en),
-        esc(tagline),
-    )
+    ) % (icon_html(app, "sm"), esc(slug), esc(name), esc(slug), esc(tagline))
     if app.get("direct") and app.get("href"):
         return (
             '<a class="sapp sapp-direct" href="%s" target="_blank" rel="noopener">'
@@ -316,8 +306,9 @@ def app_row_html(app):
 TZ = timezone(timedelta(hours=8))
 
 
-def news_card_html(it, src_by_id, lead=False):
-    """一条新闻卡片：配图（直接引用原站图地址）+ 来源标签 + 标题 + 摘要 + 作者/时间。"""
+def news_card_html(it, src_by_id, variant="grid"):
+    """一条新闻卡片（variant: lead 头条大卡 / side 副稿 / grid 三列流）。
+    配图直接引用原站图片地址；来源标签压在图片左上角；标题 + 作者/时间（头条另带一句摘要）。"""
     ts = int(it.get("ts") or 0)
     if not ts:
         return ""
@@ -335,26 +326,27 @@ def news_card_html(it, src_by_id, lead=False):
             '<img src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
             % esc(img)
         )
-    summary = (it.get("summary") or "").strip()
-    exc = '<p class="nexc">%s</p>' % esc(summary) if summary else ""
+    if variant == "lead":
+        summary = (it.get("summary") or "").strip()
+        exc = '<p class="nexc">%s</p>' % esc(summary) if summary else ""
+    else:
+        exc = ""
     author = (it.get("author") or "").strip()
-    by = ('<span class="nby">%s</span><span class="nsep">·</span>' % esc(author)) if author else ""
+    by = '<span class="nby">%s</span>' % esc(author) if author else ""
     return (
-        '<a class="ncard%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s">'
-        '<figure class="nthumb" style="--tint:%s">%s</figure>'
+        '<a class="ncard ncard-%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s">'
+        '<figure class="nthumb" style="--tint:%s">%s<span class="ntag">%s</span></figure>'
         '<div class="nbody">'
-        '<span class="ntag" style="--tint:%s">%s</span>'
         '<h3 class="ntitle">%s</h3>%s'
         '<div class="nmeta">%s'
         '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time>'
         "</div></div></a>"
     ) % (
-        " ncard-hero" if lead else "",
+        variant,
         esc(it.get("url", "#")),
         esc(it.get("source", "")),
         esc(tint),
         thumb,
-        esc(tint),
         esc(name),
         esc(it.get("title", "")),
         exc,
@@ -367,7 +359,7 @@ def news_card_html(it, src_by_id, lead=False):
 
 
 def edition_panel_html(ed, items, src_by_id, first):
-    """一个语言版本：1 条头条大卡 + 三列图文卡片流 + 展开更多。"""
+    """一个语言版本（Engadget 式）：头条大图 + 右侧 4 条副稿 → 最新报道三列流 → 展开更多。"""
     eid = ed.get("id", "zh")
     hid = "" if first else " hidden"
     attrs = ' lang="%s"' % esc(eid)
@@ -376,39 +368,40 @@ def edition_panel_html(ed, items, src_by_id, first):
     if not items:
         return (
             '<div class="ed" data-ed="%s"%s>'
-            '<p class="news-empty" data-zh="这个版本暂时没抓到新闻，稍后再来看看。" '
-            'data-en="This edition could not be loaded right now — check back soon.">'
-            "这个版本暂时没抓到新闻，稍后再来看看。</p></div>" % (esc(eid), hid + attrs)
+            '<p class="news-empty" data-i18n="empty">这个版本暂时没抓到新闻，稍后再来看看。</p>'
+            "</div>" % (esc(eid), hid + attrs)
         )
-    hero = news_card_html(items[0], src_by_id, lead=True)
-    rest = "".join(news_card_html(it, src_by_id) for it in items[1:])
+    lead = news_card_html(items[0], src_by_id, "lead")
+    side = "".join(news_card_html(it, src_by_id, "side") for it in items[1:5])
+    rest = "".join(news_card_html(it, src_by_id, "grid") for it in items[5:])
     return (
         '<div class="ed" data-ed="%s"%s>'
-        "%s"
+        '<div class="ed-lead">%s<div class="ed-side">%s</div></div>'
+        '<div class="ed-latest"><h3 class="ed-latest-title" data-i18n="latest">最新报道</h3></div>'
         '<div class="ed-grid">%s</div>'
-        '<div class="ed-more-wrap"><button class="btn btn-ghost ed-more" type="button">展开更多</button></div>'
+        '<div class="ed-more-wrap"><button class="ed-more" type="button" data-i18n="more">展开更多</button></div>'
         "</div>"
-    ) % (esc(eid), hid + attrs, hero, rest)
+    ) % (esc(eid), hid + attrs, lead, side, rest)
 
 
-def edition_tabs_html(editions, first_id):
+def lang_options_html(editions, first_id):
+    """顶部语言下拉里的选项（10 个版本，原生语言名）。"""
     out = []
     for ed in editions:
         eid = ed.get("id", "")
         out.append(
-            '<button class="ed-tab" type="button" role="tab" lang="%s" data-ed="%s" aria-pressed="%s">%s</button>'
+            '<button class="lang-opt" type="button" role="option" data-lang="%s" lang="%s" aria-selected="%s">%s</button>'
             % (esc(eid), esc(eid), "true" if eid == first_id else "false", esc(ed.get("label") or eid))
         )
     return "".join(out)
 
 
 # 品牌标记：暖色渐变小方块 + 白色 Y（用户选定的样式，favicon 同款）
+# 品牌标记：粗笔画几何 Y（仿 Engadget 的粗体几何 E 徽标；2026-12-25 第五轮）
 BRAND_MARK_HTML = (
-    '<span class="mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 64 64" fill="none">'
-    '<path fill="currentColor" d="M17.5 20.5c3.4 3.1 9.6 8 14 13.3 3.6-5.3 9.8-10.2 14.2-13.3 '
-    "2-1.6 5.6-2.8 8.3-3.4-1.4 5.3-5 10.4-8.9 15.5-3.1 4-6.9 7.6-9.5 10.3v12.6c0 2.4-1.6 4.2-4 4.2"
-    "s-4-1.8-4-4.2V42.9c-2.6-2.7-6.5-6.3-9.7-10.3-3.8-5.1-7.4-10.2-8.8-15.5 2.7.6 6.2 1.8 8.4 3.4z\"/>"
-    "</svg></span>"
+    '<span class="mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 448 448" fill="none">'
+    '<path d="M96 64 L224 200 L352 64 M224 200 V384" stroke="currentColor" stroke-width="86" '
+    'stroke-linecap="butt" stroke-linejoin="round"/></svg></span>'
 )
 
 
@@ -416,7 +409,7 @@ def news_chips_html(sources, items):
     present = set(it.get("source") for it in items)
     chips = [
         '<button class="chip" type="button" data-source="all" data-ed="all" aria-pressed="true" '
-        'data-zh="全部" data-en="All">全部</button>'
+        'data-i18n="all">全部</button>'
     ]
     count = 0
     for s in sources:
@@ -469,25 +462,25 @@ def sources_body_html(editions, sources):
 
 def nav_links_html(home, assets, github, email):
     links = (
-        '<a href="%s#news" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
-        '<a href="%s#library" data-zh="我的软件" data-en="Apps">我的软件</a>'
-        '<a href="%spotato/" data-zh="一件清单" data-en="One">一件清单</a>'
-        '<a href="%spricing.html" data-zh="定价" data-en="Pricing">定价</a>'
+        '<a href="%s#news" data-i18n="navNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
+        '<a href="%s#library" data-i18n="navApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
+        '<a href="%spotato/" data-i18n="navOne" data-zh="一件清单" data-en="OneTodo">一件清单</a>'
+        '<a href="%spricing.html" data-i18n="navPricing" data-zh="定价" data-en="Pricing">定价</a>'
     ) % (home, home, assets, assets)
     if email:
-        links += '<a href="mailto:%s" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
+        links += '<a href="mailto:%s" data-i18n="navContact" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
     return links
 
 
 def footer_links_html(home, assets, github, email):
     links = (
-        '<a href="%s#news" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
-        '<a href="%s#library" data-zh="我的软件" data-en="Apps">我的软件</a>'
-        '<a href="%spotato/" data-zh="一件清单" data-en="One">一件清单</a>'
-        '<a href="%spricing.html" data-zh="定价" data-en="Pricing">定价</a>'
-        '<a href="%sterms.html" data-zh="服务条款" data-en="Terms">服务条款</a>'
-        '<a href="%sprivacy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a>'
-        '<a href="%ssources.html" data-zh="新闻来源" data-en="News sources">新闻来源</a>'
+        '<a href="%s#news" data-i18n="footerNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
+        '<a href="%s#library" data-i18n="footerApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
+        '<a href="%spotato/" data-i18n="footerOne" data-zh="一件清单" data-en="OneTodo">一件清单</a>'
+        '<a href="%spricing.html" data-i18n="footerPricing" data-zh="定价" data-en="Pricing">定价</a>'
+        '<a href="%sterms.html" data-i18n="footerTerms" data-zh="服务条款" data-en="Terms">服务条款</a>'
+        '<a href="%sprivacy.html" data-i18n="footerPrivacy" data-zh="隐私政策" data-en="Privacy">隐私政策</a>'
+        '<a href="%ssources.html" data-i18n="footerSources" data-zh="新闻来源" data-en="News sources">新闻来源</a>'
     ) % (home, home, assets, assets, assets, assets, assets)
     if email:
         links += '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
@@ -559,7 +552,7 @@ def main():
     active_editions = [ed for ed in editions if by_lang.get(ed.get("id"))]
     if not active_editions:
         active_editions = editions[:1] or [{"id": "zh", "label": "中文"}]
-    news_tabs = edition_tabs_html(active_editions, active_editions[0].get("id"))
+    lang_options = lang_options_html(active_editions, active_editions[0].get("id"))
     news_panels = "".join(
         edition_panel_html(ed, by_lang.get(ed.get("id"), []), src_by_id, i == 0)
         for i, ed in enumerate(active_editions)
@@ -582,8 +575,7 @@ def main():
     side_apps = "".join(app_row_html(a) for a in store_apps).replace("{{ASSETS}}", "")
     if direct_apps:
         side_apps += (
-            '<div class="side-sep" data-zh="网页版 · 点开直接用" data-en="Web apps · open instantly">'
-            "网页版 · 点开直接用</div>"
+            '<div class="side-sep" data-i18n="sideSep">网页版 · 点开直接用</div>'
         )
         side_apps += "".join(app_row_html(a) for a in direct_apps).replace("{{ASSETS}}", "")
     if not side_apps:
@@ -634,7 +626,7 @@ def main():
             ASSETS="",
             NAV_LINKS=nav_links_html("", "", github, email),
             FOOTER_LINKS=footer_links_html("", "", github, email),
-            EDITION_TABS=news_tabs,
+            LANG_OPTIONS=lang_options,
             NEWS_CHIPS=news_chips,
             NEWS_PANELS=news_panels,
             NEWS_UPDATED=esc(news_updated),
