@@ -194,6 +194,9 @@ def _is_placeholder_img(url):
     if host.endswith("tmtpost.com"):
         if "/tkrss/" in path or "/nuxtpic/" in path:
             return True
+    # Golem.de 的 RSS 配图给的是 1×1 统计像素（cpx.golem.de/cpx.php…），不是文章配图（IMG-FILTER-1225）
+    if host.endswith("golem.de") and "cpx.php" in path:
+        return True
     return False
 
 
@@ -318,8 +321,65 @@ _IMG_OK_MEMO = {}
 _IMG_OK_LOCK = threading.Lock()
 
 
+MIN_IMG_W = 200      # 卡片缩略图最小宽（再小放上去就是马赛克）
+MIN_IMG_H = 110      # 最小高（挡住 728×90 这类横幅广告图）
+MAX_IMG_RATIO = 5.0  # 长宽比超过这个的（超宽横幅）也不要
+
+
+def _img_dims(b):
+    """从图片文件头读出宽高（PNG / GIF / JPEG / WebP）；读不出返回 (0, 0)。"""
+    try:
+        n = len(b)
+        if n >= 24 and b[:8] == b"\x89PNG\r\n\x1a\n":
+            return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+        if n >= 10 and b[:6] in (b"GIF87a", b"GIF89a"):
+            return int.from_bytes(b[6:8], "little"), int.from_bytes(b[8:10], "little")
+        if n >= 4 and b[:2] == b"\xff\xd8":
+            i = 2
+            while i + 9 < n:
+                if b[i] != 0xFF:
+                    i += 1
+                    continue
+                while i < n and b[i] == 0xFF:
+                    i += 1
+                if i >= n:
+                    break
+                m = b[i]
+                i += 1
+                if m in (0xD8, 0xD9) or 0xD0 <= m <= 0xD7:
+                    continue
+                if m == 0xDA:
+                    break
+                if i + 2 > n:
+                    break
+                seglen = int.from_bytes(b[i:i + 2], "big")
+                if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    if i + 7 <= n:
+                        return int.from_bytes(b[i + 5:i + 7], "big"), int.from_bytes(b[i + 3:i + 5], "big")
+                    break
+                if seglen < 2:
+                    break
+                i += seglen
+            return 0, 0
+        if n >= 30 and b[:4] == b"RIFF" and b[8:12] == b"WEBP":
+            ck = b[12:16]
+            if ck == b"VP8 ":
+                return (int.from_bytes(b[26:28], "little") & 0x3FFF,
+                        int.from_bytes(b[28:30], "little") & 0x3FFF)
+            if ck == b"VP8L":
+                v = int.from_bytes(b[21:25], "little")
+                return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+            if ck == b"VP8X":
+                return (int.from_bytes(b[24:27], "little") + 1,
+                        int.from_bytes(b[27:30], "little") + 1)
+    except Exception:
+        pass
+    return 0, 0
+
+
 def _image_ok(url):
-    """真去把图片地址开个头：不是 200/206、Content-Type 不是 image/*、或者小得离谱的，一律当没图。"""
+    """真去把图片地址开个头：不是 200/206、不是图片、太小 / 1×1 像素 / 横幅广告、
+    或者尺寸畸形（小图标、超宽条），一律当没图（IMG-FILTER-1225）。"""
     if not url or not url.startswith("http") or _is_placeholder_img(url):
         return False
     with _IMG_OK_LOCK:
@@ -330,12 +390,21 @@ def _image_ok(url):
         req = urllib.request.Request(url, headers={
             "User-Agent": UA,
             "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-            "Range": "bytes=0-2047",
+            "Range": "bytes=0-16383",
         })
         with urllib.request.urlopen(req, timeout=8) as resp:
             ct = (resp.headers.get("Content-Type") or "").lower()
-            chunk = resp.read(2048)
-            ok = ct.startswith("image/") and len(chunk) >= 256
+            chunk = resp.read(16384)
+        if ct.startswith("image/svg"):
+            ok = False
+        elif ct.startswith("image/") and len(chunk) >= 400:
+            w, h = _img_dims(chunk)
+            if w and h:
+                ok = (w >= MIN_IMG_W and h >= MIN_IMG_H
+                      and max(w, h) / float(min(w, h)) <= MAX_IMG_RATIO)
+            else:
+                # avif 等暂不解析尺寸的格式：至少要有 1KB 以上的真实数据
+                ok = len(chunk) >= 1024
     except Exception:
         ok = False
     with _IMG_OK_LOCK:
@@ -864,6 +933,18 @@ def refresh(verbose=True):
                     it.pop(_ak, None)  # 文字方向变了，旧译文作废，下面重算
             it["lang"] = new_lang
         ensure_alt(it)  # ZH-MERGE-CONVERT-V1
+    # IMG-FILTER-1225：抓取失败的源会沿用旧缓存，但旧配图可能已经失效（防盗链 / 限流 / 统计像素），
+    # 再验一次，仍然打不开就别推出来
+    keep_deduped, bad_img_urls = [], set()
+    for it in deduped:
+        img = it.get("image") or ""
+        if it.get("source") in failed:
+            if not img or _is_placeholder_img(img) or not _image_ok(img):
+                if img:
+                    bad_img_urls.add(img)
+                continue
+        keep_deduped.append(it)
+    deduped = keep_deduped
     # PLACEHOLDER-IMG-1225：站台占位图（自由時報 logo / 钛媒体二维码推广图）当没图，旧缓存里的直接剔掉
     deduped = [it for it in deduped if not _is_placeholder_img(it.get("image") or "")]
     # 历史池（归档用，保留一年）：上次首页上的 + 上次归档的，按 1 年窗口去重（不受首页 14 天窗口限制）  /* ARCHIVE-SHARD-V2 */
@@ -882,7 +963,10 @@ def refresh(verbose=True):
             out.append(it)
         return out
 
-    history = _arch_dedupe(list(old_items) + list(old_archive))
+    active_ids = set(s["id"] for s in sources)
+    history = _arch_dedupe(
+        [it for it in (list(old_items) + list(old_archive)) if it.get("source") in active_ids]
+    )
 
     # 按来源轮流交错排，避免被更新最勤的那一家刷屏；每家不超过自己的 limit
     limit_by_src = dict((s["id"], int(s.get("limit") or 12)) for s in sources)
@@ -940,6 +1024,8 @@ def refresh(verbose=True):
             continue  # 没图的不要，归档也不要
         if _is_placeholder_img(it.get("image") or ""):
             continue  # PLACEHOLDER-IMG-1225：占位图也不进归档
+        if (it.get("image") or "") in bad_img_urls:
+            continue  # IMG-FILTER-1225：验过打不开的图不进归档
         if int(it.get("ts") or 0) < arch_cutoff:
             continue
         if it.get("source") in src_lang:

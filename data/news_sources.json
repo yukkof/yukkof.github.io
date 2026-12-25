@@ -239,16 +239,6 @@
       "topic": "tech"
     },
     {
-      "id": "hada",
-      "name": "GeekNews",
-      "short": "GN",
-      "tint": "#f59e0b",
-      "feed": "https://news.hada.io/rss/news",
-      "lang": "ko",
-      "limit": 12,
-      "topic": "tech"
-    },
-    {
       "id": "venturesquare",
       "name": "VentureSquare",
       "short": "VS",
@@ -344,16 +334,6 @@
       "short": "HEI",
       "tint": "#ef4444",
       "feed": "https://www.heise.de/rss/heise-atom.xml",
-      "lang": "de",
-      "limit": 12,
-      "topic": "tech"
-    },
-    {
-      "id": "golem",
-      "name": "Golem.de",
-      "short": "GOL",
-      "tint": "#64748b",
-      "feed": "https://www.golem.de/rss.php?feed=ATOM1.0",
       "lang": "de",
       "limit": 12,
       "topic": "tech"
