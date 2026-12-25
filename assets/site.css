@@ -6198,3 +6198,143 @@ body.home.tts-open {
     height: 26px;
   }
 }
+
+
+/* ============================================================
+   TTS-MODE-1226（用户 12-26 凌晨）：
+   · 正在朗读的那条新闻整张卡片高亮（外圈光晕 + 描边 + 标题变色 + 缩略图右上角「朗读中」小胶囊）；
+   · 播放条加「播放」下拉：自动下一条 / 只播这一条（选过会记住）。
+   ============================================================ */
+body.home .ncard.is-reading {
+  position: relative;
+  border-radius: 14px;
+  box-shadow: 0 0 0 7px var(--accent-soft), 0 0 0 9px var(--fg) !important;
+  background: var(--surface);
+}
+
+body.home .ncard.is-reading .nthumb {
+  outline: 0;
+}
+
+body.home .ncard.is-reading .ntitle,
+body.home .ncard.is-reading:hover .ntitle {
+  color: var(--accent);
+}
+
+body.home .ncard.is-reading::after {
+  content: attr(data-tts-badge);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  background: rgba(10, 9, 12, 0.78);
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+}
+
+body.home .ncard.is-reading::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  z-index: 5;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+  animation: ttsPulse 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ttsPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* 播放条第三个下拉「播放」：窄一点，给进度条让位 */
+.tts-bottom .tts-mode {
+  max-width: 132px;
+}
+
+@media (max-width: 760px) {
+  .tts-bottom {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tts-bottom .tts-progress {
+    flex: 1 1 100%;
+  }
+  .tts-bottom .tts-opts {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .tts-bottom .tts-mode {
+    max-width: none;
+  }
+  body.home .ncard.is-reading {
+    box-shadow: 0 0 0 6px var(--accent-soft), 0 0 0 8px var(--fg) !important;
+  }
+  body.home .ncard.is-reading::after {
+    top: 8px;
+    right: 8px;
+    height: 22px;
+    padding: 0 8px 0 7px;
+    font-size: 10.5px;
+  }
+  body.home .ncard.is-reading::before {
+    top: 14px;
+    right: 15px;
+  }
+}
+
+
+/* TTS-MODE-1226 修整：去掉与「朗读中」小胶囊重叠的圆点；外圈改细描边 + 柔光晕；手机下拉一行排下 */
+body.home .ncard.is-reading::before {
+  content: none;
+}
+
+body.home .ncard.is-reading {
+  box-shadow: 0 0 0 2px var(--fg), 0 0 0 9px var(--accent-soft) !important;
+}
+
+@media (max-width: 760px) {
+  body.home .ncard.is-reading {
+    box-shadow: 0 0 0 2px var(--fg), 0 0 0 7px var(--accent-soft) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .tts-bottom .tts-opt-k {
+    display: none;
+  }
+  .tts-bottom .tts-opts {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .tts-bottom .tts-voice {
+    max-width: 152px;
+  }
+  .tts-bottom .tts-mode {
+    max-width: 116px;
+  }
+  body.home.tts-open {
+    padding-bottom: 142px;
+  }
+}

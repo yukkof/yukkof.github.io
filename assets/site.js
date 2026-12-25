@@ -66,7 +66,7 @@
       newsTitle: "科技新鲜事", latest: "最新报道", all: "全部", more: "展开更多",
       ttsPlayAll: "朗读新闻", ttsListen: "朗读这条新闻", ttsPause: "暂停", ttsPlay: "继续",
       ttsPrev: "上一条", ttsNext: "下一条", ttsStop: "停止朗读", ttsReading: "朗读中", ttsPaused: "已暂停",
-      ttsDone: "已读完", ttsReplay: "重听", ttsVoice: "声音", ttsRate: "语速", ttsVoiceAuto: "自动（跟随系统）", ttsOnline: "在线", ttsLocal: "本地",
+      ttsDone: "已读完", ttsReplay: "重听", ttsMode: "播放", ttsModeAll: "自动下一条", ttsModeOne: "只播这一条", ttsVoice: "声音", ttsRate: "语速", ttsVoiceAuto: "自动（跟随系统）", ttsOnline: "在线", ttsLocal: "本地",
       empty: "这个版本暂时没抓到新闻，稍后再来看看。",
       note: "新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {email}，会马上处理。",
       sourcesLink: "查看全部 {m} 家来源与版权说明 →",
@@ -725,52 +725,52 @@
     "zh-hant": {
       ttsPlayAll: "朗讀新聞", ttsListen: "朗讀這條新聞", ttsPause: "暫停", ttsPlay: "繼續",
       ttsPrev: "上一條", ttsNext: "下一條", ttsStop: "停止朗讀", ttsReading: "朗讀中", ttsPaused: "已暫停",
-      ttsDone: "已讀完", ttsReplay: "重聽", ttsVoice: "聲音", ttsRate: "語速", ttsVoiceAuto: "自動（跟隨系統）", ttsOnline: "線上", ttsLocal: "本機"
+      ttsDone: "已讀完", ttsReplay: "重聽", ttsMode: "播放", ttsModeAll: "自動下一條", ttsModeOne: "只播這一條", ttsVoice: "聲音", ttsRate: "語速", ttsVoiceAuto: "自動（跟隨系統）", ttsOnline: "線上", ttsLocal: "本機"
     },
     en: {
       ttsPlayAll: "Listen to news", ttsListen: "Listen to this story", ttsPause: "Pause", ttsPlay: "Resume",
       ttsPrev: "Previous", ttsNext: "Next", ttsStop: "Stop reading", ttsReading: "Reading", ttsPaused: "Paused",
-      ttsDone: "Finished", ttsReplay: "Replay", ttsVoice: "Voice", ttsRate: "Speed", ttsVoiceAuto: "Auto (system default)", ttsOnline: "Online", ttsLocal: "Local"
+      ttsDone: "Finished", ttsReplay: "Replay", ttsMode: "Play", ttsModeAll: "Auto next", ttsModeOne: "This one only", ttsVoice: "Voice", ttsRate: "Speed", ttsVoiceAuto: "Auto (system default)", ttsOnline: "Online", ttsLocal: "Local"
     },
     ja: {
       ttsPlayAll: "ニュースを読み上げ", ttsListen: "この記事を読み上げ", ttsPause: "一時停止", ttsPlay: "再開",
       ttsPrev: "前の記事", ttsNext: "次の記事", ttsStop: "停止", ttsReading: "読み上げ中", ttsPaused: "一時停止中",
-      ttsDone: "読み終わりました", ttsReplay: "もう一度", ttsVoice: "声", ttsRate: "速さ", ttsVoiceAuto: "自動（システム既定）", ttsOnline: "オンライン", ttsLocal: "ローカル"
+      ttsDone: "読み終わりました", ttsReplay: "もう一度", ttsMode: "再生", ttsModeAll: "次の記事へ", ttsModeOne: "この記事だけ", ttsVoice: "声", ttsRate: "速さ", ttsVoiceAuto: "自動（システム既定）", ttsOnline: "オンライン", ttsLocal: "ローカル"
     },
     ko: {
       ttsPlayAll: "뉴스 듣기", ttsListen: "이 기사 듣기", ttsPause: "일시정지", ttsPlay: "계속",
       ttsPrev: "이전 기사", ttsNext: "다음 기사", ttsStop: "정지", ttsReading: "읽는 중", ttsPaused: "일시정지됨",
-      ttsDone: "다 읽었습니다", ttsReplay: "다시 듣기", ttsVoice: "목소리", ttsRate: "속도", ttsVoiceAuto: "자동(시스템 기본)", ttsOnline: "온라인", ttsLocal: "로컬"
+      ttsDone: "다 읽었습니다", ttsReplay: "다시 듣기", ttsMode: "재생", ttsModeAll: "자동 다음 기사", ttsModeOne: "이 기사만", ttsVoice: "목소리", ttsRate: "속도", ttsVoiceAuto: "자동(시스템 기본)", ttsOnline: "온라인", ttsLocal: "로컬"
     },
     es: {
       ttsPlayAll: "Escuchar noticias", ttsListen: "Escuchar esta noticia", ttsPause: "Pausar", ttsPlay: "Reanudar",
       ttsPrev: "Anterior", ttsNext: "Siguiente", ttsStop: "Detener", ttsReading: "Leyendo", ttsPaused: "En pausa",
-      ttsDone: "Terminado", ttsReplay: "Repetir", ttsVoice: "Voz", ttsRate: "Velocidad", ttsVoiceAuto: "Auto (voz del sistema)", ttsOnline: "En línea", ttsLocal: "Local"
+      ttsDone: "Terminado", ttsReplay: "Repetir", ttsMode: "Reproducir", ttsModeAll: "Siguiente auto", ttsModeOne: "Solo esta", ttsVoice: "Voz", ttsRate: "Velocidad", ttsVoiceAuto: "Auto (voz del sistema)", ttsOnline: "En línea", ttsLocal: "Local"
     },
     fr: {
       ttsPlayAll: "Écouter les actus", ttsListen: "Écouter cet article", ttsPause: "Pause", ttsPlay: "Reprendre",
       ttsPrev: "Précédent", ttsNext: "Suivant", ttsStop: "Arrêter", ttsReading: "Lecture", ttsPaused: "En pause",
-      ttsDone: "Terminé", ttsReplay: "Réécouter", ttsVoice: "Voix", ttsRate: "Vitesse", ttsVoiceAuto: "Auto (voix du système)", ttsOnline: "En ligne", ttsLocal: "Local"
+      ttsDone: "Terminé", ttsReplay: "Réécouter", ttsMode: "Lecture", ttsModeAll: "Suivante auto", ttsModeOne: "Celle-ci seulement", ttsVoice: "Voix", ttsRate: "Vitesse", ttsVoiceAuto: "Auto (voix du système)", ttsOnline: "En ligne", ttsLocal: "Local"
     },
     de: {
       ttsPlayAll: "News vorlesen", ttsListen: "Artikel vorlesen", ttsPause: "Pause", ttsPlay: "Weiter",
       ttsPrev: "Zurück", ttsNext: "Weiter", ttsStop: "Stopp", ttsReading: "Liest vor", ttsPaused: "Pausiert",
-      ttsDone: "Fertig", ttsReplay: "Nochmal", ttsVoice: "Stimme", ttsRate: "Tempo", ttsVoiceAuto: "Auto (Systemstimme)", ttsOnline: "Online", ttsLocal: "Lokal"
+      ttsDone: "Fertig", ttsReplay: "Nochmal", ttsMode: "Wiedergabe", ttsModeAll: "Auto weiter", ttsModeOne: "Nur diese", ttsVoice: "Stimme", ttsRate: "Tempo", ttsVoiceAuto: "Auto (Systemstimme)", ttsOnline: "Online", ttsLocal: "Lokal"
     },
     pt: {
       ttsPlayAll: "Ouvir notícias", ttsListen: "Ouvir esta notícia", ttsPause: "Pausar", ttsPlay: "Continuar",
       ttsPrev: "Anterior", ttsNext: "Próxima", ttsStop: "Parar", ttsReading: "Lendo", ttsPaused: "Pausado",
-      ttsDone: "Concluído", ttsReplay: "Ouvir de novo", ttsVoice: "Voz", ttsRate: "Velocidade", ttsVoiceAuto: "Auto (voz do sistema)", ttsOnline: "Online", ttsLocal: "Local"
+      ttsDone: "Concluído", ttsReplay: "Ouvir de novo", ttsMode: "Reproduzir", ttsModeAll: "Próxima auto", ttsModeOne: "Só esta", ttsVoice: "Voz", ttsRate: "Velocidade", ttsVoiceAuto: "Auto (voz do sistema)", ttsOnline: "Online", ttsLocal: "Local"
     },
     ru: {
       ttsPlayAll: "Слушать новости", ttsListen: "Слушать эту новость", ttsPause: "Пауза", ttsPlay: "Продолжить",
       ttsPrev: "Предыдущая", ttsNext: "Следующая", ttsStop: "Остановить", ttsReading: "Чтение", ttsPaused: "Пауза",
-      ttsDone: "Готово", ttsReplay: "Ещё раз", ttsVoice: "Голос", ttsRate: "Скорость", ttsVoiceAuto: "Авто (голос системы)", ttsOnline: "Онлайн", ttsLocal: "Локальный"
+      ttsDone: "Готово", ttsReplay: "Ещё раз", ttsMode: "Воспроизведение", ttsModeAll: "Авто: следующая", ttsModeOne: "Только эта", ttsVoice: "Голос", ttsRate: "Скорость", ttsVoiceAuto: "Авто (голос системы)", ttsOnline: "Онлайн", ttsLocal: "Локальный"
     },
     ar: {
       ttsPlayAll: "استمع إلى الأخبار", ttsListen: "استمع إلى هذا الخبر", ttsPause: "إيقاف مؤقت", ttsPlay: "متابعة",
       ttsPrev: "السابق", ttsNext: "التالي", ttsStop: "إيقاف", ttsReading: "جارٍ القراءة", ttsPaused: "متوقف مؤقتًا",
-      ttsDone: "انتهى", ttsReplay: "إعادة", ttsVoice: "الصوت", ttsRate: "السرعة", ttsVoiceAuto: "تلقائي (صوت النظام)", ttsOnline: "عبر الإنترنت", ttsLocal: "محلي"
+      ttsDone: "انتهى", ttsReplay: "إعادة", ttsMode: "التشغيل", ttsModeAll: "التالي تلقائيًا", ttsModeOne: "هذا فقط", ttsVoice: "الصوت", ttsRate: "السرعة", ttsVoiceAuto: "تلقائي (صوت النظام)", ttsOnline: "عبر الإنترنت", ttsLocal: "محلي"
     }
   };
   Object.keys(TTS_I18N).forEach(function (c) {
@@ -2730,10 +2730,12 @@
      没有再退回本地语音（离线也能读）。 */
   var prefRate = 1;
   var prefVoice = "";
+  var prefMode = "one"; /* TTS-MODE-1226：默认单条（播完停住），可在播放条里切成「自动下一条」 */
   try {
     var sr = parseFloat(localStorage.getItem("ttsRate") || "1");
     if (isFinite(sr) && sr > 0) prefRate = sr;
     prefVoice = localStorage.getItem("ttsVoice") || "";
+    prefMode = localStorage.getItem("ttsMode") === "all" ? "all" : "one";
   } catch (e) {}
   var RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 
@@ -2931,6 +2933,10 @@
             '<select class="tts-sel tts-voice" aria-label="Voice"></select></label>' +
           '<label class="tts-opt"><span class="tts-opt-k tts-rate-k"></span>' +
             '<select class="tts-sel tts-rate" aria-label="Speed">' + rateOpts + '</select></label>' +
+          '<label class="tts-opt"><span class="tts-opt-k tts-mode-k"></span>' +
+            '<select class="tts-sel tts-mode" aria-label="Play mode">' +
+              '<option value="all"></option><option value="one"></option>' +
+            '</select></label>' +
         '</div>' +
       '</div>';
     document.body.appendChild(barEl);
@@ -2946,6 +2952,8 @@
     els.rate = barEl.querySelector(".tts-rate");
     els.voiceK = barEl.querySelector(".tts-voice-k");
     els.rateK = barEl.querySelector(".tts-rate-k");
+    els.mode = barEl.querySelector(".tts-mode");
+    els.modeK = barEl.querySelector(".tts-mode-k");
     els.stop.setAttribute("aria-label", t("ttsStop", "停止朗读"));
     els.stop.setAttribute("title", t("ttsStop", "停止朗读"));
 
@@ -2966,6 +2974,16 @@
       prefRate = parseFloat(this.value) || 1;
       savePref("ttsRate", String(prefRate));
       reapplyLive();
+    });
+    /* 播放方式：自动下一条（连播）/ 只播这一条（播完停住，可手动上/下一条） */
+    els.mode.value = prefMode;
+    els.mode.addEventListener("change", function () {
+      prefMode = this.value === "all" ? "all" : "one";
+      savePref("ttsMode", prefMode);
+      if (active) {
+        active.mode = prefMode;
+        updateUi();
+      }
     });
     /* 声音：列出当前语种的系统语音（在线语音排前），选了记住 */
     els.voice.addEventListener("change", function () {
@@ -3071,10 +3089,17 @@
     allBtn.setAttribute("aria-pressed", String(allOn));
   }
   function markReading(card) {
+    var lab = t("ttsReading", "朗读中");
     Array.prototype.forEach.call(sec.querySelectorAll(".ncard.is-reading"), function (c) {
-      if (c !== card) c.classList.remove("is-reading");
+      if (c !== card) {
+        c.classList.remove("is-reading");
+        c.removeAttribute("data-tts-badge");
+      }
     });
-    if (card) card.classList.add("is-reading");
+    if (card) {
+      card.classList.add("is-reading");
+      card.setAttribute("data-tts-badge", lab);
+    }
   }
 
   function showBar() {
@@ -3096,6 +3121,16 @@
     if (els.rateK) els.rateK.textContent = rk;
     if (els.voice) els.voice.setAttribute("aria-label", vk);
     if (els.rate) els.rate.setAttribute("aria-label", rk);
+    var mk = t("ttsMode", "播放");
+    if (els.modeK) els.modeK.textContent = mk;
+    if (els.mode) {
+      els.mode.setAttribute("aria-label", mk);
+      var cur = active ? active.mode : prefMode;
+      Array.prototype.forEach.call(els.mode.options, function (o) {
+        o.textContent = o.value === "all" ? t("ttsModeAll", "自动下一条") : t("ttsModeOne", "只播这一条");
+      });
+      els.mode.value = cur === "all" ? "all" : "one";
+    }
   }
 
   function speakChunk(delay) {
@@ -3199,10 +3234,13 @@
     cancelCurrent();
     paused = false;
     ended = false;
+    var useMode = mode === "all" || mode === "one" ? mode : prefMode;
+    prefMode = useMode;
+    savePref("ttsMode", prefMode);
     active = {
       playlist: list,
       index: Math.max(0, Math.min(startIdx || 0, list.length - 1)),
-      mode: mode || "all",
+      mode: useMode,
       card: null, bcp: "zh-CN", title: "", chunks: [], cum: [], total: 1, chunkIndex: 0
     };
     /* 给 Chrome 一点时间处理 cancel，再开口（否则偶尔第一句不出声） */
@@ -3294,6 +3332,7 @@
     ended = false;
     Array.prototype.forEach.call(sec.querySelectorAll(".ncard.is-reading"), function (c) {
       c.classList.remove("is-reading");
+      c.removeAttribute("data-tts-badge");
     });
     if (barEl) {
       barEl.hidden = true;
@@ -3324,6 +3363,7 @@
       refreshOptLabels();
       var bcp = active ? active.bcp : (window.__ttsEdition ? (SPEECH_LANG[window.__ttsEdition()] || "zh-CN") : "zh-CN");
       fillVoiceSel(bcp, true);
+      if (active && active.card) active.card.setAttribute("data-tts-badge", t("ttsReading", "朗读中"));
       updateUi();
     }
   }
@@ -3347,15 +3387,15 @@
     e.stopPropagation();
     var card = b.closest ? b.closest(".ncard") : null;
     if (!card) return;
-    if (active && active.mode === "one" && active.card === card) {
+    if (active && active.card === card) {
       togglePause();
       return;
     }
-    /* 单条模式：读完这一条停住；播放条的上一条 / 下一条可以手动顺着当前列表走 */
+    /* 从某条卡片开始读：是否继续下一条由播放条里的「播放方式」决定（默认只播这一条） */
     var list = window.__ttsList ? window.__ttsList() : [card];
     var idx = list.indexOf(card);
     if (idx < 0) { list = [card]; idx = 0; }
-    startPlaylist(list, idx, "one");
+    startPlaylist(list, idx, prefMode);
   }
   sec.addEventListener("click", onSpeakActivate, true);
   sec.addEventListener("keydown", onSpeakActivate, true);

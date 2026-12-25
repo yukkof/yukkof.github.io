@@ -707,3 +707,20 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   · 实现位置：assets/site.js ensureBar()（新增 .tts-ctl 包三个按钮、.tts-bottom 包进度条与 .tts-opts）；
     assets/site.css 末尾 TTS-BAR-POLISH-1226 样式块（覆盖旧样式，旧规则保留）。
   · 验证：1440 明 / 暗、390、619 截图检查；上/下一条、暂停继续、语速 1.5×、选声音、停止均正常，无报错无横向溢出。
+
+
+【2026-12-26 第三十四次：正在朗读的新闻整卡高亮 + 播放条加「播放方式」下拉（TTS-MODE-1226）】
+  · 高亮：正在读的那条新闻整张卡片描一圈 2px 黑边 + 柔和光晕，标题变主题紫色，
+    缩略图右上角浮一个深色小胶囊「朗读中」（随语言变：Reading / 朗讀中 …）；
+    读到下一条自动挪过去；停止朗读后高亮与胶囊一起消失。
+  · 播放方式（播放条第三个下拉「播放」，默认「只播这一条」）：
+      - 只播这一条：读完当前这条停住（状态「已读完」、主按钮「重听」），上一条 / 下一条可手动切；
+      - 自动下一条：读完自动接列表下一条，直到列表末尾或手动停止；
+      - 选择记在 localStorage（ttsMode）；点标题旁总按钮「朗读新闻」会自动切到「自动下一条」，
+        点某条上的小喇叭则按当前选的方式开始。
+      - 三个下拉都做了 10 语种文案；手机端（<=600px）下拉收起文字标签，三个胶囊并排一行（条高 120px）。
+  · 实现位置：assets/site.js（prefMode / els.mode 显隐与联动 / markReading 写 data-tts-badge /
+    refreshOptLabels 同步 mode 选项文案 / TTS_I18N 增 ttsMode ttsModeAll ttsModeOne）；
+    assets/site.css 末尾 TTS-MODE-1226 样式块（高亮描边、光晕、「朗读中」胶囊、手机下拉一行）。
+  · 验证：桌面明暗与 390 宽截图检查；切换「自动下一条 / 只播这一条」即时生效并记住；
+    停止后高亮清零；英文界面文案 Voice/Speed/Play、Auto next/This one only、Reading 均正确。
