@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "黄彧的杂物间",
-    "brandLetter": "彧",
+    "name": "yukkof",
+    "brandLetter": "Y",
     "tagline": "科技新鲜事，和我的小软件",
     "taglineEn": "Tech news, and small apps I build.",
     "intro": "每天从各家科技媒体的公开 RSS 里挑几条值得看的科技新闻；也顺便放着我做的小软件——给 Apple Vision Pro 的空间影院、CAD 查看器、空间看图、曲面远程桌面、弧形标签页浏览器，还有 Windows 和安卓的本地音乐播放器。一次性买断，没有订阅、不用注册账号、不联网也不上传。",
@@ -10,7 +10,7 @@
     "email": "495509885@qq.com",
     "github": "https://github.com/yukkof",
     "copyright": "本站所有软件均为个人作品",
-    "nameEn": "Huang Yu's Workshop",
+    "nameEn": "yukkof",
     "copyrightEn": "All apps here are personal projects."
   },
   "apps": [

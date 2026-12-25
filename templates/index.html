@@ -19,7 +19,7 @@
 <div class="nav-shell">
   <nav class="nav">
     <a class="brand" href="{{ASSETS}}index.html">
-      <span class="mark">{{BRAND_LETTER}}</span><span data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
+      <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.4 6.8 12 13.2l5.6-6.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.2v4.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
     </a>
     <div class="nav-links">{{NAV_LINKS}}</div>
     <span class="nav-spacer"></span>
@@ -56,11 +56,7 @@
     <!-- 左边：科技新闻（头条大图 + 图文卡片流） -->
     <section class="news home-news" id="news">
       <div class="section-head">
-        <div>
-          <h2 class="sec-title" data-zh="科技新鲜事" data-en="Tech news">科技新鲜事</h2>
-          <p class="section-sub" data-zh="中文、English、日本語 三个版本，内容来自各家科技媒体的公开 RSS。标题、摘要、配图都指向原文，点开就是原站。" data-en="Three editions — 中文, English, 日本語 — pulled from each outlet's public RSS. Headlines, excerpts and photos all point back to the original story.">中文、English、日本語 三个版本，内容来自各家科技媒体的公开 RSS。标题、摘要、配图都指向原文，点开就是原站。</p>
-        </div>
-        <span class="section-meta"><span class="live-dot"></span><span data-i18n="newsUpdated" data-time="{{NEWS_UPDATED}}">更新于 {{NEWS_UPDATED}}</span></span>
+        <h2 class="sec-title" data-zh="科技新鲜事" data-en="Tech news">科技新鲜事</h2>
       </div>
       <div class="news-bar">
         <div class="ed-tabs" id="ed-tabs" role="tablist" aria-label="语言版本 / Editions">{{EDITION_TABS}}</div>
