@@ -984,7 +984,29 @@
     });
     syncChips(ed);
     apply(ed);
+    placeStore();
   }
+
+  /* 手机端（<=760px）：顶栏下面只留网页版 3 个胶囊，「我的软件」混到新闻中间
+     （头条区之后、最新报道之前）；桌面端放回右栏。窗口缩放/切语言都会自动归位。 */
+  var sideStore = document.querySelector(".home-side .side-store");
+  var homeSide = document.querySelector(".home-side");
+  var mqMobile = window.matchMedia("(max-width: 760px)");
+  function placeStore() {
+    if (!sideStore || !homeSide) return;
+    if (mqMobile.matches) {
+      var panel = panelOf(active) || document.querySelector(".ed:not([hidden])");
+      var latest = panel && panel.querySelector(".ed-latest");
+      if (latest && sideStore.parentNode !== panel) {
+        panel.insertBefore(sideStore, latest);
+      }
+    } else if (sideStore.parentNode !== homeSide) {
+      homeSide.appendChild(sideStore);
+    }
+  }
+  if (mqMobile.addEventListener) mqMobile.addEventListener("change", placeStore);
+  else if (mqMobile.addListener) mqMobile.addListener(placeStore);
+  window.addEventListener("resize", placeStore);
 
   topicChips.forEach(function (c) {
     c.addEventListener("click", function () {

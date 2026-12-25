@@ -5267,3 +5267,59 @@ body.home .ncard .ntag::after {
   font-weight: 400;
 }
 body.home .ncard-lead .ntag { font-size: 12.5px; }
+
+
+/* ============================================================
+   SIDE-WEB-FLAT-1225（用户 12-25 晚）
+   1) 桌面右栏「网页版 · 直接登录」去掉外框/底色/圆角，和下面「我的软件」
+      完全同一套风格：上粗线 + 细线表头 + 列表行 + 细线分隔 + 说明小字
+   2) 手机端：顶栏下面只留 3 个网页版胶囊；「我的软件」由 JS 移到新闻中间
+      （头条区之后、最新报道之前），做成一条横向滚动胶囊
+   ============================================================ */
+@media (min-width: 761px) {
+  body.home .side-web {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  body.home .side-web .side-head {
+    border-top: 2px solid var(--fg);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 0 6px;
+    margin: 0;
+  }
+  body.home .side-web .side-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  body.home .side-web .side-count {
+    min-width: 24px;
+    height: 20px;
+    font-size: 11px;
+    background: var(--fg);
+    color: var(--bg);
+  }
+  body.home .side-web .sapp { padding: 5px 0; }
+  body.home .side-web .sapp:last-child {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+  }
+  body.home .side-web .side-note {
+    margin: 5px 0 0;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 760px) {
+  body.home .ed .side-store {
+    margin: 16px 0 18px;
+    padding: 10px 0 6px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+}

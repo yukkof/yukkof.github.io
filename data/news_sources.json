@@ -733,6 +733,56 @@
       "lang": "zh",
       "topic": "auto",
       "limit": 8
+    },
+    {
+      "id": "yt_nasa",
+      "name": "NASA Video",
+      "short": "NASA",
+      "tint": "#0b3d91",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLA_DiR1FfKNvjuUpBHmylQ",
+      "lang": "en",
+      "topic": "science",
+      "limit": 6
+    },
+    {
+      "id": "yt_bbc",
+      "name": "BBC News Video",
+      "short": "BBC",
+      "tint": "#bb1919",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA",
+      "lang": "en",
+      "topic": "society",
+      "limit": 6
+    },
+    {
+      "id": "yt_guardian",
+      "name": "The Guardian Video",
+      "short": "卫报",
+      "tint": "#052962",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHpw8xwDNhU9gdohEcJu4aA",
+      "lang": "en",
+      "topic": "society",
+      "limit": 6
+    },
+    {
+      "id": "yt_ted",
+      "name": "TED",
+      "short": "TED",
+      "tint": "#e62b1e",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsT0YIqwnpJCM-mx7-gSA4Q",
+      "lang": "en",
+      "topic": "science",
+      "limit": 4
+    },
+    {
+      "id": "yt_veritasium",
+      "name": "Veritasium",
+      "short": "Veri",
+      "tint": "#1b4d8c",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1UmujXTizWokDHojdEOdow",
+      "lang": "en",
+      "topic": "science",
+      "limit": 4
     }
   ],
   "topics": [

@@ -470,6 +470,7 @@ def _parse_feed(raw_bytes):
                 _video_from_node(e)
                 or _video_from_html(content)
                 or _video_from_html(summary)
+                or _parse_video_ref(link)
             )
             entries.append(
                 {"title": title, "link": link, "date": date, "summary": summary,
@@ -505,6 +506,7 @@ def _parse_feed(raw_bytes):
                 _video_from_node(e)
                 or _video_from_html(content)
                 or _video_from_html(summary)
+                or _parse_video_ref(link)
             )
             entries.append(
                 {"title": title, "link": link, "date": date, "summary": summary,
