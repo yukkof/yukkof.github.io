@@ -328,11 +328,11 @@ def translate_items(items, verbose=True):
             refs.append((it, field, key))
             return key
 
-        touched = 0
+        # 缓存命中的直接回填（不占名额）；真正要联网翻的条目才受「每次最多 RUN_CAP_ITEMS 条」限制
         wish = 0
+        job_items = 0
+        job_ids = set()
         for it in order_items:
-            if touched >= cap_run:
-                break
             lang = (it.get("lang") or "").lower()
             if lang not in SRC_CODES:
                 continue
@@ -341,7 +341,6 @@ def translate_items(items, verbose=True):
             title = (it.get("title") or "").strip()
             if not title:
                 continue
-            touched += 1
             fields = []
             if not it.get("title_zh"):
                 fields.append(("title", title))
@@ -352,6 +351,12 @@ def translate_items(items, verbose=True):
                 key = add_ref(it, field, text, lang)
                 if key in cmap or key in jobs:
                     continue
+                if id(it) not in job_ids:
+                    if job_items >= cap_run:
+                        stats["left"] += 1
+                        continue
+                    job_ids.add(id(it))
+                    job_items += 1
                 if used + wish + len(text) > cap_month:
                     stats["left"] += 1
                     continue
