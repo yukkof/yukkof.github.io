@@ -23,6 +23,7 @@
       {{BRAND_MARK}}<span class="brand-word" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
     </a>
     <div class="nav-links">{{NAV_LINKS}}</div>
+    {{NAV_WEB}}
     <span class="nav-spacer"></span>
     <div class="lang-pick" id="lang-pick">
       <button class="lang-pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
@@ -50,14 +51,24 @@
       <p class="news-note news-src-link"><a href="{{ASSETS}}sources.html" data-i18n="sourcesLink">查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →</a></p>
     </section>
 
-    <!-- 右边：我的软件，一行一个：图标 + 名字 + 介绍 -->
+    <!-- 右边：上半块是网页版登录（独立边框卡片）；下半块是我的软件（原生 App 列表），两块明确隔开 -->
     <aside class="home-side" id="library">
-      <div class="side-head">
-        <h2 class="side-title" data-i18n="sideTitle">我的软件</h2>
-        <span class="side-count">{{APP_COUNT}}</span>
-      </div>
-      <div class="side-apps">{{SIDE_APPS}}</div>
-      <p class="side-note" data-i18n="sideNote">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。</p>
+      <section class="side-box side-web" id="web-login" aria-labelledby="side-web-title">
+        <div class="side-head">
+          <h2 class="side-title" id="side-web-title" data-i18n="webTitle">网页版 · 直接登录</h2>
+          <span class="side-count">{{WEB_COUNT}}</span>
+        </div>
+        <div class="side-apps">{{WEB_APPS}}</div>
+        <p class="side-note" data-i18n="webNote">不用安装，点开就在浏览器里登录使用。</p>
+      </section>
+      <section class="side-box side-store" aria-labelledby="side-store-title">
+        <div class="side-head">
+          <h2 class="side-title" id="side-store-title" data-i18n="sideTitle">我的软件</h2>
+          <span class="side-count">{{APP_COUNT}}</span>
+        </div>
+        <div class="side-apps">{{SIDE_APPS}}</div>
+        <p class="side-note" data-i18n="sideNote">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情。</p>
+      </section>
     </aside>
 
   </div>

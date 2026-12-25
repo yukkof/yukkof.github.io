@@ -65,8 +65,8 @@
       empty: "这个版本暂时没抓到新闻，稍后再来看看。",
       note: "新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {email}，会马上处理。",
       sourcesLink: "查看全部 {m} 家来源与版权说明 →",
-      sideTitle: "我的软件", sideSep: "网页版 · 点开直接用",
-      sideNote: "App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。",
+      sideTitle: "我的软件", webTitle: "网页版 · 直接登录", navWeb: "网页登录", webNote: "不用安装，点开就在浏览器里登录使用。",
+      sideNote: "App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情。",
       footerNote: "本站所有软件均为个人作品",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "本地音乐播放器，专辑封面摆成一面可以转动的墙",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "躺着看的空间私人影院，全格式解码",
@@ -74,9 +74,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "把三维 CAD 模型从屏幕里拿出来，摆在真实空间",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "标签页沿着弧线展开的 visionOS 浏览器",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "把 Windows 放进一块可以弯曲的带鱼屏",
-      "app_onetodo-web_name": "一件清单", "app_onetodo-web_tag": "在线待办清单：任务、日历、记账三合一",
-      "app_curvora-web_name": "Curvora 网页版", "app_curvora-web_tag": "书签 · 收藏 · 多端同步，点开直接用",
-      "app_arcuva-web_name": "Arcuva 网页版", "app_arcuva-web_tag": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用"
+      "app_onetodo-web_name": "一件清单", "app_onetodo-web_short": "一件清单", "app_onetodo-web_tag": "在线待办清单：任务、日历、记账三合一",
+      "app_curvora-web_name": "Curvora 网页版", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "书签 · 收藏 · 多端同步，点开直接用",
+      "app_arcuva-web_name": "Arcuva 网页版", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用"
     },
     en: {
       navNews: "Tech News", navApps: "Apps", navOne: "OneTodo", navPricing: "Pricing",
@@ -85,8 +85,8 @@
       empty: "Nothing here yet for this edition — check back soon.",
       note: "Headlines, excerpts and photos come from publishers' public RSS feeds (or the article's public share image, og:image). Copyright stays with the original authors and publishers. Photos are hot-linked straight from the original CDN — nothing is downloaded or re-hosted here; stories without an image are left out. Takedown requests: {email}.",
       sourcesLink: "See all {m} sources & copyright notes →",
-      sideTitle: "My apps", sideSep: "Web apps · open instantly",
-      sideNote: "Apps are one-time purchases — no subscription, no account, nothing uploaded. Tap an app for details; web apps open straight away.",
+      sideTitle: "My apps", webTitle: "Web apps · sign in", navWeb: "Web sign-in", webNote: "Nothing to install — open and sign in from the browser.",
+      sideNote: "Apps are one-time purchases — no subscription, no account, nothing uploaded. Tap an app for details.",
       footerNote: "All apps here are personal projects.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Local music player with a wall of album covers you can spin",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "A private spatial cinema for lying back — plays every format",
@@ -94,9 +94,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Pull 3D CAD models off the screen and place them in your room",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "A visionOS browser whose tabs fan out along a curve",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Put Windows on a curved ultrawide you can bend",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Online to-do list: tasks, calendar and expenses in one",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Bookmarks and favorites, synced everywhere — open and go",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Remote control, screen sharing and a virtual extra display"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Online to-do list: tasks, calendar and expenses in one",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Bookmarks and favorites, synced everywhere — open and go",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Remote control, screen sharing and a virtual extra display"
     },
     ja: {
       navNews: "テックニュース", navApps: "マイアプリ", navOne: "OneTodo", navPricing: "料金",
@@ -105,8 +105,8 @@
       empty: "この版はまだ記事がありません。しばらくしてからどうぞ。",
       note: "見出し・要約・画像は各メディアの公開 RSS、または記事ページの公開シェア画像（og:image）からの引用です。著作権は元の著者と媒体にあります。画像は元の配信元 URL を直接参照しており、当サイトでは保存・転載しません。画像のない記事は掲載していません。削除のご依頼は {email} まで。",
       sourcesLink: "全 {m} 社の配信元と著作権について →",
-      sideTitle: "マイアプリ", sideSep: "Web 版 · すぐ使える",
-      sideNote: "アプリは買い切り。サブスクなし・アカウント登録なし・アップロードなし。タップで詳細へ。Web 版はそのまま開けます。",
+      sideTitle: "マイアプリ", webTitle: "Web 版 · すぐログイン", navWeb: "Web ログイン", webNote: "インストール不要。開けばブラウザーですぐ使えます。",
+      sideNote: "アプリは買い切り。サブスクなし・アカウント登録なし・アップロードなし。タップで詳細へ。",
       footerNote: "掲載アプリはすべて個人制作です。",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "アルバムカバーが回る壁になるローカル音楽プレーヤー",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "寝ながら観る空間プライベートシアター。全フォーマット対応",
@@ -114,9 +114,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "3D CAD モデルを画面から取り出して現実空間に配置",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "タブが弧を描いて並ぶ visionOS ブラウザー",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows を曲がるウルトラワイドに映し出す",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "タスク・カレンダー・家計簿がひとつになったオンライン ToDo",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "ブックマークもお気に入りも多端末同期、開くだけ",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "リモート操作・画面共有・仮想サブディスプレイ"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "タスク・カレンダー・家計簿がひとつになったオンライン ToDo",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "ブックマークもお気に入りも多端末同期、開くだけ",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "リモート操作・画面共有・仮想サブディスプレイ"
     },
     ko: {
       navNews: "테크 뉴스", navApps: "내 앱", navOne: "OneTodo", navPricing: "요금",
@@ -125,8 +125,8 @@
       empty: "이 버전은 아직 기사가 없습니다. 곧 다시 확인해 주세요.",
       note: "제목·요약·이미지는 각 매체의 공개 RSS 또는 기사 페이지의 공개 공유 이미지(og:image)에서 가져옵니다. 저작권은 원저자와 매체에 있습니다. 이미지는 원본 CDN 주소를 그대로 참조하며 이 사이트에 저장·재게시하지 않습니다. 이미지가 없는 기사는 싣지 않습니다. 삭제 요청: {email}.",
       sourcesLink: "전체 {m}개 출처와 저작권 안내 →",
-      sideTitle: "내 앱", sideSep: "웹 버전 · 바로 열기",
-      sideNote: "앱은 일회성 구매입니다. 구독·계정 등록·업로드 없음. 눌러서 자세히 보기; 웹 버전은 바로 열립니다.",
+      sideTitle: "내 앱", webTitle: "웹 버전 · 바로 로그인", navWeb: "웹 로그인", webNote: "설치 없이 열자마자 브라우저에서 로그인해 사용합니다.",
+      sideNote: "앱은 일회성 구매입니다. 구독·계정 등록·업로드 없음. 눌러서 자세히 보기.",
       footerNote: "이곳의 모든 앱은 개인 제작물입니다.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "앨범 커버가 돌아가는 벽이 되는 로컬 뮤직 플레이어",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "누워서 보는 공간 프라이빗 시네마, 모든 포맷 재생",
@@ -134,9 +134,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "3D CAD 모델을 화면 밖으로 꺼내 현실 공간에 배치",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "탭이 곡선을 따라 펼쳐지는 visionOS 브라우저",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows를 휘어지는 울트라와이드에 담는 원격 데스크톱",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "할 일·캘린더·가계부가 하나로 합쳐진 온라인 투두",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "북마크와 즐겨찾기를 여러 기기에서 동기화, 바로 열기",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "원격 제어·화면 공유·가상 보조 화면"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "할 일·캘린더·가계부가 하나로 합쳐진 온라인 투두",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "북마크와 즐겨찾기를 여러 기기에서 동기화, 바로 열기",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "원격 제어·화면 공유·가상 보조 화면"
     },
     es: {
       navNews: "Noticias tech", navApps: "Mis apps", navOne: "OneTodo", navPricing: "Precios",
@@ -145,8 +145,8 @@
       empty: "Esta edición aún no tiene noticias. Vuelve pronto.",
       note: "Los titulares, extractos e imágenes proceden de los RSS públicos de cada medio o de la imagen para compartir del artículo (og:image). Los derechos son de sus autores y medios. Las imágenes se enlazan directamente desde su CDN original; aquí no se descargan ni se alojan. Sin imagen no hay noticia. Solicitudes de retirada: {email}.",
       sourcesLink: "Ver las {m} fuentes y notas de copyright →",
-      sideTitle: "Mis apps", sideSep: "Apps web · abrir al instante",
-      sideNote: "Apps de pago único: sin suscripción, sin cuenta y nada se sube. Toca para ver detalles; las apps web se abren al instante.",
+      sideTitle: "Mis apps", webTitle: "Apps web · iniciar sesión", navWeb: "Acceso web", webNote: "Sin instalar nada: se abre y se inicia sesión en el navegador.",
+      sideNote: "Apps de pago único: sin suscripción, sin cuenta y nada se sube. Toca para ver detalles.",
       footerNote: "Todas las apps son proyectos personales.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Reproductor local con un muro de portadas que gira",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "Cine espacial privado para ver tumbado, con todos los formatos",
@@ -154,9 +154,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Saca modelos 3D de CAD de la pantalla y colócalos en tu espacio",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Navegador para visionOS con pestañas en arco",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Mete Windows en un ultrapanorámico que se curva",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Lista de tareas online: tareas, calendario y gastos en uno",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Marcadores y favoritos sincronizados en todos tus dispositivos",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Control remoto, compartir pantalla y monitor virtual extra"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Lista de tareas online: tareas, calendario y gastos en uno",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Marcadores y favoritos sincronizados en todos tus dispositivos",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Control remoto, compartir pantalla y monitor virtual extra"
     },
     fr: {
       navNews: "Actu tech", navApps: "Mes apps", navOne: "OneTodo", navPricing: "Tarifs",
@@ -165,8 +165,8 @@
       empty: "Rien pour cette édition pour l'instant. Revenez bientôt.",
       note: "Les titres, extraits et images proviennent des flux RSS publics des médias ou de l'image de partage de l'article (og:image). Les droits appartiennent aux auteurs et aux médias. Les images sont liées directement depuis leur CDN d'origine : rien n'est téléchargé ni réhébergé ici. Pas d'image, pas de brève. Demandes de retrait : {email}.",
       sourcesLink: "Voir les {m} sources et mentions de droits →",
-      sideTitle: "Mes apps", sideSep: "Apps web · à ouvrir tout de suite",
-      sideNote: "Apps en achat unique : sans abonnement, sans compte, rien n'est envoyé. Touchez pour les détails ; les apps web s'ouvrent directement.",
+      sideTitle: "Mes apps", webTitle: "Apps web · connexion directe", navWeb: "Connexion web", webNote: "Rien à installer : ça s'ouvre et on se connecte dans le navigateur.",
+      sideNote: "Apps en achat unique : sans abonnement, sans compte, rien n'est envoyé. Touchez pour les détails.",
       footerNote: "Toutes les apps sont des projets personnels.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Lecteur de musique local avec un mur de pochettes qui tourne",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "Cinéma spatial privé pour regarder allongé, tous formats",
@@ -174,9 +174,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Sortez vos modèles 3D CAO de l'écran pour les poser dans la pièce",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Navigateur visionOS dont les onglets s'ouvrent en arc",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Mettez Windows dans un ultra-large qui se courbe",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "To-do en ligne : tâches, calendrier et dépenses réunis",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Favoris et signets synchronisés partout, on ouvre et c'est prêt",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Prise en main à distance, partage d'écran et écran virtuel"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "To-do en ligne : tâches, calendrier et dépenses réunis",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Favoris et signets synchronisés partout, on ouvre et c'est prêt",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Prise en main à distance, partage d'écran et écran virtuel"
     },
     de: {
       navNews: "Tech-News", navApps: "Meine Apps", navOne: "OneTodo", navPricing: "Preise",
@@ -185,8 +185,8 @@
       empty: "Für diese Ausgabe gibt es noch keine Meldungen. Schau bald wieder rein.",
       note: "Titel, Auszüge und Bilder stammen aus den öffentlichen RSS-Feeds der Medien bzw. dem öffentlichen Teilen-Bild des Artikels (og:image). Die Rechte liegen bei den Autoren und Medien. Bilder werden direkt vom ursprünglichen CDN verlinkt – hier wird nichts heruntergeladen oder gespeichert. Ohne Bild keine Meldung. Löschwünsche: {email}.",
       sourcesLink: "Alle {m} Quellen & Rechtehinweise →",
-      sideTitle: "Meine Apps", sideSep: "Web-Apps · sofort öffnen",
-      sideNote: "Apps sind Einmalkäufe: kein Abo, kein Konto, nichts wird hochgeladen. Tippen für Details; Web-Apps öffnen sofort.",
+      sideTitle: "Meine Apps", webTitle: "Web-Apps · direkt anmelden", navWeb: "Web-Login", webNote: "Nichts zu installieren – öffnen und im Browser anmelden.",
+      sideNote: "Apps sind Einmalkäufe: kein Abo, kein Konto, nichts wird hochgeladen. Tippen für Details.",
       footerNote: "Alle Apps sind persönliche Projekte.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Lokaler Musikplayer mit drehbarer Wand aus Albumcovern",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "Privates Raumkino fürs Liegen – alle Formate",
@@ -194,9 +194,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "3D-CAD-Modelle vom Bildschirm holen und im Raum platzieren",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "visionOS-Browser mit Tabs entlang einer Kurve",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows auf einem biegsamen Ultrabreitbild",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Online-To-do: Aufgaben, Kalender und Ausgaben in einem",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Lesezeichen und Favoriten auf allen Geräten synchron",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Fernsteuerung, Bildschirmfreigabe und virtueller Zusatzbildschirm"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Online-To-do: Aufgaben, Kalender und Ausgaben in einem",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Lesezeichen und Favoriten auf allen Geräten synchron",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Fernsteuerung, Bildschirmfreigabe und virtueller Zusatzbildschirm"
     },
     pt: {
       navNews: "Notícias de tech", navApps: "Meus apps", navOne: "OneTodo", navPricing: "Preços",
@@ -205,8 +205,8 @@
       empty: "Ainda não há notícias nesta edição. Volte em breve.",
       note: "Títulos, resumos e imagens vêm dos RSS públicos de cada veículo ou da imagem de compartilhamento do artigo (og:image). Os direitos são dos autores e veículos. As imagens são linkadas direto do CDN original; nada é baixado nem hospedado aqui. Sem imagem, sem notícia. Pedidos de remoção: {email}.",
       sourcesLink: "Ver todas as {m} fontes e notas de direitos →",
-      sideTitle: "Meus apps", sideSep: "Apps web · abrir na hora",
-      sideNote: "Apps são compra única: sem assinatura, sem conta e nada é enviado. Toque para ver detalhes; apps web abrem na hora.",
+      sideTitle: "Meus apps", webTitle: "Apps web · entrar direto", navWeb: "Login web", webNote: "Nada para instalar: abra e entre pelo navegador.",
+      sideNote: "Apps são compra única: sem assinatura, sem conta e nada é enviado. Toque para ver detalhes.",
       footerNote: "Todos os apps são projetos pessoais.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Player de música local com uma parede de capas que gira",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "Cinema espacial privado para ver deitado, em todos os formatos",
@@ -214,9 +214,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Tire modelos 3D de CAD da tela e coloque-os no seu espaço",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Navegador para visionOS com abas abertas em curva",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Coloque o Windows num ultrawide que se curva",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Lista de tarefas online: tarefas, agenda e gastos num só lugar",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Favoritos e marcadores sincronizados em todos os aparelhos",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Controle remoto, compartilhamento de tela e monitor virtual extra"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Lista de tarefas online: tarefas, agenda e gastos num só lugar",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Favoritos e marcadores sincronizados em todos os aparelhos",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Controle remoto, compartilhamento de tela e monitor virtual extra"
     },
     ru: {
       navNews: "Технологии", navApps: "Мои приложения", navOne: "OneTodo", navPricing: "Тарифы",
@@ -225,8 +225,8 @@
       empty: "Для этой версии пока нет новостей. Загляните позже.",
       note: "Заголовки, фрагменты и изображения взяты из открытых RSS изданий или из публичной картинки для шеринга (og:image). Права принадлежат авторам и изданиям. Картинки подключаются напрямую с исходного CDN — здесь ничего не скачивается и не хранится. Без картинки новость не публикуется. Запросы на удаление: {email}.",
       sourcesLink: "Все {m} источников и условия прав →",
-      sideTitle: "Мои приложения", sideSep: "Веб-версии · открыть сразу",
-      sideNote: "Приложения покупаются один раз: без подписки, аккаунта и загрузок. Нажмите для подробностей; веб-версии открываются сразу.",
+      sideTitle: "Мои приложения", webTitle: "Веб-версии · вход сразу", navWeb: "Веб-вход", webNote: "Ничего не нужно ставить: открыли и вошли в браузере.",
+      sideNote: "Приложения покупаются один раз: без подписки, аккаунта и загрузок. Нажмите для подробностей.",
       footerNote: "Все приложения здесь — личные проекты.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "Локальный музыкальный плеер со стеной вращающихся обложек",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "Личный пространственный кинотеатр для просмотра лёжа, все форматы",
@@ -234,9 +234,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "Доставайте 3D-модели CAD с экрана и ставьте их в комнате",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "Браузер для visionOS с вкладками, раскрытыми по дуге",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "Windows на изогнутом сверхшироком экране",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "Онлайн-список дел: задачи, календарь и расходы в одном",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "Закладки и избранное синхронизируются на всех устройствах",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "Удалённое управление, передача экрана и виртуальный монитор"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "Онлайн-список дел: задачи, календарь и расходы в одном",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "Закладки и избранное синхронизируются на всех устройствах",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "Удалённое управление, передача экрана и виртуальный монитор"
     },
     ar: {
       navNews: "أخبار التقنية", navApps: "تطبيقاتي", navOne: "OneTodo", navPricing: "الأسعار",
@@ -245,8 +245,8 @@
       empty: "لا أخبار بعد لهذه النسخة. عُد قريبًا.",
       note: "العناوين والمقتطفات والصور مأخوذة من خلاصات RSS العامة لكل موقع أو من صورة المشاركة العلنية للمقال (og:image). الحقوق لأصحابها والمواقع. تُربط الصور مباشرة من خادم CDN الأصلي دون تنزيل أو إعادة استضافة. لا خبر بلا صورة. لطلبات الحذف: {email}.",
       sourcesLink: "كل المصادر ({m}) وملاحظات الحقوق →",
-      sideTitle: "تطبيقاتي", sideSep: "تطبيقات الويب · افتح مباشرة",
-      sideNote: "التطبيقات شراء لمرة واحدة: بلا اشتراك، بلا حساب، ولا يُرفع أي شيء. اضغط للتفاصيل؛ تطبيقات الويب تُفتح مباشرة.",
+      sideTitle: "تطبيقاتي", webTitle: "تطبيقات الويب · دخول مباشر", navWeb: "دخول الويب", webNote: "بلا تثبيت: افتح وسجّل الدخول من المتصفح مباشرة.",
+      sideNote: "التطبيقات شراء لمرة واحدة: بلا اشتراك، بلا حساب، ولا يُرفع أي شيء. اضغط للتفاصيل.",
       footerNote: "كل التطبيقات هنا مشاريع شخصية.",
       "app_duskflow_name": "Duskflow", "app_duskflow_tag": "مشغّل موسيقى محلي بجدار من أغلفة الألبومات يدور",
       "app_skytela_name": "Skytela Player", "app_skytela_tag": "سينما مكانية خاصة للمشاهدة مستلقيًا بجميع الصيغ",
@@ -254,9 +254,9 @@
       "app_isomira_name": "IsomiraCAD", "app_isomira_tag": "أخرج نماذج CAD ثلاثية الأبعاد من الشاشة وضعها في مساحتك",
       "app_curvora_name": "Curvora Browser", "app_curvora_tag": "متصفح visionOS تنسدل علامات التبويب فيه على منحنى",
       "app_arcuva_name": "Arcuva Remote desktop", "app_arcuva_tag": "ضع Windows على شاشة عريضة منحنية",
-      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_tag": "قائمة مهام أونلاين: مهام وتقويم ومصروفات في مكان واحد",
-      "app_curvora-web_name": "Curvora Web", "app_curvora-web_tag": "إشارات مرجعية ومفضلات متزامنة على كل الأجهزة",
-      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_tag": "تحكم عن بُعد ومشاركة شاشة وشاشة افتراضية إضافية"
+      "app_onetodo-web_name": "OneTodo", "app_onetodo-web_short": "OneTodo", "app_onetodo-web_tag": "قائمة مهام أونلاين: مهام وتقويم ومصروفات في مكان واحد",
+      "app_curvora-web_name": "Curvora Web", "app_curvora-web_short": "Curvora", "app_curvora-web_tag": "إشارات مرجعية ومفضلات متزامنة على كل الأجهزة",
+      "app_arcuva-web_name": "Arcuva Web", "app_arcuva-web_short": "Arcuva", "app_arcuva-web_tag": "تحكم عن بُعد ومشاركة شاشة وشاشة افتراضية إضافية"
     }
   };
 

@@ -301,6 +301,27 @@ def app_row_html(app):
     return '<a class="sapp" href="apps/%s/index.html">%s</a>' % (esc(slug), body)
 
 
+def nav_web_html(direct_apps):
+    """顶栏的网页版登录入口：3 个直达链接（图标 + 短名，窄屏只留图标）。"""
+    if not direct_apps:
+        return ""
+    links = []
+    for a in direct_apps:
+        slug = a["slug"]
+        name = a.get("name", "")
+        links.append(
+            '<a class="nw" href="%s" target="_blank" rel="noopener" title="%s">'
+            '%s<span class="nw-nm" data-i18n="app_%s_short">%s</span></a>'
+            % (esc(a.get("href", "")), esc(name), icon_html(a, "nw-ic"), esc(slug), esc(name))
+        )
+    return (
+        '<div class="nav-web" role="group" aria-label="网页版登录">'
+        '<span class="nav-web-label" data-i18n="navWeb">网页登录</span>'
+        + "".join(links)
+        + "</div>"
+    )
+
+
 # ---------------- 科技新闻 ----------------
 
 TZ = timezone(timedelta(hours=8))
@@ -464,9 +485,8 @@ def nav_links_html(home, assets, github, email):
     links = (
         '<a href="%s#news" data-i18n="navNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
         '<a href="%s#library" data-i18n="navApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
-        '<a href="%spotato/" data-i18n="navOne" data-zh="一件清单" data-en="OneTodo">一件清单</a>'
         '<a href="%spricing.html" data-i18n="navPricing" data-zh="定价" data-en="Pricing">定价</a>'
-    ) % (home, home, assets, assets)
+    ) % (home, home, assets)
     if email:
         links += '<a href="mailto:%s" data-i18n="navContact" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
     return links
@@ -572,14 +592,12 @@ def main():
 
     store_apps = [a for a in apps if not a.get("direct")]
     direct_apps = [a for a in apps if a.get("direct")]
+    # 右侧栏拆成两块：上面「网页版 · 直接登录」，下面「我的软件」（原生 App），明确隔开
     side_apps = "".join(app_row_html(a) for a in store_apps).replace("{{ASSETS}}", "")
-    if direct_apps:
-        side_apps += (
-            '<div class="side-sep" data-i18n="sideSep">网页版 · 点开直接用</div>'
-        )
-        side_apps += "".join(app_row_html(a) for a in direct_apps).replace("{{ASSETS}}", "")
     if not side_apps:
         side_apps = '<p class="side-empty">还没有软件，去 data/apps.json 里加一个吧。</p>'
+    web_apps = "".join(app_row_html(a) for a in direct_apps).replace("{{ASSETS}}", "")
+    nav_web = nav_web_html(direct_apps).replace("{{ASSETS}}", "")
 
     github = (site.get("github") or "").strip()
     email = (site.get("email") or "").strip()
@@ -614,7 +632,8 @@ def main():
         "EMAIL": esc(email),
         "GITHUB": esc(github),
         "YEAR": year,
-        "APP_COUNT": len(apps),
+        "APP_COUNT": len(store_apps),
+        "WEB_COUNT": len(direct_apps),
         "PLATFORM_COUNT": len(platforms),
         "SOURCE_COUNT": source_count,
     }
@@ -625,12 +644,14 @@ def main():
             common,
             ASSETS="",
             NAV_LINKS=nav_links_html("", "", github, email),
+            NAV_WEB=nav_web,
             FOOTER_LINKS=footer_links_html("", "", github, email),
             LANG_OPTIONS=lang_options,
             NEWS_CHIPS=news_chips,
             NEWS_PANELS=news_panels,
             NEWS_UPDATED=esc(news_updated),
             SIDE_APPS=side_apps,
+            WEB_APPS=web_apps,
         ),
     )
     write(os.path.join(BASE, "index.html"), index_html)

@@ -2845,3 +2845,292 @@ body.home .ed[dir="rtl"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ============================================================
+   2026-12-25 第六轮：右侧不再吸顶（整页一起滚）· 网页版登录独立成块放最上面
+   + 顶栏列出 3 个网页版登录入口 · 手机端布局
+   - 右侧栏取消 sticky：之前整栏钉在顶栏下面，栏内底部的网页版入口滚不到
+   - 右侧分两块：上「网页版 · 直接登录」（描边卡片），下「我的软件」（细线列表）
+   - 顶栏：图标 + 短名；窄屏只留图标；手机端网页版在右栏变成 3 个并排小方块
+   ============================================================ */
+
+body.home .home-side {
+  position: static;
+  top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* ---------- 上块：网页版登录（独立描边卡片，和下面的 App 列表明确隔开） ---------- */
+body.home .side-web {
+  padding: 0 14px 12px;
+  border: 1.5px solid var(--fg);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+body.home .side-web .side-head {
+  border-top: 0;
+  border-bottom: 1px solid var(--border-strong);
+  padding: 12px 0 9px;
+  margin: 0;
+}
+
+body.home .side-web .side-title {
+  font-size: 14.5px;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+}
+
+body.home .side-web .side-count {
+  background: var(--accent);
+  color: #fff;
+}
+
+body.home .side-web .sapp {
+  padding: 10px 0;
+}
+
+body.home .side-web .sapp:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+body.home .side-web .sapp .app-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+body.home .side-web .sapp-tag {
+  font-size: 11.5px;
+}
+
+body.home .side-web .side-note {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+
+/* ---------- 下块：我的软件（原生 App） ---------- */
+body.home .side-store {
+  padding: 0;
+}
+
+/* ---------- 顶栏：网页版登录入口 ---------- */
+.nav-web {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  margin-inline-start: 2px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--border);
+}
+
+.nav-web-label {
+  margin-inline-end: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.nav-web .nw {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--fg-2);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 620;
+  white-space: nowrap;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.nav-web .nw:hover {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+
+.nav-web .nw-ic.app-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 1180px) {
+  .nav-web-label {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-web {
+    padding-inline-start: 6px;
+    border-inline-start: 0;
+  }
+}
+
+/* ---------- 平板 / 手机：右栏排到新闻前面，两块依旧分开 ---------- */
+@media (max-width: 900px) {
+  body.home .home-side {
+    gap: 22px;
+  }
+  /* 网页版：3 个并排小方块（图标在上、名字在下），和下面的 App 列表一眼分得开 */
+  body.home .side-web .side-apps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 9px;
+  }
+  body.home .side-web .sapp,
+  body.home .side-web .sapp:last-child {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+  }
+  body.home .side-web .sapp-txt {
+    align-items: center;
+    width: 100%;
+  }
+  body.home .side-web .sapp-txt b {
+    font-size: 12.5px;
+    white-space: normal;
+    line-height: 1.3;
+    text-align: center;
+  }
+  body.home .side-web .sapp .app-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  body.home .side-web .sapp-go {
+    position: absolute;
+    top: 5px;
+    inset-inline-end: 7px;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1;
+  }
+  body.home .side-web .sapp-tag {
+    display: none;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  body.home .side-web .sapp-tag {
+    display: -webkit-box;
+    font-size: 11px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 920px) {
+  /* 顶栏放不下文字时，网页版入口只留图标（悬停/读屏仍带名字） */
+  .nav-web .nw {
+    padding: 0 6px;
+  }
+  .nav-web .nw-nm {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  body.home .nav {
+    gap: 2px;
+    padding: 0 10px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand .brand-word {
+    font-size: 19px;
+  }
+  .nav-web .nw {
+    padding: 0 3px;
+  }
+  .nav-web .nw-ic.app-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.home .side-web {
+    padding: 0 10px 10px;
+    border-radius: 12px;
+  }
+  body.home .side-web .sapp-txt b {
+    font-size: 12px;
+  }
+  body.home .side-web .sapp .app-icon {
+    width: 34px;
+    height: 34px;
+  }
+  body.home .side-web .side-note {
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+  /* 我的软件：手机改两列紧凑行（图标 + 名字 + 一行介绍），不用滑很久才看到新闻 */
+  body.home .side-store .side-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    padding-top: 2px;
+  }
+  body.home .side-store .sapp {
+    gap: 9px;
+    padding: 9px 0;
+  }
+  body.home .side-store .sapp .app-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  body.home .side-store .sapp-txt b {
+    font-size: 12.5px;
+  }
+  body.home .side-store .sapp-tag {
+    display: block;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    -webkit-line-clamp: unset;
+  }
+  /* 顶栏窄屏：网页版入口只留图标 */
+  .nav-web .nw {
+    padding: 0 5px;
+    height: 34px;
+  }
+  .nav-web .nw-nm {
+    display: none;
+  }
+  .nav-web .nw-ic.app-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  body.home .side-web .side-apps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.home .side-store .side-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
