@@ -1576,11 +1576,34 @@
     if (location.protocol === "file:") { /* _fix_local_preview */
       var fh = miss.querySelector("h1"), fp = miss.querySelector("p");
       if (fh) fh.textContent = "本地预览打不开新闻详情";
-      if (fp) fp.textContent = "直接双击 index.html 时，浏览器不允许网页读取本地的新闻数据。请双击「更新网站.bat」用本地预览地址（http://127.0.0.1:8765/）打开；线上 https://yukkof.com/ 不受影响。";
+      if (fp) fp.textContent = "直接双击 index.html 时，浏览器不允许网页读取本地的新闻数据。请双击「更新网站.bat」，用它打开的本地预览地址（窗口里会显示，一般是 http://127.0.0.1:8788/）查看；线上 https://yukkof.com/ 不受影响。";
       document.title = "本地预览打不开新闻详情 · yukkof";
       return;
     }
     document.title = (dict().dMiss || "没找到这条新闻") + " · yukkof";
+  }
+
+  /* ARCHIVE-SHARD-V2：归档按月分片（data/archive/index.json 查月份 → 只下那一个月），一年内的旧闻都能兜底打开 */
+  function archiveLookup(id, done) {
+    fetch("data/archive/index.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("index " + r.status); return r.json(); })
+      .then(function (idx) {
+        var months = (idx && idx.months) || {};
+        var hit = "";
+        for (var m in months) {
+          if (Object.prototype.hasOwnProperty.call(months, m) && ("," + months[m] + ",").indexOf("," + id + ",") >= 0) { hit = m; break; }
+        }
+        if (!hit) return null;
+        return fetch("data/archive/news-" + hit + ".json", { cache: "no-cache" })
+          .then(function (r) { if (!r.ok) throw new Error("shard " + r.status); return r.json(); })
+          .then(function (j) {
+            var arr = (j && j.items) || [];
+            for (var i = 0; i < arr.length; i++) { if (arr[i].id === id) return arr[i]; }
+            return null;
+          });
+      })
+      .then(function (it) { done(it || null); })
+      .catch(function () { done(null); });
   }
 
   function loadItem(id) {
@@ -1593,10 +1616,7 @@
       nd.hidden = true;
       miss.hidden = true;
       relSec.hidden = true;
-      fetch("data/news_archive.json", { cache: "no-cache" })
-        .then(function (r) { if (!r.ok) throw new Error("archive " + r.status); return r.json(); })
-        .then(function (j) { ARCHIVE = (j && j.items) || []; loadItem(id); })
-        .catch(function () { ARCHIVE = []; loadItem(id); });
+      archiveLookup(id, function (it) { ARCHIVE = it ? [it] : []; loadItem(id); });
       return;
     }
     current = null;

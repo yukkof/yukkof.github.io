@@ -560,7 +560,8 @@ def read(path):
 
 def write(path, content):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    # 固定写 LF：Windows 本地 build 与 GitHub Actions（Linux）产出一致，避免整文件换行符来回改写  /* newline_always_lf */
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
 
 

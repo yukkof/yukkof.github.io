@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# 上一次还没跑完时，新的定时触发排队等它（不并发提交，避免 push 撞车）
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+
 jobs:
   refresh-news:
     runs-on: ubuntu-latest

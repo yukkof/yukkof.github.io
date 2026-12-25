@@ -63,9 +63,12 @@ DETAIL_LEN = {
 }
 DEFAULT_DETAIL = 280
 IMG_CACHE_MAX = 900   # 配图缓存最多留多少条（只留仍在用的条目）
-ARCHIVE_PATH = os.path.join(BASE, "data", "news_archive.json")
-MAX_ARCHIVE = 2400    # 归档（首页不显示、详情页 14 天内兜底能打开）最多留多少条
-ARCHIVE_EXCERPT_LEN = 140  # 归档条目把长摘要截短，压体积
+ARCHIVE_PATH = os.path.join(BASE, "data", "news_archive.json")   # 旧版单文件（已迁移到 data/archive/，只读不写）
+ARCHIVE_DIR = os.path.join(BASE, "data", "archive")              # ARCHIVE-SHARD-V2：按月分片的归档
+ARCHIVE_INDEX_PATH = os.path.join(ARCHIVE_DIR, "index.json")
+ARCHIVE_DAYS = 365    # 归档保留一年（用户要求：只是链接/短文，留一年）
+MAX_ARCHIVE = 200000  # 硬上限（按新的优先），防止极端情况把仓库撑爆
+ARCHIVE_EXCERPT_LEN = 100  # 归档条目摘要截短，压体积（详情页还能看到开头）
 
 # 摘要尾巴上的「查看全文 / 阅读原文 / Read more」这类按钮文案，去掉
 TAIL_JUNK = re.compile(
@@ -640,13 +643,105 @@ def load_cache():
         return {"updatedAt": "", "items": []}
 
 
-def load_archive():
-    """归档：历次构建里出现过的新闻（详情页 news.html?id=xxx 的兜底数据，不让今天的链接明天就 404）。"""
+def load_archive_items():
+    """读全部按月分片的归档（data/archive/news-YYYY-MM.json），并并入旧版单文件 news_archive.json（迁移用）。"""
+    items = []
+    try:
+        if os.path.isdir(ARCHIVE_DIR):
+            for fn in sorted(os.listdir(ARCHIVE_DIR)):
+                if not (fn.startswith("news-") and fn.endswith(".json")):
+                    continue
+                try:
+                    with open(os.path.join(ARCHIVE_DIR, fn), "r", encoding="utf-8") as f:
+                        items.extend(json.load(f).get("items") or [])
+                except Exception:
+                    pass
+    except Exception:
+        pass
     try:
         with open(ARCHIVE_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
+            items.extend(json.load(f).get("items") or [])
     except Exception:
-        return {"items": []}
+        pass
+    return items
+
+
+def _archive_slim(it):
+    """归档条目只留详情页要用的字段并砍短摘要（体积能省一半多）。"""
+    out = {}
+    for k in ("id", "title", "url", "source", "sourceName", "ts", "author", "image", "lang", "video"):
+        v = it.get(k)
+        if v:
+            out[k] = v
+    exc = it.get("excerpt") or it.get("summary") or ""
+    if exc:
+        out["excerpt"] = _truncate(exc, ARCHIVE_EXCERPT_LEN)
+    return out
+
+
+def write_archive(arch):
+    """按月写分片 + index.json（月份 → id 列表）；没变的分片不重写，删掉不再需要的月份文件与旧版单文件。"""
+    os.makedirs(ARCHIVE_DIR, exist_ok=True)
+    months = {}
+    for it in arch:
+        try:
+            m = datetime.fromtimestamp(int(it.get("ts") or 0), TZ_CN).strftime("%Y-%m")
+        except Exception:
+            m = "0000-00"
+        months.setdefault(m, []).append(it)
+    old_files = set()
+    try:
+        old_files = set(fn for fn in os.listdir(ARCHIVE_DIR) if fn.startswith("news-") and fn.endswith(".json"))
+    except Exception:
+        pass
+    new_files = set()
+    index = {}
+    total_kb = 0.0
+    for m in sorted(months.keys(), reverse=True):
+        group = months[m]
+        fn = "news-%s.json" % m
+        new_files.add(fn)
+        path = os.path.join(ARCHIVE_DIR, fn)
+        body = json.dumps({"m": m, "items": group}, ensure_ascii=False, separators=(",", ":"))
+        try:
+            old_body = ""
+            if os.path.exists(path):
+                with open(path, "r", encoding="utf-8") as f:
+                    old_body = f.read()
+            if old_body != body:
+                tmp = path + ".tmp"
+                with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(body)
+                os.replace(tmp, path)
+            total_kb += len(body.encode("utf-8")) / 1024.0
+        except Exception as e:
+            print("  [警告] 写归档分片 %s 失败：%s" % (fn, e))
+        index[m] = ",".join(str(it.get("id") or "") for it in group)
+    for fn in (old_files - new_files):
+        try:
+            os.remove(os.path.join(ARCHIVE_DIR, fn))
+        except Exception:
+            pass
+    idx_body = json.dumps({"v": 1, "months": index}, ensure_ascii=False, separators=(",", ":"))
+    try:
+        old_idx = ""
+        if os.path.exists(ARCHIVE_INDEX_PATH):
+            with open(ARCHIVE_INDEX_PATH, "r", encoding="utf-8") as f:
+                old_idx = f.read()
+        if old_idx != idx_body:
+            tmp = ARCHIVE_INDEX_PATH + ".tmp"
+            with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                f.write(idx_body)
+            os.replace(tmp, ARCHIVE_INDEX_PATH)
+    except Exception as e:
+        print("  [警告] 写归档索引失败：%s" % e)
+    # 旧版单文件已经并进分片了，删掉免得仓库里留两份
+    try:
+        if os.path.exists(ARCHIVE_PATH):
+            os.remove(ARCHIVE_PATH)
+    except Exception:
+        pass
+    return len(months), total_kb
 
 
 def refresh(verbose=True):
@@ -654,7 +749,7 @@ def refresh(verbose=True):
     sources = load_sources()
     cache = load_cache()
     old_items = cache.get("items") or []
-    old_archive = load_archive().get("items") or []
+    old_archive = load_archive_items()
     img_cache = dict(cache.get("imgCache") or {})
     fresh = []
     failed = set()
@@ -698,8 +793,23 @@ def refresh(verbose=True):
 
     # 这一次真正拿来排版的：本次抓到的 + 抓失败的源沿用旧缓存
     deduped, dropped_old = _dedupe(list(fresh) + [it for it in old_items if it.get("source") in failed])
-    # 历史池：上次在首页上的 + 上次归档的（每个来源都算，不只是失败的源）→ 进归档，详情页 14 天内兜底
-    history, _ = _dedupe(list(old_items) + list(old_archive))
+    # 历史池（归档用，保留一年）：上次首页上的 + 上次归档的，按 1 年窗口去重（不受首页 14 天窗口限制）  /* ARCHIVE-SHARD-V2 */
+    arch_cutoff = int((datetime.now(TZ_CN) - timedelta(days=ARCHIVE_DAYS)).timestamp())
+
+    def _arch_dedupe(seq):
+        seq = sorted(seq, key=lambda x: x.get("ts", 0), reverse=True)
+        seen, out = set(), []
+        for it in seq:
+            if int(it.get("ts") or 0) < arch_cutoff:
+                continue
+            key = re.sub(r"[\W_]+", "", (it.get("title") or "").lower())[:40]
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            out.append(it)
+        return out
+
+    history = _arch_dedupe(list(old_items) + list(old_archive))
 
     # 按来源轮流交错排，避免被更新最勤的那一家刷屏；每家不超过自己的 limit
     limit_by_src = dict((s["id"], int(s.get("limit") or 12)) for s in sources)
@@ -737,7 +847,7 @@ def refresh(verbose=True):
         updated_at = cache.get("updatedAt", updated_at)
         updated_ts = cache.get("updatedTs", updated_ts)
 
-    # 归档：进过首页 / 上次归档过、但这次掉出「每来源最新 limit 条」窗口的 —— 首页不显示，详情页还能打开
+    # 归档：进过首页 / 上次归档过、但这次掉出「每来源最新 limit 条」窗口的 —— 首页不显示，详情页还能打开（留一年）  /* ARCHIVE-SHARD-V2 */
     shown_ids = set(it.get("id") for it in items)
     arch, arch_seen = [], set()
     for it in history + deduped:
@@ -746,13 +856,10 @@ def refresh(verbose=True):
             continue
         if not isinstance(it.get("image"), str) or not it.get("image").startswith("http"):
             continue  # 没图的不要，归档也不要
-        if int(it.get("ts") or 0) < cutoff:
+        if int(it.get("ts") or 0) < arch_cutoff:
             continue
         arch_seen.add(iid)
-        c = dict(it)
-        if c.get("excerpt") and len(c["excerpt"]) > ARCHIVE_EXCERPT_LEN:
-            c["excerpt"] = _truncate(c["excerpt"], ARCHIVE_EXCERPT_LEN)
-        arch.append(c)
+        arch.append(_archive_slim(it))
     arch.sort(key=lambda x: x.get("ts", 0), reverse=True)
     arch = arch[:MAX_ARCHIVE]
 
@@ -765,19 +872,15 @@ def refresh(verbose=True):
     # 清理机制 3：整份新闻缓存体积上限（单文件约 0.8KB/条，520 条 ≈ 0.5MB；图片全在外站，不占本机）
     data = {"updatedAt": updated_at, "updatedTs": updated_ts, "items": items, "imgCache": img_cache}
     tmp = NEWS_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, NEWS_PATH)
-    arch_tmp = ARCHIVE_PATH + ".tmp"
-    with open(arch_tmp, "w", encoding="utf-8") as f:
-        json.dump({"updatedAt": updated_at, "items": arch}, f, ensure_ascii=False, separators=(",", ":"))
-    os.replace(arch_tmp, ARCHIVE_PATH)
+    n_months, arch_kb = write_archive(arch)
     if verbose:
         try:
             kb = os.path.getsize(NEWS_PATH) / 1024.0
-            akb = os.path.getsize(ARCHIVE_PATH) / 1024.0
-            print("  新闻缓存：%d 条（配图缓存 %d 条）· %.0f KB · 归档 %d 条 · %.0f KB · 清掉过期 %d 条" % (
-                len(items), len(img_cache), kb, len(arch), akb, dropped_old))
+            print("  新闻缓存：%d 条（配图缓存 %d 条）· %.0f KB · 归档 %d 条（%d 个月份分片）· %.0f KB · 清掉过期 %d 条" % (
+                len(items), len(img_cache), kb, len(arch), n_months, arch_kb, dropped_old))
         except Exception:
             pass
     return data

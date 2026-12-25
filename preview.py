@@ -15,7 +15,8 @@ import threading
 import webbrowser
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-PORT = 8765
+PORT = 8788
+PORT_TRIES = 8  # 8788 被别的程序占了就顺延试 8789…8795
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -34,14 +35,21 @@ class Server(socketserver.ThreadingTCPServer):
 
 
 def main():
-    url = "http://127.0.0.1:%d/index.html" % PORT
-    try:
-        srv = Server(("127.0.0.1", PORT), functools.partial(Handler, directory=BASE))
-    except OSError:
-        print("端口 %d 已经被占用（可能本地预览已经开着了），直接打开：%s" % (PORT, url))
-        webbrowser.open(url)
+    srv = None
+    port = PORT
+    for p in range(PORT, PORT + PORT_TRIES):
+        try:
+            srv = Server(("127.0.0.1", p), functools.partial(Handler, directory=BASE))
+            port = p
+            break
+        except OSError:
+            srv = None
+            continue
+    if srv is None:
+        print("端口 %d 到 %d 都被占用了（可能本地预览已经开着了），请先关掉之前的预览窗口再试。" % (PORT, PORT + PORT_TRIES - 1))
         return
-    print("本地预览：http://127.0.0.1:%d/" % PORT)
+    url = "http://127.0.0.1:%d/index.html" % port
+    print("本地预览：http://127.0.0.1:%d/" % port)
     print("（这个窗口不要关，关掉 = 停止预览；线上地址一直是 https://yukkof.com/ ）")
     threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
