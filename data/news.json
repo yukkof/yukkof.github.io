@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-25 18:12",
-  "updatedTs": 1798193572,
+  "updatedAt": "2026-12-25 18:19",
+  "updatedTs": 1798193943,
   "items": [
     {
-      "id": "59fdbe714b",
-      "title": "新款 LG Gram Pro 17 笔记本发布：1.54kg 重，搭载英特尔 Ultra X9 378H",
-      "url": "https://www.ithome.com/1/047/661.htm",
+      "id": "8d0e57caa6",
+      "title": "微软工程师回应“Rust 取代 C#”：属误读，非官方立场",
+      "url": "https://www.ithome.com/1/047/643.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798193504,
-      "date": "2026-12-25 18:11",
-      "summary": "IT之家 12 月 25 日消息，LG 发布了全新的 Gram Pro 笔记本电脑，配备 17 英寸 IPS 显示屏及英特尔 Core Ultra X9 处理器，该 1…",
-      "excerpt": "IT之家 12 月 25 日消息，LG 发布了全新的 Gram Pro 笔记本电脑，配备 17 英寸 IPS 显示屏及英特尔 Core Ultra X9 处理器，该 17 英寸机型重 1.54 千克，续航时间最长可达 26.5 小时。 这款全新的 Gram Pro 17 笔记本电脑（ 17Z90UB-H.AU89U3 ）搭载 16 核、16 线程 Ultra X9 378H 处理器，32GB LPDDR5X 内存以及 1TB NVMe 存储空间，海外官网标价 2,699.99 美元 （IT之家注：现汇率约合 18,059 元人民币） 。 该笔记本电脑配备 17 英寸 144Hz WQXGA (…",
+      "ts": 1798192393,
+      "date": "2026-12-25 17:53",
+      "summary": "IT之家 12 月 25 日消息，科技媒体 Windows Latest 今天（12 月 25 日）发布博文，报道称微软工程师回应“C#将被 Rust 取代”，称微软仍…",
+      "excerpt": "IT之家 12 月 25 日消息，科技媒体 Windows Latest 今天（12 月 25 日）发布博文，报道称微软工程师回应“C#将被 Rust 取代”，称微软仍在大力投入 C#和.NET。 IT之家援引博文介绍， 事件的起因是该媒体在报道微软用 Rust 重写 Win11 系统监视器 Sysmon 时 ，引用了一张官方的 Rust 迁移决策树图表。部分开发者认为，微软希望 C#开发者转向 Rust。 开发者 Rafael Rivera 经追溯发现，这张图表来自微软 GitHub 上 RustTraining 仓库的七本教材之一《Rust for C# Programmers》。图表位于…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/08614ac4-7360-4f76-9871-d330d2f19e7b.png?x-bce-process=image/format,f_auto",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/e818ebc0-3971-4fc0-8999-80af25d9b487.png",
       "lang": "zh"
     },
     {
@@ -45,17 +45,17 @@
       "lang": "zh"
     },
     {
-      "id": "c7d33d17b2",
-      "title": "餐饮卷不动，做烤炉、冰柜、杀鸡设备的却在排队IPO",
-      "url": "https://www.huxiu.com/article/4917014.html?f=rss",
+      "id": "6db751ba40",
+      "title": "为什么都说在国外别惹teenager？",
+      "url": "https://www.huxiu.com/article/4917023.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798192716,
-      "date": "2026-12-25 17:58",
-      "summary": "一场围绕后厨“硬装备”的资本化突围战，正在悄然打响。 本文由红餐供应链（ID：cygylzn）原创 题图来源：摄图网 时隔三年，那个给盒马、美宜佳生产冰柜的企业，重新按…",
-      "excerpt": "一场围绕后厨“硬装备”的资本化突围战，正在悄然打响。 本文由红餐供应链（ID：cygylzn）原创 题图来源：摄图网 时隔三年，那个给盒马、美宜佳生产冰柜的企业，重新按下了IPO启动键。 近日，中国证监会官网披露，浙江星星冷链集成股份有限公司（以下简称“星星冷链”）已完成IPO辅导，辅导机构为中信证券。尽管新一轮招股书尚未披露，但据《中华工商时报》今年10月报道，2025年，星星冷链销售规模已突破60亿元。 放回整个行业来看，星星冷链冲击IPO并非孤例。近年来，从商用烤炉、智能西厨到屠宰调理加工线，一批常年藏身于后厨、央厨与便利店角落的餐饮上游设备、器械企业，正接连踏上上市之路。 餐饮前端的资…",
-      "author": "红餐网",
-      "image": "https://img.huxiucdn.com/article/content/26-12-25/5a87a429-733a-46fb-ab28-9606ac1611ee.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798193505,
+      "date": "2026-12-25 18:11",
+      "summary": "teenager？》 2026年11月25日晚，42岁的广东恩平籍厨师梁杰财在结束一天工作后，于纽约地铁遭三名未成年人袭击，12月4日不治身亡。随后，从纽约到全美上百个…",
+      "excerpt": "teenager？》 2026年11月25日晚，42岁的广东恩平籍厨师梁杰财在结束一天工作后，于纽约地铁遭三名未成年人袭击，12月4日不治身亡。随后，从纽约到全美上百个城市，华人走上街头，喊出“We are Jakcy，Justice for Jakcy”。 为了能够让大家更加准确地知道，此时此刻的纽约现在究竟是一个怎样的状况，以及在美生活的华人究竟是一个怎样的境遇，日常生活中他们所真实感受到的治安状况又是怎样的。 我们和一位在美国生活多年的好朋友聊了聊。 是什么导致了美国青少年犯罪的滋长？以及这些孩子又是从哪一年开始变成这样的？美国的青少年法律为什么在这种情况下仍然在一直后退？ 2025年3…",
+      "author": "公路商店©",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/0a89e74d-74a7-4db4-b868-76bb2e8cd4d4.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -641,17 +641,17 @@
       "lang": "zh"
     },
     {
-      "id": "6a8d7c93b3",
-      "title": "美中延長貿易休戰 亞股收盤互有漲跌",
-      "url": "https://www.cna.com.tw/news/afe/202612250165.aspx",
+      "id": "f6da9d3555",
+      "title": "中國獵取台灣晶片技術 紐時揭間諜、人頭公司與走私手法",
+      "url": "https://www.cna.com.tw/news/aopl/202612250191.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798188150,
-      "date": "2026-12-25 16:42",
-      "summary": "（中央社東京25日綜合外電報導）投資人評估美中延長貿易休戰，以及半導體晶片出口緊張情勢再起的影響，亞洲股市今天收盤互有漲跌，耶誕假期導致市場交易量偏低。",
-      "excerpt": "（中央社東京25日綜合外電報導）投資人評估美中延長貿易休戰，以及半導體晶片出口緊張情勢再起的影響，亞洲股市今天收盤互有漲跌，耶誕假期導致市場交易量偏低。",
+      "ts": 1798191447,
+      "date": "2026-12-25 17:37",
+      "summary": "（中央社台北25日綜合外電報導）美國「紐約時報」報導，中國為取得台灣先進半導體技術，逐漸將情報活動目標從軍事與政治領域擴大至晶片產業，透過吸收間諜、設立人頭公司挖角工程…",
+      "excerpt": "（中央社台北25日綜合外電報導）美國「紐約時報」報導，中國為取得台灣先進半導體技術，逐漸將情報活動目標從軍事與政治領域擴大至晶片產業，透過吸收間諜、設立人頭公司挖角工程師，以及走私人工智慧（AI）晶片與伺服器等手段，試圖取得關鍵技術與商業機密。",
       "author": "",
-      "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+      "image": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261225/1999x1498_15538985572.jpg",
       "lang": "zh"
     },
     {
@@ -981,17 +981,17 @@
       "lang": "zh"
     },
     {
-      "id": "42e5de1be8",
-      "title": "七彩虹推出战斧 B850M-PLUS S WIFI7 V15 主板：强化供电，升级 M.2，提供快拆",
-      "url": "https://www.ithome.com/1/047/660.htm",
+      "id": "684bde1b5d",
+      "title": "JSAUX 公布 Steam Machine 替换前板，可为 Steam Controller 磁吸充电",
+      "url": "https://www.ithome.com/1/047/642.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798193417,
-      "date": "2026-12-25 18:10",
-      "summary": "IT之家 12 月 25 日消息，七彩虹 (Colorful) 今日宣布推出 BATTLE-AX 战斧 B850M-PLUS S WIFI7 V15 主板。这是对此前的…",
-      "excerpt": "IT之家 12 月 25 日消息，七彩虹 (Colorful) 今日宣布推出 BATTLE-AX 战斧 B850M-PLUS S WIFI7 V15 主板。这是对此前的 V14“超级黑刃” 的小幅改款，整体 PCB 设计大致相同。 相较之前型号，BATTLE-AX B850M-PLUS S WIFI7 V15 供电 DrMOS 从 55A 升级至 60A ；两个 M.2 盘位 升级为 双 PCIe Gen5 ；新增 显卡易拆卡扣 、 M.2 装甲快拆 ；还 支持一键清除 CMOS ；不过 第二 PCIe 插槽不再合金加固 。 该主板提供 4 条 DDR5 UDIMM 内存插槽，支持 8000…",
+      "ts": 1798192268,
+      "date": "2026-12-25 17:51",
+      "summary": "IT之家 12 月 25 日消息，JSAUX（几硕）近日公布了其为 Valve 游戏主机 Steam Machine 开发的又一款替换前面板 Chargeplate…",
+      "excerpt": "IT之家 12 月 25 日消息，JSAUX（几硕）近日公布了其为 Valve 游戏主机 Steam Machine 开发的又一款替换前面板 Chargeplate。 该组件是 Steam Controller 手柄控制器的磁吸充电“底”座 ，可脱离 Steam Machine 独立使用。 IT之家了解到，Chargeplate 始于 Reddit 用户 Watt IV 开发的一个 3D 打印项目。JSAUX 此后联系 Watt IV，获得商业化授权。 Chargeplate 由 ABS、PC 塑料注塑成型而成，内嵌强力磁铁。其 本体不包含任何电子元件 ，实际行使充电功能的是 Steam Co…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/94989427-2f42-4b8b-b77c-f2a7dc21d8fd.jpg",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/0c3d51b9-2b84-4dc6-801a-4834da18fd89.jpg",
       "lang": "zh"
     },
     {
@@ -1023,17 +1023,17 @@
       "lang": "zh"
     },
     {
-      "id": "97a4ec75a3",
-      "title": "期末周，那句“我早就知道会寄”",
-      "url": "https://www.huxiu.com/article/4917016.html?f=rss",
+      "id": "bfdd80b23b",
+      "title": "2026年基金业绩大分化：有人赚近一倍，有人亏近七成",
+      "url": "https://www.huxiu.com/article/4917022.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798192658,
-      "date": "2026-12-25 17:57",
-      "summary": "大家好，我是Linda，从2010年开始一直在做海外硕士博士申请和求职的辅导，擅长“劝退”。 今天这篇不算劝退，算是我自己的一点思考。 前阵子有个同学跟我聊天，说他有个…",
-      "excerpt": "大家好，我是Linda，从2010年开始一直在做海外硕士博士申请和求职的辅导，擅长“劝退”。 今天这篇不算劝退，算是我自己的一点思考。 前阵子有个同学跟我聊天，说他有个用了快十年的办法：“lower your expectation,and you'll be happier”（把期待放低，快乐就来了）。他说这句话是他小学时就接触到的，觉得很有用。 他接着说：所以我一般做到九十分就不管了，反正我本来也没想做到一百分。 这让我意识到可能有什么地方不太对：他降的不只是期待。 01 \"我本来也没那么想要\" 类似的话我其实听到过很多次。 有同学去面试一个实习机会，对方说一周内答复，结果到第二周还没动静…",
-      "author": "BeBeyond©",
-      "image": "https://img.huxiucdn.com/article/content/26-12-25/8f5f3bf7-03e5-4476-bc1c-f998200ccbb6.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798193371,
+      "date": "2026-12-25 18:09",
+      "summary": "半年前，公募基金市场还在批量制造翻倍神话；半年后，曾经的业绩明星们，开始集体面对收益保卫战。 Wind数据显示，截至12月24日，今年上半年收益翻倍的199只主动权益基…",
+      "excerpt": "半年前，公募基金市场还在批量制造翻倍神话；半年后，曾经的业绩明星们，开始集体面对收益保卫战。 Wind数据显示，截至12月24日，今年上半年收益翻倍的199只主动权益基金，下半年无一上涨。其中，107只基金下半年净值跌幅超过50%，86只基金年内收益由正转负。上半年业绩冠军方正富邦核心优势A的年内收益率也从183.67%缩水至2.81%。 从追逐科技浪潮到承受估值回落，从批量创造翻倍收益到集体回吐利润，2026年的基金市场，用不到一年的时间，演绎了同一条投资主线的繁荣与退潮。 01 基金业绩分化，首尾相差超160个百分点 2026年即将收官，主动权益基金的年度成绩单已初现轮廓。 据Wind数据…",
+      "author": "和讯网©",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/03819acb-37c7-4242-9415-94db8f5936f5.gif",
       "lang": "zh"
     },
     {
@@ -1391,17 +1391,17 @@
       "lang": "fr"
     },
     {
-      "id": "415e09150b",
-      "title": "Neu in .NET 11.0 [3]: Support für 24 Monate, aber nicht für alle Teile",
-      "url": "https://www.heise.de/blog/Neu-in-NET-11-0-3-Support-fuer-24-Monate-aber-nicht-fuer-alle-Teile-11569367.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+      "id": "8f3d322c37",
+      "title": "30 Jahre „Mario Kart 64“: Liebe auf den ersten Drift",
+      "url": "https://www.heise.de/hintergrund/30-Jahre-Mario-Kart-64-Liebe-auf-den-ersten-Drift-11565706.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
       "source": "heise",
       "sourceName": "heise online",
       "ts": 1798185600,
       "date": "2026-12-25 16:00",
-      "summary": ".NET 11.0 ist eine Version mit Standard Term Support (STS) für 24 Monate. Für einige Bibliotheken ist der Support aber…",
-      "excerpt": ".NET 11.0 ist eine Version mit Standard Term Support (STS) für 24 Monate. Für einige Bibliotheken ist der Support aber deutlich kürzer.",
-      "author": "Dr. Holger Schwichtenberg",
-      "image": "https://www.heise.de/scale/geometry/450/q80//imgs/18/5/2/2/3/9/8/7/dotnet-sign-f6c3faf94630d972.jpeg",
+      "summary": "1996 ließ Nintendo einige seiner bekanntesten Figuren mit Vollgas in der 3D-Zukunft ankommen. „Mario Kart 64“ stellte…",
+      "excerpt": "1996 ließ Nintendo einige seiner bekanntesten Figuren mit Vollgas in der 3D-Zukunft ankommen. „Mario Kart 64“ stellte Freundschaften auf eine sehr harte Probe.",
+      "author": "Paul Kautz",
+      "image": "https://www.heise.de/scale/geometry/450/q80//imgs/18/5/2/2/2/1/4/0/Artwork_02-2b323ac9af5b7b2b.jpeg",
       "lang": "de"
     },
     {
@@ -1615,15 +1615,15 @@
       "lang": "zh"
     },
     {
-      "id": "6a61c844bd",
-      "title": "耶誕節交投清淡 日股微幅收跌",
-      "url": "https://www.cna.com.tw/news/afe/202612250132.aspx",
+      "id": "6a8d7c93b3",
+      "title": "美中延長貿易休戰 亞股收盤互有漲跌",
+      "url": "https://www.cna.com.tw/news/afe/202612250165.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798182259,
-      "date": "2026-12-25 15:04",
-      "summary": "（中央社東京25日綜合外電報導）美股連續第2週收漲後，日本東京股市今天耶誕節交投清淡，微幅收低。",
-      "excerpt": "（中央社東京25日綜合外電報導）美股連續第2週收漲後，日本東京股市今天耶誕節交投清淡，微幅收低。",
+      "ts": 1798188150,
+      "date": "2026-12-25 16:42",
+      "summary": "（中央社東京25日綜合外電報導）投資人評估美中延長貿易休戰，以及半導體晶片出口緊張情勢再起的影響，亞洲股市今天收盤互有漲跌，耶誕假期導致市場交易量偏低。",
+      "excerpt": "（中央社東京25日綜合外電報導）投資人評估美中延長貿易休戰，以及半導體晶片出口緊張情勢再起的影響，亞洲股市今天收盤互有漲跌，耶誕假期導致市場交易量偏低。",
       "author": "",
       "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
       "lang": "zh"
@@ -1951,17 +1951,17 @@
       "lang": "zh"
     },
     {
-      "id": "abbe6fd6f4",
-      "title": "F1 七冠王舒马赫旧藏：1994 款布加迪 EB110 SS 将在卢浮宫拍卖，估价 700~800 万欧元",
-      "url": "https://www.ithome.com/1/047/659.htm",
+      "id": "54d40849fc",
+      "title": "AI 录音设备公司 Plaud 回应中国区业务生变：“已全面退出中国市场”与目前事实不符",
+      "url": "https://www.ithome.com/1/047/633.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798193224,
-      "date": "2026-12-25 18:07",
-      "summary": "IT之家 12 月 25 日消息，一辆曾属于七届 F1 世界冠军迈克尔・舒马赫的 1994 款布加迪 EB110 Super Sport（EB110 SS）即将进入拍卖…",
-      "excerpt": "IT之家 12 月 25 日消息，一辆曾属于七届 F1 世界冠军迈克尔・舒马赫的 1994 款布加迪 EB110 Super Sport（EB110 SS）即将进入拍卖市场。 RM 苏富比拍卖行宣布，该车将于 2027 年 2 月 3 日在法国巴黎卢浮宫卡鲁塞尔厅举行的拍卖会上亮相，预估成交价在 700 万至 800 万欧元 （IT之家注：现汇率约合 5,005.2 万至 5,720.2 万元人民币） 。 根据 RM 苏富比公布的拍卖资料，这辆 EB110 SS 仅生产约 30 辆，其底盘编号为 39020。苏富比称其是现存最著名、最容易辨认的布加迪 EB110。 该车采用独特的 Giallo…",
+      "ts": 1798191833,
+      "date": "2026-12-25 17:43",
+      "summary": "IT之家 12 月 25 日消息，针对 AI 录音设备公司 Plaud 计划撤离中国市场的传闻，Plaud 合伙人、全球销售与增长营销负责人孙驰（Raymond）向华尔…",
+      "excerpt": "IT之家 12 月 25 日消息，针对 AI 录音设备公司 Plaud 计划撤离中国市场的传闻，Plaud 合伙人、全球销售与增长营销负责人孙驰（Raymond）向华尔街见闻 · 全天候科技回应称，公司近期对中国大陆市场的业务作了一些战略调整，以聚焦长期发展、优化资源配置； 关于“Plaud 已全面退出中国市场”的消息，与目前事实不符 。 ▲ Plaud Note Pro 据雷峰网・鲸犀今日早些时候报道，知情人士称 Plaud 已启动大规模组织架构调整，涉及算法、产研、销售、物流等多个与中国区业务直接相关的核心岗位。12 月 24 日上午，公司紧急召开 40 余人的中国区业务团队会议，全程约…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/735bdcdb-b427-42fc-ab6d-51f2cb047a9f.png?x-bce-process=image/format,f_auto",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/3776da19-b7f8-4b39-856c-eeaf3740d813.jpg",
       "lang": "zh"
     },
     {
@@ -1993,17 +1993,17 @@
       "lang": "zh"
     },
     {
-      "id": "c4628ea478",
-      "title": "涨价，历史新高",
-      "url": "https://www.huxiu.com/article/4917011.html?f=rss",
+      "id": "594db6f4ad",
+      "title": "家具消费遇冷，淘系走出的源氏木语为何还能大举开店？",
+      "url": "https://www.huxiu.com/article/4917021.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798192189,
-      "date": "2026-12-25 17:49",
-      "summary": "数据支持|勾股大数据（www.gogudata.com） 最近两月，机器人概念反复在交易，物理AI，GPT 6.3，T链扩张轮流催化。 许多前期消化了大部分估值泡沫的零…",
-      "excerpt": "数据支持|勾股大数据（www.gogudata.com） 最近两月，机器人概念反复在交易，物理AI，GPT 6.3，T链扩张轮流催化。 许多前期消化了大部分估值泡沫的零部件公司，譬如五洲新春、恒立液压都走出了一段“30%-40%+”的反弹。 其中减速器核心标的之一的双环传动这周又经过一波大涨，股价创下了新高。 不过也有很多声音认为，产业终局爆发毋庸置疑，但明年兑现节奏仍会低于市场预期。 这波集体反包，到底是一轮真景气反转，还是年底资金亟需主线的题材博弈？ 01 模型厂下场 过去泛化能力不足、任务范围有限是制约人形机器人商业化的核心瓶颈。 这个问题，在过去两个月看见了曙光，尤其是OpenAI通用…",
-      "author": "格隆汇",
-      "image": "https://img.huxiucdn.com/article/content/26-12-25/e9167ea2-3d34-47bd-b3b4-5d85ee59fcc1.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798193225,
+      "date": "2026-12-25 18:07",
+      "summary": "声动早咖啡》 欢迎来到每周五咖啡豆回复时间。我们的听友「蒙多哟」在给新家挑家具的时候，逛过源氏木语的门店。按照这个品牌的说法，他们有些门店的面积能达到2000平方米。我…",
+      "excerpt": "声动早咖啡》 欢迎来到每周五咖啡豆回复时间。我们的听友「蒙多哟」在给新家挑家具的时候，逛过源氏木语的门店。按照这个品牌的说法，他们有些门店的面积能达到2000平方米。我们的听友想知道源氏木语这个品牌是怎么发展起来的，开这么大的线下店，光是房租和装修就得花不少钱，他们为什么还能一家接一家地开？这些店能赚到钱吗？ 其实，源氏木语的创立，也和创始人张晔、张群峰夫妻俩一次买家具的经历有关。十几年前，他们在给新家挑选家具的时候发现，市面上的实木家具要么款式老气，要么材质不够好，价格还普遍偏高。夫妻俩觉得，像他们一样有这类需求的年轻人应该不在少数。于是，2010年，两个人在淘宝上开了家家具店，张群峰主要负…",
+      "author": "声动活泼©",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/1907ec5d-2e25-433b-ae33-7c08af764346.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -2361,17 +2361,17 @@
       "lang": "fr"
     },
     {
-      "id": "8f3d322c37",
-      "title": "30 Jahre „Mario Kart 64“: Liebe auf den ersten Drift",
-      "url": "https://www.heise.de/hintergrund/30-Jahre-Mario-Kart-64-Liebe-auf-den-ersten-Drift-11565706.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+      "id": "415e09150b",
+      "title": "Neu in .NET 11.0 [3]: Support für 24 Monate, aber nicht für alle Teile",
+      "url": "https://www.heise.de/blog/Neu-in-NET-11-0-3-Support-fuer-24-Monate-aber-nicht-fuer-alle-Teile-11569367.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
       "source": "heise",
       "sourceName": "heise online",
       "ts": 1798185600,
       "date": "2026-12-25 16:00",
-      "summary": "1996 ließ Nintendo einige seiner bekanntesten Figuren mit Vollgas in der 3D-Zukunft ankommen. „Mario Kart 64“ stellte…",
-      "excerpt": "1996 ließ Nintendo einige seiner bekanntesten Figuren mit Vollgas in der 3D-Zukunft ankommen. „Mario Kart 64“ stellte Freundschaften auf eine sehr harte Probe.",
-      "author": "Paul Kautz",
-      "image": "https://www.heise.de/scale/geometry/450/q80//imgs/18/5/2/2/2/1/4/0/Artwork_02-2b323ac9af5b7b2b.jpeg",
+      "summary": ".NET 11.0 ist eine Version mit Standard Term Support (STS) für 24 Monate. Für einige Bibliotheken ist der Support aber…",
+      "excerpt": ".NET 11.0 ist eine Version mit Standard Term Support (STS) für 24 Monate. Für einige Bibliotheken ist der Support aber deutlich kürzer.",
+      "author": "Dr. Holger Schwichtenberg",
+      "image": "https://www.heise.de/scale/geometry/450/q80//imgs/18/5/2/2/3/9/8/7/dotnet-sign-f6c3faf94630d972.jpeg",
       "lang": "de"
     },
     {
@@ -2571,15 +2571,15 @@
       "lang": "zh"
     },
     {
-      "id": "dbb9bdc243",
-      "title": "美國晶片出口管制趨嚴 台廠帳上庫存與資金壓力漸增",
-      "url": "https://www.cna.com.tw/news/afe/202612250074.aspx",
+      "id": "6a61c844bd",
+      "title": "耶誕節交投清淡 日股微幅收跌",
+      "url": "https://www.cna.com.tw/news/afe/202612250132.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798172052,
-      "date": "2026-12-25 12:14",
-      "summary": "（中央社記者吳家豪台北25日電）美國針對人工智慧（AI）晶片出口管制祭出新規，經濟部表態台灣廠商將配合法遵。台灣代工廠與品牌廠業者私下透露，新規在實務上主要針對多層轉手…",
-      "excerpt": "（中央社記者吳家豪台北25日電）美國針對人工智慧（AI）晶片出口管制祭出新規，經濟部表態台灣廠商將配合法遵。台灣代工廠與品牌廠業者私下透露，新規在實務上主要針對多層轉手與流向不明的客戶，對主打大型雲端服務供應商（CSP）的業者影響並不大。",
+      "ts": 1798182259,
+      "date": "2026-12-25 15:04",
+      "summary": "（中央社東京25日綜合外電報導）美股連續第2週收漲後，日本東京股市今天耶誕節交投清淡，微幅收低。",
+      "excerpt": "（中央社東京25日綜合外電報導）美股連續第2週收漲後，日本東京股市今天耶誕節交投清淡，微幅收低。",
       "author": "",
       "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
       "lang": "zh"
@@ -2889,7 +2889,7 @@
       "summary": "根據FactSet最新調查，共7位分析師，對來億-KY(6890-TW)做出2026年EPS預估：中位數由10.76元下修至10.7元，其中最高估值11.34元，最低估…",
       "excerpt": "根據FactSet最新調查，共7位分析師，對來億-KY(6890-TW)做出2026年EPS預估：中位數由10.76元下修至10.7元，其中最高估值11.34元，最低估值10.16元，預估目標價為170元。市場預估EPS預估值2026年(前值)2027年2028年最高值11.34(11.5)13.9",
       "author": "鉅亨網新聞中心",
-      "image": "https://cimg.cnyes.cool/static/rss/default/m/03.jpg",
+      "image": "https://cimg.cnyes.cool/static/rss/default/m/02.jpg",
       "lang": "zh"
     },
     {
@@ -2907,17 +2907,17 @@
       "lang": "zh"
     },
     {
-      "id": "8d0e57caa6",
-      "title": "微软工程师回应“Rust 取代 C#”：属误读，非官方立场",
-      "url": "https://www.ithome.com/1/047/643.htm",
+      "id": "2c33110e4f",
+      "title": "小米雷军：10 年之内不会造摩托车，目前也没有造火箭计划",
+      "url": "https://www.ithome.com/1/047/628.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798192393,
-      "date": "2026-12-25 17:53",
-      "summary": "IT之家 12 月 25 日消息，科技媒体 Windows Latest 今天（12 月 25 日）发布博文，报道称微软工程师回应“C#将被 Rust 取代”，称微软仍…",
-      "excerpt": "IT之家 12 月 25 日消息，科技媒体 Windows Latest 今天（12 月 25 日）发布博文，报道称微软工程师回应“C#将被 Rust 取代”，称微软仍在大力投入 C#和.NET。 IT之家援引博文介绍， 事件的起因是该媒体在报道微软用 Rust 重写 Win11 系统监视器 Sysmon 时 ，引用了一张官方的 Rust 迁移决策树图表。部分开发者认为，微软希望 C#开发者转向 Rust。 开发者 Rafael Rivera 经追溯发现，这张图表来自微软 GitHub 上 RustTraining 仓库的七本教材之一《Rust for C# Programmers》。图表位于…",
+      "ts": 1798191752,
+      "date": "2026-12-25 17:42",
+      "summary": "IT之家 12 月 25 日消息，小米创办人，董事长兼 CEO 雷军今日直播进行小米澎程 N70 Max 极寒天气下高速续航测试，在直播中回答了网友提问。 有弹幕问雷军…",
+      "excerpt": "IT之家 12 月 25 日消息，小米创办人，董事长兼 CEO 雷军今日直播进行小米澎程 N70 Max 极寒天气下高速续航测试，在直播中回答了网友提问。 有弹幕问雷军新品计划，雷军表示，可以肯定地告诉大家，任何新产品计划都不能说，希望大家理解， 但 10 年之内不会造摩托车，目前也没有造火箭的计划 。 直播测试结束后，雷军发文称： 哈尔滨到黑河极寒天气下高速续航测试。早上 10 点 10 分出发，下午 4 点 37 分钟到达，6 个多小时。小米澎程 N70 Max，已换雪地胎。车外温度，出发时 -22°，到达时 -27°。四人满座，车内温度 25°。 全程 593.2km，剩余里程 CLTC…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/e818ebc0-3971-4fc0-8999-80af25d9b487.png",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/69a0f513-a23a-4161-b8e9-becdc51d93f1.png",
       "lang": "zh"
     },
     {
@@ -2949,17 +2949,17 @@
       "lang": "zh"
     },
     {
-      "id": "a650f63340",
-      "title": "跑腿“乌龙”、“坑老”到付，顺丰怎么了？",
-      "url": "https://www.huxiu.com/article/4917008.html?f=rss",
+      "id": "6988874b0c",
+      "title": "3.25亿并购，航天腕表厂押注机器人关节股价创新高",
+      "url": "https://www.huxiu.com/article/4917020.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798192117,
-      "date": "2026-12-25 17:48",
-      "summary": "价值驱动的愿景很好，最终要看服务与风控是否落到实处。 顺丰最近不太顺。 先是子公司被暂停全军采购资格；再是代收货款业务被曝成为“坑老骗局”通道；近期又被知名博主王自如吐…",
-      "excerpt": "价值驱动的愿景很好，最终要看服务与风控是否落到实处。 顺丰最近不太顺。 先是子公司被暂停全军采购资格；再是代收货款业务被曝成为“坑老骗局”通道；近期又被知名博主王自如吐槽，称用顺丰同城送出的相机、手机、车钥匙，被签收时只剩一根电源线。 虽然三起事件的性质不同，也不属于同一业务系统，但接连出事无疑对顺丰品牌造成了损耗。这不禁让人疑惑，曾经的快递模范生，这是怎么了？ 增长方式变了 寄出去的是云台相机、手机和车钥匙，收件人打开包裹，里面却只剩一根电源线。这是知名博主王自如近期的遭遇。 12月19日凌晨，王自如发微博吐槽叫顺丰同城跑腿经历。他称，收件人没有提供收件码，订单却显示完成，取件和送件人员也不…",
-      "author": "豹变",
-      "image": "https://img.huxiucdn.com/article/content/26-12-25/06f2c1af-ab5a-4960-b67d-1a6fea0fc324.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798193215,
+      "date": "2026-12-25 18:06",
+      "summary": "12月25日，飞亚达盘中一度涨超8%，股价刷新历史高点。收盘时股价定格在32.89元，涨幅为6.1%，总市值超过133亿元，而在前一日，该股还曾以涨停收盘。 推动这轮强…",
+      "excerpt": "12月25日，飞亚达盘中一度涨超8%，股价刷新历史高点。收盘时股价定格在32.89元，涨幅为6.1%，总市值超过133亿元，而在前一日，该股还曾以涨停收盘。 推动这轮强势行情的核心引擎，并非钟表主业的边际改善，而是市场对人形机器人概念的持续追捧。关键的时间节点定格在2026年7月，飞亚达以约3.25亿元完成对陕西长空齿轮有限责任公司100%股权的收购并表，由此被资金视为切入机器人核心零部件赛道的入口。 让市场再次重新审视飞亚达的，是并表后不到一个月的那次董事会，2026年8月3日，公司审议通过设立长空事业部，将机器人减速器业务从长空齿轮的产品线提升到上市公司事业部层级专项推进。一家卖表的公司…",
+      "author": "和讯网©",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/d6612a31-c372-4d09-a872-8d7f7118de30.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -3527,17 +3527,17 @@
       "lang": "zh"
     },
     {
-      "id": "df1f3cf2af",
-      "title": "分析：美晶片管制對台積電影響有限 留意台廠客戶結構",
-      "url": "https://www.cna.com.tw/news/afe/202612250032.aspx",
+      "id": "dbb9bdc243",
+      "title": "美國晶片出口管制趨嚴 台廠帳上庫存與資金壓力漸增",
+      "url": "https://www.cna.com.tw/news/afe/202612250074.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798166023,
-      "date": "2026-12-25 10:33",
-      "summary": "（中央社記者吳家豪台北25日電）美國總統川普24日表示，很快將簽署晶片出口管制法案。分析師指出，對台積電等以美系客戶為主的業者直接影響有限，應關注中國與東南亞客戶及高階…",
-      "excerpt": "（中央社記者吳家豪台北25日電）美國總統川普24日表示，很快將簽署晶片出口管制法案。分析師指出，對台積電等以美系客戶為主的業者直接影響有限，應關注中國與東南亞客戶及高階產品占比較高的台廠，且合規成本主要影響營業利益率而非毛利率。",
+      "ts": 1798172052,
+      "date": "2026-12-25 12:14",
+      "summary": "（中央社記者吳家豪台北25日電）美國針對人工智慧（AI）晶片出口管制祭出新規，經濟部表態台灣廠商將配合法遵。台灣代工廠與品牌廠業者私下透露，新規在實務上主要針對多層轉手…",
+      "excerpt": "（中央社記者吳家豪台北25日電）美國針對人工智慧（AI）晶片出口管制祭出新規，經濟部表態台灣廠商將配合法遵。台灣代工廠與品牌廠業者私下透露，新規在實務上主要針對多層轉手與流向不明的客戶，對主打大型雲端服務供應商（CSP）的業者影響並不大。",
       "author": "",
-      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/2000x1502_wmkn_77936450439_0.jpg",
+      "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
       "lang": "zh"
     },
     {
@@ -3831,7 +3831,7 @@
       "summary": "根據FactSet最新調查，共10位分析師，對全新(2455-TW)提出目標價估值：中位數由460.5元下修至431元，調降幅度6.41%。其中最高估值785元，最低估…",
       "excerpt": "根據FactSet最新調查，共10位分析師，對全新(2455-TW)提出目標價估值：中位數由460.5元下修至431元，調降幅度6.41%。其中最高估值785元，最低估值268元。綜合評級 - 共有10位分析師給予全新(2455-TW)評價：積極樂觀9位、保持中立0位、保守悲觀0位。全新(2455-",
       "author": "鉅亨網新聞中心",
-      "image": "https://cimg.cnyes.cool/static/rss/default/m/01.jpg",
+      "image": "https://cimg.cnyes.cool/static/rss/default/m/02.jpg",
       "lang": "zh"
     },
     {
@@ -3849,17 +3849,17 @@
       "lang": "zh"
     },
     {
-      "id": "684bde1b5d",
-      "title": "JSAUX 公布 Steam Machine 替换前板，可为 Steam Controller 磁吸充电",
-      "url": "https://www.ithome.com/1/047/642.htm",
+      "id": "61c1291d63",
+      "title": "长安汽车：子公司天枢科技增资扩股合计募资 67 亿元",
+      "url": "https://www.ithome.com/1/047/626.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798192268,
-      "date": "2026-12-25 17:51",
-      "summary": "IT之家 12 月 25 日消息，JSAUX（几硕）近日公布了其为 Valve 游戏主机 Steam Machine 开发的又一款替换前面板 Chargeplate…",
-      "excerpt": "IT之家 12 月 25 日消息，JSAUX（几硕）近日公布了其为 Valve 游戏主机 Steam Machine 开发的又一款替换前面板 Chargeplate。 该组件是 Steam Controller 手柄控制器的磁吸充电“底”座 ，可脱离 Steam Machine 独立使用。 IT之家了解到，Chargeplate 始于 Reddit 用户 Watt IV 开发的一个 3D 打印项目。JSAUX 此后联系 Watt IV，获得商业化授权。 Chargeplate 由 ABS、PC 塑料注塑成型而成，内嵌强力磁铁。其 本体不包含任何电子元件 ，实际行使充电功能的是 Steam Co…",
+      "ts": 1798191705,
+      "date": "2026-12-25 17:41",
+      "summary": "IT之家 12 月 25 日消息，长安汽车今日公告，公司全资子公司天枢科技以公开挂牌及非公开协议方式增资扩股， 合计募资 67.00 亿元 ，新增注册资本 9721.6…",
+      "excerpt": "IT之家 12 月 25 日消息，长安汽车今日公告，公司全资子公司天枢科技以公开挂牌及非公开协议方式增资扩股， 合计募资 67.00 亿元 ，新增注册资本 9721.61 万元。 其中公开征集 10 名意向增资方拟合计增资 38 亿元，间接控股股东中国长安、控股股东辰致汽车合计拟增资 29 亿元。 增资完成后，公司持股比例降至 48.07% ，不再对天枢科技实施控制，后续采用权益法核算。 IT之家注意到，今年 11 月，重庆长安科技有限责任公司发生工商变更，企业名称变更为天枢科技（重庆）有限责任公司。该公司成立于 2022 年 12 月，经营范围包括人工智能应用软件开发、智能车载设备制造、汽车…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/0c3d51b9-2b84-4dc6-801a-4834da18fd89.jpg",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/73a47116-038e-4fe4-9de7-889bd9a14c6a.jpg?x-bce-process=image/format,f_auto",
       "lang": "zh"
     },
     {
@@ -3891,17 +3891,17 @@
       "lang": "zh"
     },
     {
-      "id": "883fa4f13f",
-      "title": "影石出货量涨了26%，却被大疆越甩越远",
-      "url": "https://www.huxiu.com/article/4917006.html?f=rss",
+      "id": "c7d33d17b2",
+      "title": "餐饮卷不动，做烤炉、冰柜、杀鸡设备的却在排队IPO",
+      "url": "https://www.huxiu.com/article/4917014.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798192111,
-      "date": "2026-12-25 17:48",
-      "summary": "今年，消费电子行业有一门生意格外火爆，就是手持智能相机。 12月22日，IDC（国际数据公司）发布的最新报告显示，今年第三季度，全球手持智能相机出货量达到673万台，同…",
-      "excerpt": "今年，消费电子行业有一门生意格外火爆，就是手持智能相机。 12月22日，IDC（国际数据公司）发布的最新报告显示，今年第三季度，全球手持智能相机出货量达到673万台，同比增长55%。 对于影石来说，这份报告里有一个好消息，也有一个坏消息。 好消息是，影石出货超过133万台，同比增长26%。放在当下的消费电子行业，这已经是一个相当不错的增速。 坏消息是，大疆跑得更快了，而且，是以远超影石的体量，跑得更快了。同期，大疆手持智能相机出货量超过490万台，同比增长92%。 一家已经占据全球73%市场份额的公司，出货量增速居然还是行业第二名的3.5倍。 而今年一季度，影石在全球手持智能相机市场还有22%…",
-      "author": "金角财经",
-      "image": "https://img.huxiucdn.com/article/content/26-12-25/d6885a16-6089-446c-8989-d6b3e82609b4.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798192716,
+      "date": "2026-12-25 17:58",
+      "summary": "一场围绕后厨“硬装备”的资本化突围战，正在悄然打响。 本文由红餐供应链（ID：cygylzn）原创 题图来源：摄图网 时隔三年，那个给盒马、美宜佳生产冰柜的企业，重新按…",
+      "excerpt": "一场围绕后厨“硬装备”的资本化突围战，正在悄然打响。 本文由红餐供应链（ID：cygylzn）原创 题图来源：摄图网 时隔三年，那个给盒马、美宜佳生产冰柜的企业，重新按下了IPO启动键。 近日，中国证监会官网披露，浙江星星冷链集成股份有限公司（以下简称“星星冷链”）已完成IPO辅导，辅导机构为中信证券。尽管新一轮招股书尚未披露，但据《中华工商时报》今年10月报道，2025年，星星冷链销售规模已突破60亿元。 放回整个行业来看，星星冷链冲击IPO并非孤例。近年来，从商用烤炉、智能西厨到屠宰调理加工线，一批常年藏身于后厨、央厨与便利店角落的餐饮上游设备、器械企业，正接连踏上上市之路。 餐饮前端的资…",
+      "author": "红餐网",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/5a87a429-733a-46fb-ab28-9606ac1611ee.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -4469,17 +4469,17 @@
       "lang": "zh"
     },
     {
-      "id": "e1dcbf16ce",
-      "title": "從工作痛點找解方 國泰金辦集團首屆AI黑客松吸185隊競逐",
-      "url": "https://www.cna.com.tw/news/afe/202612250016.aspx",
+      "id": "df1f3cf2af",
+      "title": "分析：美晶片管制對台積電影響有限 留意台廠客戶結構",
+      "url": "https://www.cna.com.tw/news/afe/202612250032.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798159027,
-      "date": "2026-12-25 08:37",
-      "summary": "（中央社記者蘇思云台北25日電）國泰金積極推進AI落地應用，2026年中舉辦集團首屆AI黑客松競賽，鼓勵員工從日常工作痛點找出解方，活動吸引185隊報名，最後由行銷團隊…",
-      "excerpt": "（中央社記者蘇思云台北25日電）國泰金積極推進AI落地應用，2026年中舉辦集團首屆AI黑客松競賽，鼓勵員工從日常工作痛點找出解方，活動吸引185隊報名，最後由行銷團隊獲得冠軍，盼運用AI協助整理資訊、規劃行銷活動並有效提升作業效率。",
+      "ts": 1798166023,
+      "date": "2026-12-25 10:33",
+      "summary": "（中央社記者吳家豪台北25日電）美國總統川普24日表示，很快將簽署晶片出口管制法案。分析師指出，對台積電等以美系客戶為主的業者直接影響有限，應關注中國與東南亞客戶及高階…",
+      "excerpt": "（中央社記者吳家豪台北25日電）美國總統川普24日表示，很快將簽署晶片出口管制法案。分析師指出，對台積電等以美系客戶為主的業者直接影響有限，應關注中國與東南亞客戶及高階產品占比較高的台廠，且合規成本主要影響營業利益率而非毛利率。",
       "author": "",
-      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/1310x900_wmky_0_C20261225000001.jpg",
+      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/2000x1502_wmkn_77936450439_0.jpg",
       "lang": "zh"
     },
     {
@@ -4777,7 +4777,7 @@
       "summary": "環球晶周一(21日)召開股臨會，董事長徐秀蘭表示，明年展望超越原先預期；經濟部周二(22日)公布11月外銷訂單金額達1309.8億元，連4個月超越千億美元，連22紅；主…",
       "excerpt": "環球晶周一(21日)召開股臨會，董事長徐秀蘭表示，明年展望超越原先預期；經濟部周二(22日)公布11月外銷訂單金額達1309.8億元，連4個月超越千億美元，連22紅；主計總處周三(23日)公布台灣11月失業率為3.31%，創近26年同期新低，以下為本周大事回顧： 〈環球晶股臨會〉徐秀蘭",
       "author": "鉅亨網記者劉玟妤 台北",
-      "image": "https://cimg.cnyes.cool/static/rss/default/m/05.jpg",
+      "image": "https://cimg.cnyes.cool/static/rss/default/m/04.jpg",
       "lang": "zh"
     },
     {
@@ -4795,17 +4795,17 @@
       "lang": "zh"
     },
     {
-      "id": "54d40849fc",
-      "title": "AI 录音设备公司 Plaud 回应中国区业务生变：“已全面退出中国市场”与目前事实不符",
-      "url": "https://www.ithome.com/1/047/633.htm",
+      "id": "89b621633d",
+      "title": "低价网购 SIM 卡扫码后被骗 3 万元？山西警方破获一起诈骗案，5 人落网",
+      "url": "https://www.ithome.com/1/047/616.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798191833,
-      "date": "2026-12-25 17:43",
-      "summary": "IT之家 12 月 25 日消息，针对 AI 录音设备公司 Plaud 计划撤离中国市场的传闻，Plaud 合伙人、全球销售与增长营销负责人孙驰（Raymond）向华尔…",
-      "excerpt": "IT之家 12 月 25 日消息，针对 AI 录音设备公司 Plaud 计划撤离中国市场的传闻，Plaud 合伙人、全球销售与增长营销负责人孙驰（Raymond）向华尔街见闻 · 全天候科技回应称，公司近期对中国大陆市场的业务作了一些战略调整，以聚焦长期发展、优化资源配置； 关于“Plaud 已全面退出中国市场”的消息，与目前事实不符 。 ▲ Plaud Note Pro 据雷峰网・鲸犀今日早些时候报道，知情人士称 Plaud 已启动大规模组织架构调整，涉及算法、产研、销售、物流等多个与中国区业务直接相关的核心岗位。12 月 24 日上午，公司紧急召开 40 余人的中国区业务团队会议，全程约…",
+      "ts": 1798191187,
+      "date": "2026-12-25 17:33",
+      "summary": "IT之家 12 月 25 日消息，据央视新闻今日报道，山西怀仁市公安局破获一起电信网络诈骗案件，抓获 5 名犯罪嫌疑人。 IT之家从节目中获悉，该团伙在网上低价销售电话…",
+      "excerpt": "IT之家 12 月 25 日消息，据央视新闻今日报道，山西怀仁市公安局破获一起电信网络诈骗案件，抓获 5 名犯罪嫌疑人。 IT之家从节目中获悉，该团伙在网上低价销售电话卡，并在卡身张贴诈骗二维码，诱骗被害人扫码填写个人信息，进而转走存款。 今年 6 月，山西怀仁市王女士在网上购买了一张电话卡，按照提示扫描卡身上的二维码后，根据弹窗指引填写了个人信息和银行卡账号密码。不久后，卡内 3 万元存款被转走，王女士随即报警。 接警后，怀仁市公安局组建专项办案组，锁定涉案人员在山东省济南市的活动轨迹。 怀仁市公安局刑事侦查大队民警王伟丽表示，诈骗分子将涉诈二维码批量张贴在低价售卖的卡上，通过电商平台分散寄…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/3776da19-b7f8-4b39-856c-eeaf3740d813.jpg",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/7b8236e0-79d8-4cb4-b93b-8adbddb17aa2.png",
       "lang": "zh"
     },
     {
@@ -4837,17 +4837,17 @@
       "lang": "zh"
     },
     {
-      "id": "7c84f37c6a",
-      "title": "京东注资，追觅低价清仓，欲借海外市场翻盘",
-      "url": "https://www.huxiu.com/article/4917007.html?f=rss",
+      "id": "97a4ec75a3",
+      "title": "期末周，那句“我早就知道会寄”",
+      "url": "https://www.huxiu.com/article/4917016.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798191998,
-      "date": "2026-12-25 17:46",
-      "summary": "1、京东宣布向追觅注资，部分追觅产品低至6.66折 2、追觅拟加快复产，赶上海外市场明年春季促销 3、追觅近八成营收来自海外，拥有超万个海外线下网点 京东宣布将向追觅科…",
-      "excerpt": "1、京东宣布向追觅注资，部分追觅产品低至6.66折 2、追觅拟加快复产，赶上海外市场明年春季促销 3、追觅近八成营收来自海外，拥有超万个海外线下网点 京东宣布将向追觅科技注资后，消费者最先看到的变化，是京东推出了追觅产品促销活动。 12月22日晚，京东上线追觅产品促销专区，从扫地机器人、洗地机到吹风机、空气炸锅，再到空调、冰箱，追觅过去几年陆续拓展的产品品类，出现在同一个促销专区里，部分产品低至6.66折。 《IT时报》记者登录该页面看到，一款页面显示原价为3099元的追觅X50 Pro滚筒版扫地机器人，标价降至2699元。部分商品还提供180天只换不修的服务。 当天早些时候，京东集团发布声明…",
-      "author": "IT时报",
-      "image": "https://img.huxiucdn.com/article/content/26-12-25/6c2cdb21-ef0b-48ee-9f8e-fc616318f46e.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798192658,
+      "date": "2026-12-25 17:57",
+      "summary": "大家好，我是Linda，从2010年开始一直在做海外硕士博士申请和求职的辅导，擅长“劝退”。 今天这篇不算劝退，算是我自己的一点思考。 前阵子有个同学跟我聊天，说他有个…",
+      "excerpt": "大家好，我是Linda，从2010年开始一直在做海外硕士博士申请和求职的辅导，擅长“劝退”。 今天这篇不算劝退，算是我自己的一点思考。 前阵子有个同学跟我聊天，说他有个用了快十年的办法：“lower your expectation,and you'll be happier”（把期待放低，快乐就来了）。他说这句话是他小学时就接触到的，觉得很有用。 他接着说：所以我一般做到九十分就不管了，反正我本来也没想做到一百分。 这让我意识到可能有什么地方不太对：他降的不只是期待。 01 \"我本来也没那么想要\" 类似的话我其实听到过很多次。 有同学去面试一个实习机会，对方说一周内答复，结果到第二周还没动静…",
+      "author": "BeBeyond©",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/8f5f3bf7-03e5-4476-bc1c-f998200ccbb6.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -5309,7 +5309,7 @@
       "summary": "Мы в «Эйчкью» и «Найт Стрит» решили, что среди дедлайнов и последних релизов должно найтись место для пары доб…",
       "excerpt": "Мы в «Эйчкью» и «Найт Стрит» решили, что среди дедлайнов и последних релизов должно найтись место для пары добрых слов. Поэтому собираем в волшебном шаре новогодние послания от людей из мира ивента. А теперь зовём присоединиться и айтишников. Переходите по ссылке, получайте послания и оставляйте свои. Механика простая: заглядываете в шар и получаете послание…",
       "author": "liho_boy (Найт Стрит)",
-      "image": "https://habrastorage.org/extt/b8/a4/61/b8a461ad68cb62f729d496009937c1ec.png",
+      "image": "https://habrastorage.org/extt/49/65/63/496563c319acad48bfebd26748a05e1f.png",
       "lang": "ru"
     },
     {
@@ -5411,17 +5411,17 @@
       "lang": "zh"
     },
     {
-      "id": "5a3c38eb87",
-      "title": "視AI算力為新能源 國泰金聯手OpenAI搶攻法金商機",
-      "url": "https://www.cna.com.tw/news/afe/202612250015.aspx",
+      "id": "e1dcbf16ce",
+      "title": "從工作痛點找解方 國泰金辦集團首屆AI黑客松吸185隊競逐",
+      "url": "https://www.cna.com.tw/news/afe/202612250016.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798159025,
+      "ts": 1798159027,
       "date": "2026-12-25 08:37",
-      "summary": "（中央社記者蘇思云台北25日電）「AI算力已經是新能源，既然一定會用到，為什麼不現在就確保未來使用量與價格？」國泰金表示，今年4月與OpenAI的戰略合作，不僅是為了讓…",
-      "excerpt": "（中央社記者蘇思云台北25日電）「AI算力已經是新能源，既然一定會用到，為什麼不現在就確保未來使用量與價格？」國泰金表示，今年4月與OpenAI的戰略合作，不僅是為了讓集團超過1萬名以上員工使用企業級ChatGPT，更希望站在科技巨人的肩膀上，把AI Agent深入到複雜度高的法人金融戰場。",
+      "summary": "（中央社記者蘇思云台北25日電）國泰金積極推進AI落地應用，2026年中舉辦集團首屆AI黑客松競賽，鼓勵員工從日常工作痛點找出解方，活動吸引185隊報名，最後由行銷團隊…",
+      "excerpt": "（中央社記者蘇思云台北25日電）國泰金積極推進AI落地應用，2026年中舉辦集團首屆AI黑客松競賽，鼓勵員工從日常工作痛點找出解方，活動吸引185隊報名，最後由行銷團隊獲得冠軍，盼運用AI協助整理資訊、規劃行銷活動並有效提升作業效率。",
       "author": "",
-      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/1200x800_wmky_464744287581_202612250002000000.jpg",
+      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/1310x900_wmky_0_C20261225000001.jpg",
       "lang": "zh"
     },
     {
@@ -5723,17 +5723,17 @@
       "lang": "zh"
     },
     {
-      "id": "2c33110e4f",
-      "title": "小米雷军：10 年之内不会造摩托车，目前也没有造火箭计划",
-      "url": "https://www.ithome.com/1/047/628.htm",
+      "id": "41859c1668",
+      "title": "Prciz GMA-I 微动热插拔鼠标上市：nRF54L15 + PAW3955，509 元",
+      "url": "https://www.ithome.com/1/047/614.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798191752,
-      "date": "2026-12-25 17:42",
-      "summary": "IT之家 12 月 25 日消息，小米创办人，董事长兼 CEO 雷军今日直播进行小米澎程 N70 Max 极寒天气下高速续航测试，在直播中回答了网友提问。 有弹幕问雷军…",
-      "excerpt": "IT之家 12 月 25 日消息，小米创办人，董事长兼 CEO 雷军今日直播进行小米澎程 N70 Max 极寒天气下高速续航测试，在直播中回答了网友提问。 有弹幕问雷军新品计划，雷军表示，可以肯定地告诉大家，任何新产品计划都不能说，希望大家理解， 但 10 年之内不会造摩托车，目前也没有造火箭的计划 。 直播测试结束后，雷军发文称： 哈尔滨到黑河极寒天气下高速续航测试。早上 10 点 10 分出发，下午 4 点 37 分钟到达，6 个多小时。小米澎程 N70 Max，已换雪地胎。车外温度，出发时 -22°，到达时 -27°。四人满座，车内温度 25°。 全程 593.2km，剩余里程 CLTC…",
+      "ts": 1798191038,
+      "date": "2026-12-25 17:30",
+      "summary": "IT之家 12 月 25 日消息，新兴外设品牌 Prciz 即将于今晚 20:00 开始销售其首款鼠标产品 GMA-I。这一型号 采用中小尺寸对称模具 ，主键微动支持热…",
+      "excerpt": "IT之家 12 月 25 日消息，新兴外设品牌 Prciz 即将于今晚 20:00 开始销售其首款鼠标产品 GMA-I。这一型号 采用中小尺寸对称模具 ，主键微动支持热插拔更换，建议零售价 509 元。 GMA-I 三维 114.5 × 61.5 × 38.3 (mm)，腰宽 55mm，拥有框架式全镂空底壳，内置 300mAh 电池， 质量 43g 。 其 主控采用 Nordic nRF54L15 SoC ，支持 USB-C / 2.4GHz 双模连接，轮询率可达 8kHz； 光学编码器选用原相 PAW3955 ，主键原装欧姆龙 100M 机械微动，滚轮结合铝合金单辐轮毂和 TTC 防尘金编码…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/69a0f513-a23a-4161-b8e9-becdc51d93f1.png",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/7895e591-8edd-4999-9c5d-86d4830ac130.jpg",
       "lang": "zh"
     },
     {
@@ -5765,17 +5765,17 @@
       "lang": "zh"
     },
     {
-      "id": "3ba2294fe1",
-      "title": "AI全球治理陷多边困境，中美“有限共治”或是现实解",
-      "url": "https://www.huxiu.com/article/4917005.html?f=rss",
+      "id": "c4628ea478",
+      "title": "涨价，历史新高",
+      "url": "https://www.huxiu.com/article/4917011.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798191870,
-      "date": "2026-12-25 17:44",
-      "summary": "导读 AI治理正从原则讨论走向具体安排，但多边治理面临利益分歧、制度阻力和权力不对称三重困境，强约束制度难以形成，“有限治理”成为现实选择。中美作为两个关键技术能力主体…",
-      "excerpt": "导读 AI治理正从原则讨论走向具体安排，但多边治理面临利益分歧、制度阻力和权力不对称三重困境，强约束制度难以形成，“有限治理”成为现实选择。中美作为两个关键技术能力主体，其互动方式关乎全球治理走向。AI有限治理的前提是中美形成最低限度互动约束，通过风险沟通、规则互认和危机管理实现“有限共治”。两国已建立AI对话和事件沟通渠道，为管控竞争风险、维护多边合作空间提供了起点。 点击文末“阅读原文”可查看英文版。 2026年7月，联合国在日内瓦举行首届人工智能(AI)治理问题全球对话，来自163个国家的代表团参加。11月，联合国与巴巴多斯政府共同举办人工智能安全特别峰会，进一步讨论了独立安全评估、跨境…",
-      "author": "中国日报中国观察智库©",
-      "image": "https://img.huxiucdn.com/article/content/26-12-25/13f5bf01-a2bb-42ee-819d-d0c8db73aa35.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798192189,
+      "date": "2026-12-25 17:49",
+      "summary": "数据支持|勾股大数据（www.gogudata.com） 最近两月，机器人概念反复在交易，物理AI，GPT 6.3，T链扩张轮流催化。 许多前期消化了大部分估值泡沫的零…",
+      "excerpt": "数据支持|勾股大数据（www.gogudata.com） 最近两月，机器人概念反复在交易，物理AI，GPT 6.3，T链扩张轮流催化。 许多前期消化了大部分估值泡沫的零部件公司，譬如五洲新春、恒立液压都走出了一段“30%-40%+”的反弹。 其中减速器核心标的之一的双环传动这周又经过一波大涨，股价创下了新高。 不过也有很多声音认为，产业终局爆发毋庸置疑，但明年兑现节奏仍会低于市场预期。 这波集体反包，到底是一轮真景气反转，还是年底资金亟需主线的题材博弈？ 01 模型厂下场 过去泛化能力不足、任务范围有限是制约人形机器人商业化的核心瓶颈。 这个问题，在过去两个月看见了曙光，尤其是OpenAI通用…",
+      "author": "格隆汇",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/e9167ea2-3d34-47bd-b3b4-5d85ee59fcc1.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -6347,17 +6347,17 @@
       "lang": "zh"
     },
     {
-      "id": "92beb653c5",
-      "title": "國際油價持穩 全年漲幅估至少4成",
-      "url": "https://www.cna.com.tw/news/afe/202612250008.aspx",
+      "id": "5a3c38eb87",
+      "title": "視AI算力為新能源 國泰金聯手OpenAI搶攻法金商機",
+      "url": "https://www.cna.com.tw/news/afe/202612250015.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798144185,
-      "date": "2026-12-25 04:29",
-      "summary": "（中央社倫敦24日綜合外電報導）美國總統川普（Donald Trump）排除立即對伊朗採取軍事行動，緩解市場對中東原油供應進一步中斷的疑慮，國際油價今天終場大致持平，但…",
-      "excerpt": "（中央社倫敦24日綜合外電報導）美國總統川普（Donald Trump）排除立即對伊朗採取軍事行動，緩解市場對中東原油供應進一步中斷的疑慮，國際油價今天終場大致持平，但全年漲幅仍可能達到至少40%。",
+      "ts": 1798159025,
+      "date": "2026-12-25 08:37",
+      "summary": "（中央社記者蘇思云台北25日電）「AI算力已經是新能源，既然一定會用到，為什麼不現在就確保未來使用量與價格？」國泰金表示，今年4月與OpenAI的戰略合作，不僅是為了讓…",
+      "excerpt": "（中央社記者蘇思云台北25日電）「AI算力已經是新能源，既然一定會用到，為什麼不現在就確保未來使用量與價格？」國泰金表示，今年4月與OpenAI的戰略合作，不僅是為了讓集團超過1萬名以上員工使用企業級ChatGPT，更希望站在科技巨人的肩膀上，把AI Agent深入到複雜度高的法人金融戰場。",
       "author": "",
-      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/1920x1280_wmkn_739328083552_0.jpg",
+      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/1200x800_wmky_464744287581_202612250002000000.jpg",
       "lang": "zh"
     },
     {
@@ -6637,7 +6637,7 @@
       "summary": "2026年進入歲末倒數，上班族開始規劃年終獎金與紅包理財，加上近期科技股處於高檔區間震盪，具備低基期、高配息與獲利創高題材的「金融股」再度成為市場資金避風港。攤開各家金…",
       "excerpt": "2026年進入歲末倒數，上班族開始規劃年終獎金與紅包理財，加上近期科技股處於高檔區間震盪，具備低基期、高配息與獲利創高題材的「金融股」再度成為市場資金避風港。攤開各家金控自結獲利表現，國內13家上市金控今年前11月累計稅後純益高達6,907.1億元、年增23.2%，提前改寫歷年全年獲利新高紀錄，市場",
       "author": "鉅亨網記者陳于晴 台北",
-      "image": "https://cimg.cnyes.cool/static/rss/default/m/02.jpg",
+      "image": "https://cimg.cnyes.cool/static/rss/default/m/05.jpg",
       "lang": "zh"
     },
     {
@@ -6655,17 +6655,17 @@
       "lang": "zh"
     },
     {
-      "id": "61c1291d63",
-      "title": "长安汽车：子公司天枢科技增资扩股合计募资 67 亿元",
-      "url": "https://www.ithome.com/1/047/626.htm",
+      "id": "3be5ee2513",
+      "title": "国家算力互联互通科研行业节点在成都启动建设，将实现科研算力资源跨区域、跨机构、跨架构高效互联",
+      "url": "https://www.ithome.com/1/047/612.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798191705,
-      "date": "2026-12-25 17:41",
-      "summary": "IT之家 12 月 25 日消息，长安汽车今日公告，公司全资子公司天枢科技以公开挂牌及非公开协议方式增资扩股， 合计募资 67.00 亿元 ，新增注册资本 9721.6…",
-      "excerpt": "IT之家 12 月 25 日消息，长安汽车今日公告，公司全资子公司天枢科技以公开挂牌及非公开协议方式增资扩股， 合计募资 67.00 亿元 ，新增注册资本 9721.61 万元。 其中公开征集 10 名意向增资方拟合计增资 38 亿元，间接控股股东中国长安、控股股东辰致汽车合计拟增资 29 亿元。 增资完成后，公司持股比例降至 48.07% ，不再对天枢科技实施控制，后续采用权益法核算。 IT之家注意到，今年 11 月，重庆长安科技有限责任公司发生工商变更，企业名称变更为天枢科技（重庆）有限责任公司。该公司成立于 2022 年 12 月，经营范围包括人工智能应用软件开发、智能车载设备制造、汽车…",
+      "ts": 1798190592,
+      "date": "2026-12-25 17:23",
+      "summary": "IT之家 12 月 25 日消息，据央视新闻报道，今天，国家算力互联互通科研行业节点在四川成都启动建设，将打造高性能、自主可控的算力枢纽， 实现科研算力资源跨区域、跨机…",
+      "excerpt": "IT之家 12 月 25 日消息，据央视新闻报道，今天，国家算力互联互通科研行业节点在四川成都启动建设，将打造高性能、自主可控的算力枢纽， 实现科研算力资源跨区域、跨机构、跨架构高效互联 ，助力人工智能赋能科学研究。 国家算力互联互通科研行业节点将通过统一的标准接口、资源管理和协同调度机制， 将算力资源、科研数据和特色应用场景接入全国算力“一张网” ，推动算力、数据、模型与科研场景深度融合，让科研人员既能便捷地使用全国优质的算力资源，也能将本地的特色科研资源和创新成果进行共享。 IT之家获悉，国家算力互联互通科研行业节点由中国科学院计算机网络信息中心牵头，联合 17 家科研单位共同建设，围绕生…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/73a47116-038e-4fe4-9de7-889bd9a14c6a.jpg?x-bce-process=image/format,f_auto",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/f4f526bd-02b9-4d54-b8ce-67fb9594d090.png",
       "lang": "zh"
     },
     {
@@ -6697,17 +6697,17 @@
       "lang": "zh"
     },
     {
-      "id": "7e3dbc84ef",
-      "title": "人类的耳朵和手腕，快不够用了",
-      "url": "https://www.huxiu.com/article/4916993.html?f=rss",
+      "id": "a650f63340",
+      "title": "跑腿“乌龙”、“坑老”到付，顺丰怎么了？",
+      "url": "https://www.huxiu.com/article/4917008.html?f=rss",
       "source": "huxiu",
       "sourceName": "虎嗅",
-      "ts": 1798191468,
-      "date": "2026-12-25 17:37",
-      "summary": "虎嗅注：围绕2027年CES，虎嗅科技组推出“CES前瞻系列报道”，聚焦具身智能、AI硬件和算力、硬科技投融资、硬件出海四个领域。这是该系列的第四篇文章，聚焦未来的AI…",
-      "excerpt": "虎嗅注：围绕2027年CES，虎嗅科技组推出“CES前瞻系列报道”，聚焦具身智能、AI硬件和算力、硬科技投融资、硬件出海四个领域。这是该系列的第四篇文章，聚焦未来的AI硬件和算力趋势。 今年，大模型的加入又给AI硬件添了一把火。眼镜、手环、耳机、家电，以及各种新形态的影像设备，都在尝试把AI带进消费者的日常生活。 即将开幕的CES 2027又会有怎样的新产品出现，值得期待。这将成为观察这些技术进展和产品趋势的重要窗口。 但在这之前，研究机构IDC消费设备研究总监吉特什·乌布拉尼（ Jitesh Ubrani ）在前瞻报告中直言，2027年，AI穿戴设备这个标签本身将彻底失去差异化意义。当几乎所…",
-      "author": "梁卡尔",
-      "image": "https://img.huxiucdn.com/article/content/2026/12/25/164758011749.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
+      "ts": 1798192117,
+      "date": "2026-12-25 17:48",
+      "summary": "价值驱动的愿景很好，最终要看服务与风控是否落到实处。 顺丰最近不太顺。 先是子公司被暂停全军采购资格；再是代收货款业务被曝成为“坑老骗局”通道；近期又被知名博主王自如吐…",
+      "excerpt": "价值驱动的愿景很好，最终要看服务与风控是否落到实处。 顺丰最近不太顺。 先是子公司被暂停全军采购资格；再是代收货款业务被曝成为“坑老骗局”通道；近期又被知名博主王自如吐槽，称用顺丰同城送出的相机、手机、车钥匙，被签收时只剩一根电源线。 虽然三起事件的性质不同，也不属于同一业务系统，但接连出事无疑对顺丰品牌造成了损耗。这不禁让人疑惑，曾经的快递模范生，这是怎么了？ 增长方式变了 寄出去的是云台相机、手机和车钥匙，收件人打开包裹，里面却只剩一根电源线。这是知名博主王自如近期的遭遇。 12月19日凌晨，王自如发微博吐槽叫顺丰同城跑腿经历。他称，收件人没有提供收件码，订单却显示完成，取件和送件人员也不…",
+      "author": "豹变",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/06f2c1af-ab5a-4960-b67d-1a6fea0fc324.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -7275,17 +7275,17 @@
       "lang": "zh"
     },
     {
-      "id": "2470b6b287",
-      "title": "美中延長貿易休兵提振市場 美股耶誕夜多收高",
-      "url": "https://www.cna.com.tw/news/afe/202612250006.aspx",
+      "id": "92beb653c5",
+      "title": "國際油價持穩 全年漲幅估至少4成",
+      "url": "https://www.cna.com.tw/news/afe/202612250008.aspx",
       "source": "cna_finance",
       "sourceName": "中央社·財經",
-      "ts": 1798139319,
-      "date": "2026-12-25 03:08",
-      "summary": "（中央社紐約24日綜合外電報導）全球股市今天在耶誕夜的清淡交易中走揚，華爾街股市因應假期而縮短交易時間，終場多半收高。儘管美國與中國在晶片出口問題的緊張情勢仍未緩解，雙…",
-      "excerpt": "（中央社紐約24日綜合外電報導）全球股市今天在耶誕夜的清淡交易中走揚，華爾街股市因應假期而縮短交易時間，終場多半收高。儘管美國與中國在晶片出口問題的緊張情勢仍未緩解，雙方延長貿易休兵仍提振市場。",
+      "ts": 1798144185,
+      "date": "2026-12-25 04:29",
+      "summary": "（中央社倫敦24日綜合外電報導）美國總統川普（Donald Trump）排除立即對伊朗採取軍事行動，緩解市場對中東原油供應進一步中斷的疑慮，國際油價今天終場大致持平，但…",
+      "excerpt": "（中央社倫敦24日綜合外電報導）美國總統川普（Donald Trump）排除立即對伊朗採取軍事行動，緩解市場對中東原油供應進一步中斷的疑慮，國際油價今天終場大致持平，但全年漲幅仍可能達到至少40%。",
       "author": "",
-      "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/1920x1280_wmkn_739328083552_0.jpg",
       "lang": "zh"
     },
     {
@@ -7523,7 +7523,7 @@
       "summary": "台股本周走勢震盪，資金轉往生技族群，藥華藥(6446-TW)旗下核心新藥Ropeg於真性紅血球增多症(PV)及原發性血小板過多症(ET)市場展望正面，而保瑞(6472-…",
       "excerpt": "台股本周走勢震盪，資金轉往生技族群，藥華藥(6446-TW)旗下核心新藥Ropeg於真性紅血球增多症(PV)及原發性血小板過多症(ET)市場展望正面，而保瑞(6472-TW)北美CDMO產能歸位可望帶動營運，激勵藥華藥及保瑞本周雙雙漲逾1成。 藥華藥本周漲幅17.55%，周四(24日)",
       "author": "鉅亨網記者劉玟妤 台北",
-      "image": "https://cimg.cnyes.cool/static/rss/default/m/03.jpg",
+      "image": "https://cimg.cnyes.cool/static/rss/default/m/04.jpg",
       "lang": "zh"
     },
     {
@@ -7541,17 +7541,17 @@
       "lang": "zh"
     },
     {
-      "id": "89b621633d",
-      "title": "低价网购 SIM 卡扫码后被骗 3 万元？山西警方破获一起诈骗案，5 人落网",
-      "url": "https://www.ithome.com/1/047/616.htm",
+      "id": "534298e628",
+      "title": "ONEXPLAYER 3 掌机《EVA》联名限量款亮相，初号机主题设计",
+      "url": "https://www.ithome.com/1/047/611.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798191187,
-      "date": "2026-12-25 17:33",
-      "summary": "IT之家 12 月 25 日消息，据央视新闻今日报道，山西怀仁市公安局破获一起电信网络诈骗案件，抓获 5 名犯罪嫌疑人。 IT之家从节目中获悉，该团伙在网上低价销售电话…",
-      "excerpt": "IT之家 12 月 25 日消息，据央视新闻今日报道，山西怀仁市公安局破获一起电信网络诈骗案件，抓获 5 名犯罪嫌疑人。 IT之家从节目中获悉，该团伙在网上低价销售电话卡，并在卡身张贴诈骗二维码，诱骗被害人扫码填写个人信息，进而转走存款。 今年 6 月，山西怀仁市王女士在网上购买了一张电话卡，按照提示扫描卡身上的二维码后，根据弹窗指引填写了个人信息和银行卡账号密码。不久后，卡内 3 万元存款被转走，王女士随即报警。 接警后，怀仁市公安局组建专项办案组，锁定涉案人员在山东省济南市的活动轨迹。 怀仁市公安局刑事侦查大队民警王伟丽表示，诈骗分子将涉诈二维码批量张贴在低价售卖的卡上，通过电商平台分散寄…",
+      "ts": 1798190046,
+      "date": "2026-12-25 17:14",
+      "summary": "IT之家 12 月 25 日消息，壹号本 (One-Netbook) 旗下壹号掌机 (OneXPlayer) 今日公布了《新世纪福音战士》(EVA) 联名 ONEXPL…",
+      "excerpt": "IT之家 12 月 25 日消息，壹号本 (One-Netbook) 旗下壹号掌机 (OneXPlayer) 今日公布了《新世纪福音战士》(EVA) 联名 ONEXPLAYER 3 三合一掌机。 该型号以初号机为设计主题 ，即将正式发布。 可以看到该联名款 ONEXPLAYER 3 以经典紫色为主色调，点缀以绿色与橙色，背壳采用同色系初号机线稿图案，支架融入 IP 标志性长枪造型设计，整体经哑光处理。 其可分离式手柄握把装饰以 IP 经典标识；配套键盘键帽采用紫黑交错配色，WASD 四键做绿色处理，空格键印有 EVA-01 字样与初号机线稿图案，右侧还有橙色边饰。 EVA 联名属性也扩展到了手…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/7b8236e0-79d8-4cb4-b93b-8adbddb17aa2.png",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/89fd03bb-acc3-47ff-b9c0-0a358ebc333d.png",
       "lang": "zh"
     },
     {
@@ -7580,6 +7580,20 @@
       "excerpt": "AI 越无所不能，越应该成全人的自由自在。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "author": "山宗",
       "image": "https://s3.ifanr.com/wp-content/uploads/2026/12/1-9.jpg",
+      "lang": "zh"
+    },
+    {
+      "id": "883fa4f13f",
+      "title": "影石出货量涨了26%，却被大疆越甩越远",
+      "url": "https://www.huxiu.com/article/4917006.html?f=rss",
+      "source": "huxiu",
+      "sourceName": "虎嗅",
+      "ts": 1798192111,
+      "date": "2026-12-25 17:48",
+      "summary": "今年，消费电子行业有一门生意格外火爆，就是手持智能相机。 12月22日，IDC（国际数据公司）发布的最新报告显示，今年第三季度，全球手持智能相机出货量达到673万台，同…",
+      "excerpt": "今年，消费电子行业有一门生意格外火爆，就是手持智能相机。 12月22日，IDC（国际数据公司）发布的最新报告显示，今年第三季度，全球手持智能相机出货量达到673万台，同比增长55%。 对于影石来说，这份报告里有一个好消息，也有一个坏消息。 好消息是，影石出货超过133万台，同比增长26%。放在当下的消费电子行业，这已经是一个相当不错的增速。 坏消息是，大疆跑得更快了，而且，是以远超影石的体量，跑得更快了。同期，大疆手持智能相机出货量超过490万台，同比增长92%。 一家已经占据全球73%市场份额的公司，出货量增速居然还是行业第二名的3.5倍。 而今年一季度，影石在全球手持智能相机市场还有22%…",
+      "author": "金角财经",
+      "image": "https://img.huxiucdn.com/article/content/26-12-25/d6885a16-6089-446c-8989-d6b3e82609b4.png?imageView2/2/w/1000/format/png/interlace/1/q/85",
       "lang": "zh"
     },
     {
@@ -8123,17 +8137,17 @@
       "lang": "zh"
     },
     {
-      "id": "41859c1668",
-      "title": "Prciz GMA-I 微动热插拔鼠标上市：nRF54L15 + PAW3955，509 元",
-      "url": "https://www.ithome.com/1/047/614.htm",
+      "id": "3081c22636",
+      "title": "进入中国内地市场仅 15 个月，消息称 AI 录音设备公司 Plaud 计划退出、多部门突发裁员",
+      "url": "https://www.ithome.com/1/047/610.htm",
       "source": "ithome",
       "sourceName": "IT之家",
-      "ts": 1798191038,
-      "date": "2026-12-25 17:30",
-      "summary": "IT之家 12 月 25 日消息，新兴外设品牌 Prciz 即将于今晚 20:00 开始销售其首款鼠标产品 GMA-I。这一型号 采用中小尺寸对称模具 ，主键微动支持热…",
-      "excerpt": "IT之家 12 月 25 日消息，新兴外设品牌 Prciz 即将于今晚 20:00 开始销售其首款鼠标产品 GMA-I。这一型号 采用中小尺寸对称模具 ，主键微动支持热插拔更换，建议零售价 509 元。 GMA-I 三维 114.5 × 61.5 × 38.3 (mm)，腰宽 55mm，拥有框架式全镂空底壳，内置 300mAh 电池， 质量 43g 。 其 主控采用 Nordic nRF54L15 SoC ，支持 USB-C / 2.4GHz 双模连接，轮询率可达 8kHz； 光学编码器选用原相 PAW3955 ，主键原装欧姆龙 100M 机械微动，滚轮结合铝合金单辐轮毂和 TTC 防尘金编码…",
+      "ts": 1798190011,
+      "date": "2026-12-25 17:13",
+      "summary": "IT之家 12 月 25 日消息，据雷峰网 · 鲸犀消息， AI 录音设备公司 Plaud 正计划撤离中国市场 ，目前已启动大规模组织架构调整与裁员，涉及算法、产研、销…",
+      "excerpt": "IT之家 12 月 25 日消息，据雷峰网 · 鲸犀消息， AI 录音设备公司 Plaud 正计划撤离中国市场 ，目前已启动大规模组织架构调整与裁员，涉及算法、产研、销售、物流等多个与中国区业务直接相关的核心岗位。 据接近内部的人士透露，这场调整来得毫无征兆。昨日上午，Plaud 紧急召开中国区业务 40 余号人团队会议，全程仅 5 分钟，当场宣布放弃中国市场，中国团队参加 CES 的计划也随之一并取消。 紧接着，Plaud 中国区业务相关员工的办公电脑及工作账号被强制关闭，内部直接开始沟通裁员方案。不过，目前身处国内但负责海外国际业务的员工暂未受影响。 IT之家注意到， 距离 Plaud 进…",
       "author": "",
-      "image": "https://img.ithome.com/newsuploadfiles/2026/12/7895e591-8edd-4999-9c5d-86d4830ac130.jpg",
+      "image": "https://img.ithome.com/newsuploadfiles/2026/12/3776da19-b7f8-4b39-856c-eeaf3740d813.jpg",
       "lang": "zh"
     },
     {
@@ -9167,17 +9181,17 @@
       "lang": "ar"
     },
     {
-      "id": "fbe7cc9d9a",
-      "title": "美团、红杉6.5折卖股，普渡科技估值却涨了20亿",
-      "url": "https://www.tmtpost.com/8252296.html",
+      "id": "e4504d628b",
+      "title": "央企资产总额首破百万亿元，这是什么概念？",
+      "url": "https://www.tmtpost.com/8253394.html",
       "source": "tmtpost",
       "sourceName": "钛媒体",
-      "ts": 1798174980,
-      "date": "2026-12-25 13:03",
-      "summary": "百亿机器人独角兽，老股打了6.5折。",
-      "excerpt": "百亿机器人独角兽，老股打了6.5折。",
-      "author": "数智奔流",
-      "image": "https://images.tmtpost.com/uploads/images/2026/12/24/0099d713f5bfefa2808dd1005298fea9_1798106855_47e605c9.jpeg",
+      "ts": 1798181054,
+      "date": "2026-12-25 14:44",
+      "summary": "",
+      "excerpt": "",
+      "author": "北京日报",
+      "image": "https://images.tmtpost.com/uploads/images/2023/tkrss/2t43y546hjyhtg3.png",
       "lang": "zh"
     },
     {
@@ -9223,17 +9237,17 @@
       "lang": "en"
     },
     {
-      "id": "0bb70d7b4e",
-      "title": "The Internet Is Barreling Toward Cyber-Conflict ‘Hell’",
-      "url": "https://www.wired.com/story/expired-tired-wired-clockwork-orange-internet/",
+      "id": "97dd9c40af",
+      "title": "The Waymo Wars Are Just Beginning",
+      "url": "https://www.wired.com/story/expired-tired-wired-uber-robotaxi/",
       "source": "wired",
       "sourceName": "Wired",
       "ts": 1798023600,
       "date": "2026-12-23 19:00",
-      "summary": "In 2026, all-out cyber conflict became not just a future to fear but a very present reality. Welcome to the “Clockwork…",
-      "excerpt": "In 2026, all-out cyber conflict became not just a future to fear but a very present reality. Welcome to the “Clockwork Orange” internet.",
-      "author": "Andy Greenberg",
-      "image": "https://media.wired.com/photos/6b1b044aee22e44273dd0848/master/pass/Security_Welcome%20to%20the%20%E2%80%98Clockwork%20Orange%E2%80%99%20Internet.jpg",
+      "summary": "This fall, the Washington, DC, city council voted against letting self-driving cars on the District’s streets. That co…",
+      "excerpt": "This fall, the Washington, DC, city council voted against letting self-driving cars on the District’s streets. That could signal bad news for the future of US robotaxis.",
+      "author": "Aarian Marshall",
+      "image": "https://media.wired.com/photos/6b230a3c10addacf3aedd322/master/pass/Waymo%20wars%20final.jpg",
       "lang": "en"
     },
     {
@@ -9722,6 +9736,7 @@
     "https://www.carnews.com/testdrive/957632": "https://www.carnews.com/wp-content/uploads/2026/12/ford-ranger-wildtrak-my27-cover.jpg",
     "https://www.carnews.com/feature_story/newcar/957450": "https://www.carnews.com/wp-content/uploads/2026/12/vw-id-tiguan-cover.jpg",
     "https://www.carnews.com/feature_story/newcar/956540": "https://www.carnews.com/wp-content/uploads/2026/12/c7aab146af1803f72a82bef0019782c6.jpg",
-    "https://www.carnews.com/feature_story/newcar/957421": "https://www.carnews.com/wp-content/uploads/2026/12/vw-t-roc-r-cover.jpg"
+    "https://www.carnews.com/feature_story/newcar/957421": "https://www.carnews.com/wp-content/uploads/2026/12/vw-t-roc-r-cover.jpg",
+    "https://www.cna.com.tw/news/aopl/202612250191.aspx": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261225/1999x1498_15538985572.jpg"
   }
 }

@@ -40,8 +40,8 @@
     fr: "fr", de: "de", pt: "pt", ru: "ru", ar: "ar"
   };
   var HEAD_META = {
-    zh: { title: "yukkof — 科技新鲜事，和我的小软件", desc: "每天从各家科技媒体的公开 RSS 里挑几条值得看的科技新闻，也顺便放着我做的小软件。" },
-    en: { title: "yukkof — Tech news, and small apps I build.", desc: "A daily pick of tech news from public RSS feeds, plus the small apps I build for Apple Vision Pro, Windows and Android." },
+    zh: { title: "yukkof — 每日新鲜事，和我的小软件", desc: "每天从各家媒体公开 RSS 里挑值得看的新闻，也顺便放着我做的小软件。" },
+    en: { title: "yukkof — Daily news, and small apps I build.", desc: "A daily pick of news from public RSS feeds, plus the small apps I build for Apple Vision Pro, Windows and Android." },
     ja: { title: "yukkof — テックニュースと小さなアプリ", desc: "各メディアの公開 RSS から毎日届くテックニュースと、自作の小さなアプリ。" },
     ko: { title: "yukkof — 테크 뉴스와 작은 앱들", desc: "공개 RSS에서 매일 고른 테크 뉴스와 직접 만든 작은 앱들." },
     es: { title: "yukkof — Noticias tech y mis pequeñas apps", desc: "Cada día, una selección de noticias tech de RSS públicos y mis pequeñas apps." },
@@ -582,9 +582,9 @@
 
   /* 1225 新闻多领域 + 右栏快讯：覆盖/补充文案（不改上面每个语种的大字典） */
   var EXTRA_I18N = {
-    zh: { newsTitle: "今日新鲜事", navNews: "新闻", footerNews: "新闻", sideNews: "更多快讯", srcAll: "全部来源",
+    zh: { newsTitle: "今日新鲜事", navNews: "新闻", footerNews: "新闻", "dBack": "返回新闻", sideNews: "更多快讯", srcAll: "全部来源",
       topicTech: "科技", topicBiz: "财经", topicSci: "科学", topicAuto: "汽车", topicGame: "游戏", topicHealth: "健康", topicSport: "体育", topicCulture: "文化", topicSociety: "社会" },
-    en: { newsTitle: "Latest news", navNews: "News", footerNews: "News", sideNews: "More stories", srcAll: "All sources",
+    en: { newsTitle: "Latest news", navNews: "News", footerNews: "News", "dBack": "Back to news", sideNews: "More stories", srcAll: "All sources",
       topicTech: "Tech", topicBiz: "Business", topicSci: "Science", topicAuto: "Auto", topicGame: "Gaming", topicHealth: "Health", topicSport: "Sports", topicCulture: "Culture", topicSociety: "Society" },
     ja: { newsTitle: "最新ニュース", navNews: "ニュース", footerNews: "ニュース", sideNews: "もっと読む", srcAll: "すべての配信元",
       topicTech: "テック", topicBiz: "経済", topicSci: "科学", topicAuto: "自動車", topicGame: "ゲーム", topicHealth: "健康", topicSport: "スポーツ", topicCulture: "カルチャー", topicSociety: "社会" },
