@@ -32,15 +32,17 @@
 
   /* ---------------- 首页：10 语种整页文案（界面 + 软件介绍 + 新闻版本统一） ---------------- */
   var LANG_LABELS = {
-    zh: "中文", en: "English", ja: "日本語", ko: "한국어", es: "Español",
+    zh: "中文", "zh-hans": "简体中文", "zh-hant": "繁體中文", en: "English", ja: "日本語", ko: "한국어", es: "Español",
     fr: "Français", de: "Deutsch", pt: "Português", ru: "Русский", ar: "العربية"
   };
   var LANG_HTML = {
-    zh: "zh-CN", en: "en", ja: "ja", ko: "ko", es: "es",
+    zh: "zh-CN", "zh-hans": "zh-CN", "zh-hant": "zh-TW", en: "en", ja: "ja", ko: "ko", es: "es",
     fr: "fr", de: "de", pt: "pt", ru: "ru", ar: "ar"
   };
   var HEAD_META = {
     zh: { title: "yukkof — 每日新鲜事，和我的小软件", desc: "每天从各家媒体公开 RSS 里挑值得看的新闻，也顺便放着我做的小软件。" },
+    "zh-hans": { title: "yukkof — 每日新鲜事，和我的小软件", desc: "每天从各家媒体公开 RSS 里挑值得看的新闻，也顺便放着我做的小软件。" },
+    "zh-hant": { title: "yukkof — 每日新鮮事，和我的小軟體", desc: "每天從各家媒體公開 RSS 裡挑值得看的新聞，也順便放著我做的小軟體。" },
     en: { title: "yukkof — Daily news, and small apps I build.", desc: "A daily pick of news from public RSS feeds, plus the small apps I build for Apple Vision Pro, Windows and Android." },
     ja: { title: "yukkof — テックニュースと小さなアプリ", desc: "各メディアの公開 RSS から毎日届くテックニュースと、自作の小さなアプリ。" },
     ko: { title: "yukkof — 테크 뉴스와 작은 앱들", desc: "공개 RSS에서 매일 고른 테크 뉴스와 직접 만든 작은 앱들." },
@@ -608,12 +610,120 @@
     Object.keys(EXTRA_I18N[c]).forEach(function (k) { I18N[c][k] = EXTRA_I18N[c][k]; });
   });
 
+  /* 中文分简体 / 繁体（2026-12-25 用户要求）：简体沿用 zh 字典；繁体由 zh 转出（OpenCC s2twp） */
+  I18N["zh-hans"] = I18N.zh;
+  I18N["zh-hant"] = {
+        "navNews": "新聞",
+        "navApps": "我的軟體",
+        "navOne": "一件清單",
+        "navPricing": "定價",
+        "contact": "聯絡",
+        "terms": "服務條款",
+        "privacy": "隱私政策",
+        "sources": "新聞來源",
+        "newsTitle": "今日新鮮事",
+        "latest": "最新報道",
+        "all": "全部",
+        "more": "展開更多",
+        "empty": "這個版本暫時沒抓到新聞，稍後再來看看。",
+        "note": "新聞的標題、作者、摘要、配圖均來自各媒體公開的 RSS，或文章頁公開的分享圖（og:image），版權歸原作者及來源媒體所有。配圖直接引用原始圖片地址，本站不下載、不轉存；沒有配圖的條目不收錄。若來源方希望下架某條，請聯絡 {email}，會馬上處理。",
+        "sourcesLink": "檢視全部 {m} 家來源與版權說明 →",
+        "sideTitle": "我的軟體",
+        "dBack": "返回新聞",
+        "dRead": "閱讀原文",
+        "dRelated": "同來源的更多報道",
+        "dRelatedLang": "同一語種的更多報道",
+        "dVideo": "影片",
+        "dPlay": "播放影片",
+        "dLegal": "標題、摘要、配圖與影片來自原媒體公開的 RSS 與官方嵌入，版權歸原作者及原媒體所有；本站只做摘要導讀，全文請看原文。若來源方要求下架，請聯絡 {email}。",
+        "dMiss": "沒找到這條新聞",
+        "dMissDesc": "這條可能已經過期（本站只保留最近 14 天的新聞），或者連結有誤。",
+        "search": "搜尋",
+        "searchPh": "搜尋新聞、軟體、頁面…",
+        "searchAll": "全部",
+        "searchApps": "軟體",
+        "searchNews": "新聞",
+        "searchPages": "頁面",
+        "searchEmpty": "沒找到相關結果，換個關鍵詞試試。",
+        "searchHint": "↑↓ 選擇 · Enter 開啟 · Esc 關閉",
+        "searchCount": "{n} 條結果",
+        "searchWeb": "網頁版",
+        "searchApp": "App",
+        "webTitle": "網頁版 · 直接登入",
+        "navWeb": "網頁登入",
+        "webNote": "不用安裝，點開就在瀏覽器裡登入使用。",
+        "sideNote": "App 一次性買斷，沒有訂閱、不用註冊帳號、不聯網上傳，點開看詳情。",
+        "footerNote": "本站所有軟體均為個人作品",
+        "app_duskflow_name": "Duskflow",
+        "app_duskflow_tag": "本地音樂播放器，專輯封面擺成一面可以轉動的牆",
+        "app_skytela_name": "Skytela Player",
+        "app_skytela_tag": "躺著看的空間私人影院，全格式解碼",
+        "app_photo3dx_name": "Photo3DX",
+        "app_photo3dx_tag": "空間看圖，全景照片把你整個人包住",
+        "app_isomira_name": "IsomiraCAD",
+        "app_isomira_tag": "把三維 CAD 模型從螢幕裡拿出來，擺在真實空間",
+        "app_curvora_name": "Curvora Browser",
+        "app_curvora_tag": "標籤頁沿著弧線展開的 visionOS 瀏覽器",
+        "app_arcuva_name": "Arcuva Remote desktop",
+        "app_arcuva_tag": "把 Windows 放進一塊可以彎曲的帶魚屏",
+        "app_onetodo-web_name": "一件清單",
+        "app_onetodo-web_short": "一件清單",
+        "app_onetodo-web_tag": "線上待辦清單：任務、日曆、記帳三合一",
+        "app_curvora-web_name": "Curvora 網頁版",
+        "app_curvora-web_short": "Curvora",
+        "app_curvora-web_tag": "書籤 · 收藏 · 多端同步，點開直接用",
+        "app_arcuva-web_name": "Arcuva 網頁版",
+        "app_arcuva-web_short": "Arcuva",
+        "app_arcuva-web_tag": "遠端控制 · 螢幕分享 · 虛擬副屏，點開直接用",
+        "uAria": "登入 / 帳號",
+        "uTitle": "登入 yukkof 帳號",
+        "uSub": "一個帳號通用全部網頁版。在這裡登入後，點下面三個軟體直接進，不用再登。",
+        "uTabPwd": "密碼登入",
+        "uTabCode": "驗證碼登入",
+        "uEmail": "郵箱",
+        "uPwd": "密碼",
+        "uCode": "6 位驗證碼",
+        "uSend": "傳送驗證碼",
+        "uSending": "傳送中…",
+        "uResend": "{n} 秒後可重發",
+        "uLogin": "登入",
+        "uLogging": "登入中…",
+        "uLoginCode": "登入 / 自動註冊",
+        "uNewHint": "還沒有帳號？用驗證碼登入會自動建立。",
+        "uForgot": "忘記密碼",
+        "uCenter": "帳號中心",
+        "uLogout": "退出登入",
+        "uWebTitle": "網頁版免登入直達",
+        "uOpening": "正在免登入開啟…",
+        "uErrNet": "連不上伺服器，檢查網路後重試",
+        "uErrBad": "郵箱或密碼不對",
+        "uErrMany": "試太多次了，等一會兒再試",
+        "uErrCode": "驗證碼不對或已過期",
+        "uEmailBad": "郵箱格式不對",
+        "uCodeLen": "驗證碼是 6 位數字",
+        "uFill": "請填郵箱和密碼",
+        "uSent": "驗證碼已發到 {email}，10 分鐘內有效",
+        "uSigned": "已登入",
+        "footerNews": "新聞",
+        "sideNews": "更多快訊",
+        "srcAll": "全部來源",
+        "topicTech": "科技",
+        "topicBiz": "財經",
+        "topicSci": "科學",
+        "topicAuto": "汽車",
+        "topicGame": "遊戲",
+        "topicHealth": "健康",
+        "topicSport": "體育",
+        "topicCulture": "文化",
+        "topicSociety": "社會"
+  };
   window.__I18N = I18N;
 
   function pickLang() {
     var saved = "";
     try { saved = localStorage.getItem("lang") || ""; } catch (e) {}
-    return I18N[saved] ? saved : "zh";
+    if (saved === "zh") saved = "zh-hans";
+    return I18N[saved] ? saved : "zh-hans";
   }
 
   function applyHomeLang(code) {
@@ -849,8 +959,10 @@
     de: { justNow: "gerade eben", min: "vor {n} Min.", hour: "vor {n} Std.", day: "vor {n} Tagen", more: "Mehr anzeigen", left: "Mehr anzeigen (noch {n})" },
     pt: { justNow: "agora mesmo", min: "há {n} min", hour: "há {n} h", day: "há {n} d", more: "Ver mais", left: "Ver mais ({n} restantes)" },
     ru: { justNow: "только что", min: "{n} мин назад", hour: "{n} ч назад", day: "{n} дн назад", more: "Показать ещё", left: "Показать ещё (осталось {n})" },
-    ar: { justNow: "الآن", min: "قبل {n} دقيقة", hour: "قبل {n} ساعة", day: "قبل {n} يوم", more: "عرض المزيد", left: "عرض المزيد (بقي {n})" }
+    ar: { justNow: "الآن", min: "قبل {n} دقيقة", hour: "قبل {n} ساعة", day: "قبل {n} يوم", more: "عرض المزيد", left: "عرض المزيد (بقي {n})" },
+    "zh-hant": { justNow: "剛剛", min: "{n} 分鐘前", hour: "{n} 小時前", day: "{n} 天前", more: "展開更多", left: "展開更多（還有 {n} 條）" }
   };
+  T["zh-hans"] = T.zh;
 
   function panelOf(ed) {
     for (var i = 0; i < panels.length; i++) {
@@ -1053,6 +1165,7 @@
   /* 首屏：跟着整站语言走（页面语言 = 新闻版本） */
   var savedLang = "";
   try { savedLang = localStorage.getItem("lang") || ""; } catch (e) {}
+  if (savedLang === "zh") savedLang = "zh-hans";
   var startEd = T[savedLang] && panelOf(savedLang) ? savedLang : panels[0].getAttribute("data-ed");
   setEdition(startEd);
   renderTimes();

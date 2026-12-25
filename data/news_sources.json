@@ -1,9 +1,13 @@
 {
-  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，没有配图的条目不展示；全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。topic 是领域（科技/财经/科学/汽车/游戏/健康/体育/文化/社会），首页按领域筛选；想加/换来源、领域或语言版本，改这个文件后重新生成即可。",
+  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，没有配图的条目不展示；全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。中文分简体与繁体两版：简体（zh-hans）收录大陆简体媒体；繁体（zh-hant）收录台湾与香港媒体。topic 是领域（科技/财经/科学/汽车/游戏/健康/体育/文化/社会）；想加/换来源、领域或语言版本，改这个文件后重新生成即可。",
   "editions": [
     {
-      "id": "zh",
-      "label": "中文"
+      "id": "zh-hans",
+      "label": "简体中文"
+    },
+    {
+      "id": "zh-hant",
+      "label": "繁體中文"
     },
     {
       "id": "en",
@@ -50,7 +54,7 @@
       "short": "IT",
       "tint": "#d9363e",
       "feed": "https://www.ithome.com/rss/",
-      "lang": "zh",
+      "lang": "zh-hans",
       "limit": 12,
       "topic": "tech"
     },
@@ -60,7 +64,7 @@
       "short": "少",
       "tint": "#c0392b",
       "feed": "https://sspai.com/feed",
-      "lang": "zh",
+      "lang": "zh-hans",
       "limit": 12,
       "topic": "tech"
     },
@@ -70,7 +74,7 @@
       "short": "范",
       "tint": "#2563eb",
       "feed": "https://www.ifanr.com/feed",
-      "lang": "zh",
+      "lang": "zh-hans",
       "limit": 12,
       "topic": "tech"
     },
@@ -80,7 +84,7 @@
       "short": "虎",
       "tint": "#b45309",
       "feed": "https://www.huxiu.com/rss/0.xml",
-      "lang": "zh",
+      "lang": "zh-hans",
       "limit": 12,
       "topic": "tech"
     },
@@ -90,7 +94,7 @@
       "short": "钛",
       "tint": "#0ea5e9",
       "feed": "https://www.tmtpost.com/rss.xml",
-      "lang": "zh",
+      "lang": "zh-hans",
       "limit": 12,
       "topic": "tech"
     },
@@ -100,7 +104,7 @@
       "short": "UW",
       "tint": "#14b8a6",
       "feed": "https://unwire.hk/feed/",
-      "lang": "zh",
+      "lang": "zh-hant",
       "limit": 12,
       "topic": "tech"
     },
@@ -470,7 +474,7 @@
       "short": "机核",
       "tint": "#d64541",
       "feed": "https://www.gcores.com/rss",
-      "lang": "zh",
+      "lang": "zh-hans",
       "topic": "game",
       "limit": 10
     },
@@ -480,7 +484,7 @@
       "short": "界面",
       "tint": "#1f6feb",
       "feed": "https://a.jiemian.com/index.php?m=article&a=rss",
-      "lang": "zh",
+      "lang": "zh-hans",
       "topic": "biz",
       "limit": 8
     },
@@ -490,7 +494,7 @@
       "short": "中央",
       "tint": "#0f6e56",
       "feed": "https://feeds.feedburner.com/rsscna/technology",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "tech",
       "limit": 8
     },
@@ -500,7 +504,7 @@
       "short": "中央",
       "tint": "#0f6e56",
       "feed": "https://feeds.feedburner.com/rsscna/finance",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "biz",
       "limit": 8
     },
@@ -510,7 +514,7 @@
       "short": "中央",
       "tint": "#0f6e56",
       "feed": "https://feeds.feedburner.com/rsscna/sport",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "sport",
       "limit": 8
     },
@@ -520,7 +524,7 @@
       "short": "中央",
       "tint": "#0f6e56",
       "feed": "https://feeds.feedburner.com/rsscna/culture",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "culture",
       "limit": 8
     },
@@ -530,7 +534,7 @@
       "short": "中央",
       "tint": "#0f6e56",
       "feed": "https://feeds.feedburner.com/rsscna/social",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "society",
       "limit": 8
     },
@@ -710,7 +714,7 @@
       "short": "Heho",
       "tint": "#0f9d8a",
       "feed": "https://heho.com.tw/feed",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "health",
       "limit": 8
     },
@@ -720,7 +724,7 @@
       "short": "鉅亨",
       "tint": "#1f4e9c",
       "feed": "https://news.cnyes.com/rss/v1/news/category/tw_stock",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "biz",
       "limit": 8
     },
@@ -730,7 +734,7 @@
       "short": "汽車",
       "tint": "#c0392b",
       "feed": "https://www.carnews.com/feed",
-      "lang": "zh",
+      "lang": "zh-hant",
       "topic": "auto",
       "limit": 8
     },
@@ -783,6 +787,96 @@
       "lang": "en",
       "topic": "science",
       "limit": 4
+    },
+    {
+      "id": "ltn",
+      "name": "自由時報",
+      "short": "自由",
+      "tint": "#c0392b",
+      "feed": "https://news.ltn.com.tw/rss/all.xml",
+      "lang": "zh-hant",
+      "topic": "society",
+      "limit": 8
+    },
+    {
+      "id": "moneyudn",
+      "name": "經濟日報",
+      "short": "經濟",
+      "tint": "#1f4e9c",
+      "feed": "https://money.udn.com/rssfeed/news/1001/5590?ch=money",
+      "lang": "zh-hant",
+      "topic": "biz",
+      "limit": 8
+    },
+    {
+      "id": "gamer",
+      "name": "巴哈姆特",
+      "short": "巴哈",
+      "tint": "#0f6e56",
+      "feed": "https://gnn.gamer.com.tw/rss.xml",
+      "lang": "zh-hant",
+      "topic": "game",
+      "limit": 8
+    },
+    {
+      "id": "4gamers",
+      "name": "4Gamers",
+      "short": "4G",
+      "tint": "#d64541",
+      "feed": "https://www.4gamers.com.tw/rss",
+      "lang": "zh-hant",
+      "topic": "game",
+      "limit": 8
+    },
+    {
+      "id": "cool3c",
+      "name": "Cool3c",
+      "short": "酷3C",
+      "tint": "#1f6feb",
+      "feed": "https://www.cool3c.com/rss",
+      "lang": "zh-hant",
+      "topic": "tech",
+      "limit": 8
+    },
+    {
+      "id": "kocpc",
+      "name": "電腦王阿達",
+      "short": "阿達",
+      "tint": "#e67e22",
+      "feed": "https://www.kocpc.com.tw/feed",
+      "lang": "zh-hant",
+      "topic": "tech",
+      "limit": 8
+    },
+    {
+      "id": "sportsv",
+      "name": "運動視界",
+      "short": "運動",
+      "tint": "#1a7f5a",
+      "feed": "https://www.sportsv.net/feed",
+      "lang": "zh-hant",
+      "topic": "sport",
+      "limit": 8
+    },
+    {
+      "id": "yahoo_hk",
+      "name": "雅虎香港",
+      "short": "雅虎",
+      "tint": "#5f01d1",
+      "feed": "https://hk.news.yahoo.com/rss/",
+      "lang": "zh-hant",
+      "topic": "society",
+      "limit": 8
+    },
+    {
+      "id": "bastille",
+      "name": "巴士的報",
+      "short": "巴士",
+      "tint": "#c0392b",
+      "feed": "https://www.bastillepost.com/hongkong/feed",
+      "lang": "zh-hant",
+      "topic": "society",
+      "limit": 8
     }
   ],
   "topics": [

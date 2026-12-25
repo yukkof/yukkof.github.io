@@ -528,8 +528,9 @@ def _fetch_source(src, img_cache):
     entries = _parse_feed(raw)
 
     lang = src.get("lang", "zh")
-    excerpt_len = EXCERPT_LEN.get(lang, DEFAULT_EXCERPT)
-    detail_len = DETAIL_LEN.get(lang, DEFAULT_DETAIL)
+    base_lang = lang.split("-")[0]
+    excerpt_len = EXCERPT_LEN.get(lang, EXCERPT_LEN.get(base_lang, DEFAULT_EXCERPT))
+    detail_len = DETAIL_LEN.get(lang, DETAIL_LEN.get(base_lang, DEFAULT_DETAIL))
     out = []
     limit = int(src.get("limit") or 12)
     for ent in entries:
@@ -795,6 +796,11 @@ def refresh(verbose=True):
 
     # 这一次真正拿来排版的：本次抓到的 + 抓失败的源沿用旧缓存
     deduped, dropped_old = _dedupe(list(fresh) + [it for it in old_items if it.get("source") in failed])
+    # 来源语言可能改过（例如中文拆成 zh-hans / zh-hant）：沿用旧缓存时也按当前配置纠正 lang  /* ZH-SPLIT-V1 */
+    src_lang = dict((s["id"], s.get("lang", "zh")) for s in sources)
+    for it in deduped:
+        if it.get("source") in src_lang:
+            it["lang"] = src_lang[it["source"]]
     # 历史池（归档用，保留一年）：上次首页上的 + 上次归档的，按 1 年窗口去重（不受首页 14 天窗口限制）  /* ARCHIVE-SHARD-V2 */
     arch_cutoff = int((datetime.now(TZ_CN) - timedelta(days=ARCHIVE_DAYS)).timestamp())
 
@@ -860,6 +866,8 @@ def refresh(verbose=True):
             continue  # 没图的不要，归档也不要
         if int(it.get("ts") or 0) < arch_cutoff:
             continue
+        if it.get("source") in src_lang:
+            it["lang"] = src_lang[it["source"]]
         arch_seen.add(iid)
         arch.append(_archive_slim(it))
     arch.sort(key=lambda x: x.get("ts", 0), reverse=True)

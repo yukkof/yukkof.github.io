@@ -5323,3 +5323,29 @@ body.home .ncard-lead .ntag { font-size: 12.5px; }
     border-bottom: 1px solid var(--border);
   }
 }
+
+
+/* ============================================================
+   GUTTER-RIGHT-COL-1225（用户 12-25 晚）
+   右栏与左侧新闻保持和「卡片之间」一样的 20px 间距：
+   之前头条区（2×2 副稿）和筛选条作为独立块紧贴右栏（0px），
+   现在统一留出 20px；最新报道的卡片本来就绕出 20px，不用动。
+   ============================================================ */
+@media (min-width: 901px) {
+  body.home .home-news > .news-head,
+  body.home .ed-lead,
+  body.home .ed-latest {
+    margin-right: 20px;
+  }
+}
+
+
+/* GUTTER-RIGHT-COL-1225-B：Chrome 里浮动旁的块不会因 margin-right 让宽，
+   改用显式宽度：容器 75%（= 左 3 列）+ 原 15px 余量 - 20px 间距，正好在右栏前留 20px */
+@media (min-width: 901px) {
+  body.home .home-news > .news-head,
+  body.home .ed-lead {
+    width: calc(75% - 5px);
+    margin-right: 0;
+  }
+}
