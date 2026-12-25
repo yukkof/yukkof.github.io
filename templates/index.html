@@ -67,7 +67,14 @@
     <!-- 左边：新闻（Engadget 式：头条大图 + 4 条副稿 + 最新报道满宽 4 列）；aside 放在前面是为了桌面端 float 让卡片绕过右栏 -->
     <section class="news home-news" id="news">
       <div class="news-head">
-        <h2 class="sec-title" data-i18n="newsTitle">科技新鲜事</h2>
+        <div class="news-head-main">
+          <h2 class="sec-title" data-i18n="newsTitle">科技新鲜事</h2>
+          <button class="tts-all" id="tts-all" type="button" aria-label="朗读新闻" title="朗读新闻">
+            <svg class="spk-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.2 6a8.3 8.3 0 0 1 0 12"/></svg>
+            <svg class="spk-p" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+            <span data-i18n="ttsPlayAll">朗读新闻</span>
+          </button>
+        </div>
         <div class="chips" id="news-chips" role="group">{{NEWS_CHIPS}}</div>
       </div>
       {{NEWS_PANELS}}

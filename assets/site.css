@@ -5349,3 +5349,356 @@ body.home .ncard-lead .ntag { font-size: 12.5px; }
     margin-right: 0;
   }
 }
+
+
+/* ============================================================
+   TTS-1225：首页新闻朗读（Web Speech API，免费）
+   · 标题旁「朗读新闻」总按钮（.tts-all）
+   · 每张卡片左下角单独朗读按钮（.nspk）
+   · 底部固定播放条（.tts-bar）：上一条 / 暂停继续 / 下一条 / 停止 + 进度条
+   ============================================================ */
+.news-head-main {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.tts-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.tts-all:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.tts-all.is-on {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.tts-all svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.tts-all .spk-p,
+.nspk .spk-p {
+  display: none;
+}
+
+.tts-all.is-playing .spk-i {
+  display: none;
+}
+
+.tts-all.is-playing .spk-p {
+  display: block;
+}
+
+/* 卡片左下角单独朗读按钮 */
+.nspk {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(10, 9, 12, 0.72);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.92;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background 0.16s var(--ease), opacity 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.nspk:hover,
+.nspk:focus-visible {
+  background: rgba(10, 9, 12, 0.94);
+  opacity: 1;
+  outline: none;
+}
+
+.nspk:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(10, 9, 12, 0.8);
+}
+
+.nspk svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.nspk.is-playing {
+  background: #fff;
+  color: #111;
+  opacity: 1;
+}
+
+.nspk.is-playing .spk-i {
+  display: none;
+}
+
+.nspk.is-playing .spk-p {
+  display: block;
+}
+
+.ncard.is-reading .nthumb {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* 底部播放条 */
+.tts-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 115;
+  width: min(680px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 10px 14px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow-lg);
+  font-family: inherit;
+}
+
+.tts-bar[hidden] {
+  display: none !important;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .tts-bar {
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+  }
+}
+
+.tts-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tts-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background 0.15s var(--ease), opacity 0.15s var(--ease);
+}
+
+.tts-btn:hover {
+  background: var(--surface-2);
+}
+
+.tts-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: transparent;
+}
+
+.tts-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.tts-btn.tts-main {
+  width: 38px;
+  height: 38px;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.tts-btn.tts-main:hover {
+  background: var(--fg);
+  opacity: 0.86;
+}
+
+.tts-btn.tts-main .ic-pause {
+  display: none;
+}
+
+.tts-bar.is-playing .tts-btn.tts-main .ic-play {
+  display: none;
+}
+
+.tts-bar.is-playing .tts-btn.tts-main .ic-pause {
+  display: block;
+}
+
+.tts-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 2px;
+}
+
+.tts-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tts-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--fg-3);
+}
+
+.tts-sep {
+  opacity: 0.6;
+}
+
+.tts-btn.tts-close {
+  width: 30px;
+  height: 30px;
+  color: var(--fg-3);
+}
+
+.tts-btn.tts-close:hover {
+  color: var(--fg);
+}
+
+.tts-btn.tts-close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tts-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  direction: ltr;
+}
+
+.tts-progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    var(--fg) 0,
+    var(--fg) var(--p, 0%),
+    var(--border-strong) var(--p, 0%),
+    var(--border-strong) 100%
+  );
+}
+
+.tts-progress::-moz-range-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border-strong);
+}
+
+.tts-progress::-moz-range-progress {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--fg);
+}
+
+.tts-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.tts-progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.tts-progress:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+body.home.tts-open {
+  padding-bottom: 88px;
+}
+
+@media (max-width: 600px) {
+  .tts-all {
+    height: 26px;
+    padding: 0 9px;
+  }
+  .tts-all span {
+    display: none;
+  }
+  .nspk {
+    width: 30px;
+    height: 30px;
+  }
+  .tts-bar {
+    bottom: 10px;
+    padding: 8px 10px 7px;
+    border-radius: 12px;
+  }
+  .tts-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .tts-btn.tts-main {
+    width: 36px;
+    height: 36px;
+  }
+  .tts-title {
+    font-size: 12.5px;
+  }
+  body.home.tts-open {
+    padding-bottom: 96px;
+  }
+}

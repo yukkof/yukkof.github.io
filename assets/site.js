@@ -64,6 +64,8 @@
       navNews: "科技新闻", navApps: "我的软件", navOne: "一件清单", navPricing: "定价",
       contact: "联系", terms: "服务条款", privacy: "隐私政策", sources: "新闻来源",
       newsTitle: "科技新鲜事", latest: "最新报道", all: "全部", more: "展开更多",
+      ttsPlayAll: "朗读新闻", ttsListen: "朗读这条新闻", ttsPause: "暂停", ttsPlay: "继续",
+      ttsPrev: "上一条", ttsNext: "下一条", ttsStop: "停止朗读", ttsReading: "朗读中", ttsPaused: "已暂停",
       empty: "这个版本暂时没抓到新闻，稍后再来看看。",
       note: "新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {email}，会马上处理。",
       sourcesLink: "查看全部 {m} 家来源与版权说明 →",
@@ -717,6 +719,54 @@
         "topicCulture": "文化",
         "topicSociety": "社會"
   };
+  /* TTS-1225：朗读按钮 / 播放器文案（各语种）；zh / zh-hans 已写在上面字典里 */
+  var TTS_I18N = {
+    "zh-hant": {
+      ttsPlayAll: "朗讀新聞", ttsListen: "朗讀這條新聞", ttsPause: "暫停", ttsPlay: "繼續",
+      ttsPrev: "上一條", ttsNext: "下一條", ttsStop: "停止朗讀", ttsReading: "朗讀中", ttsPaused: "已暫停"
+    },
+    en: {
+      ttsPlayAll: "Listen to news", ttsListen: "Listen to this story", ttsPause: "Pause", ttsPlay: "Resume",
+      ttsPrev: "Previous", ttsNext: "Next", ttsStop: "Stop reading", ttsReading: "Reading", ttsPaused: "Paused"
+    },
+    ja: {
+      ttsPlayAll: "ニュースを読み上げ", ttsListen: "この記事を読み上げ", ttsPause: "一時停止", ttsPlay: "再開",
+      ttsPrev: "前の記事", ttsNext: "次の記事", ttsStop: "停止", ttsReading: "読み上げ中", ttsPaused: "一時停止中"
+    },
+    ko: {
+      ttsPlayAll: "뉴스 듣기", ttsListen: "이 기사 듣기", ttsPause: "일시정지", ttsPlay: "계속",
+      ttsPrev: "이전 기사", ttsNext: "다음 기사", ttsStop: "정지", ttsReading: "읽는 중", ttsPaused: "일시정지됨"
+    },
+    es: {
+      ttsPlayAll: "Escuchar noticias", ttsListen: "Escuchar esta noticia", ttsPause: "Pausar", ttsPlay: "Reanudar",
+      ttsPrev: "Anterior", ttsNext: "Siguiente", ttsStop: "Detener", ttsReading: "Leyendo", ttsPaused: "En pausa"
+    },
+    fr: {
+      ttsPlayAll: "Écouter les actus", ttsListen: "Écouter cet article", ttsPause: "Pause", ttsPlay: "Reprendre",
+      ttsPrev: "Précédent", ttsNext: "Suivant", ttsStop: "Arrêter", ttsReading: "Lecture", ttsPaused: "En pause"
+    },
+    de: {
+      ttsPlayAll: "News vorlesen", ttsListen: "Artikel vorlesen", ttsPause: "Pause", ttsPlay: "Weiter",
+      ttsPrev: "Zurück", ttsNext: "Weiter", ttsStop: "Stopp", ttsReading: "Liest vor", ttsPaused: "Pausiert"
+    },
+    pt: {
+      ttsPlayAll: "Ouvir notícias", ttsListen: "Ouvir esta notícia", ttsPause: "Pausar", ttsPlay: "Continuar",
+      ttsPrev: "Anterior", ttsNext: "Próxima", ttsStop: "Parar", ttsReading: "Lendo", ttsPaused: "Pausado"
+    },
+    ru: {
+      ttsPlayAll: "Слушать новости", ttsListen: "Слушать эту новость", ttsPause: "Пауза", ttsPlay: "Продолжить",
+      ttsPrev: "Предыдущая", ttsNext: "Следующая", ttsStop: "Остановить", ttsReading: "Чтение", ttsPaused: "Пауза"
+    },
+    ar: {
+      ttsPlayAll: "استمع إلى الأخبار", ttsListen: "استمع إلى هذا الخبر", ttsPause: "إيقاف مؤقت", ttsPlay: "متابعة",
+      ttsPrev: "السابق", ttsNext: "التالي", ttsStop: "إيقاف", ttsReading: "جارٍ القراءة", ttsPaused: "متوقف مؤقتًا"
+    }
+  };
+  Object.keys(TTS_I18N).forEach(function (c) {
+    if (!I18N[c]) return;
+    Object.keys(TTS_I18N[c]).forEach(function (k) { I18N[c][k] = TTS_I18N[c][k]; });
+  });
+
   window.__I18N = I18N;
 
   function pickLang() {
@@ -1097,6 +1147,7 @@
   function setEdition(ed) {
     if (!panelOf(ed)) ed = panels[0].getAttribute("data-ed");
     if (!state[ed]) return;
+    if (ed !== active && window.__ttsStop) window.__ttsStop();
     if (ed !== active) {
       /* 换版本时回到「全部领域 + 全部来源 + 第一页」 */
       state[ed].topic = "all";
@@ -1137,6 +1188,7 @@
     c.addEventListener("click", function () {
       var ed = active;
       if (!state[ed]) return;
+      if (window.__ttsStop) window.__ttsStop();
       state[ed].topic = c.getAttribute("data-topic-filter") || "all";
       state[ed].src = "all";
       state[ed].shown = PAGE;
@@ -1149,6 +1201,7 @@
     c.addEventListener("click", function () {
       var ed = active;
       if (!state[ed]) return;
+      if (window.__ttsStop) window.__ttsStop();
       state[ed].src = c.getAttribute("data-source") || "all";
       state[ed].shown = PAGE;
       syncChips(ed);
@@ -1166,6 +1219,27 @@
       });
     }
   });
+
+  /* TTS-1225：给朗读模块用 —— 当前版本 / 当前筛选下的卡片顺序（含「展开更多」里还没显示的） */
+  window.__ttsList = function () {
+    var panel = panelOf(active);
+    var st = state[active];
+    if (!panel || !st) return [];
+    return Array.prototype.slice.call(panel.querySelectorAll(".ncard"))
+      .filter(function (c) { return hitCard(c, st); });
+  };
+  window.__ttsEnsure = function (card) {
+    var panel = panelOf(active);
+    var st = state[active];
+    if (!panel || !st || !card) return;
+    var grid = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
+    var gi = grid.indexOf(card);
+    if (gi >= 0 && gi >= st.shown) {
+      st.shown = gi + 1;
+      apply(active);
+    }
+  };
+  window.__ttsEdition = function () { return active; };
 
   window.__newsSetEdition = function (ed) {
     setEdition(ed);
@@ -2400,4 +2474,516 @@
         headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: body }).catch(function () {});
     }
   } catch (e) {}
+})();
+
+/* ============================================================
+   TTS-1225：首页新闻朗读（浏览器自带 Web Speech API，完全免费，不联网服务、不花一分钱）
+   · 每张卡片左下角一个单独朗读按钮（`.nspk`）：只读这一条，读完自动停
+   · 新闻标题旁「朗读新闻」总按钮（#tts-all）：按当前版本 / 当前领域筛选，把卡片一条条读下去
+   · 底部播放条：上一条 / 暂停继续 / 下一条 / 停止 + 当前第几条 + 进度条（拖动按句跳转）
+   · 语音用系统 / 浏览器自带的语音（Windows 中文环境一般有 Microsoft Huihui / Xiaoxiao 等），
+     离线也可用；找不到对应语种语音就用默认语音。
+   ============================================================ */
+(function () {
+  var sec = document.getElementById("news");
+  var synth = window.speechSynthesis;
+  var Utter = window.SpeechSynthesisUtterance;
+  var allBtn = document.getElementById("tts-all");
+  if (!sec || !document.body.classList.contains("home")) return;
+  if (!synth || !Utter || !allBtn) {
+    if (allBtn) allBtn.hidden = true;
+    Array.prototype.forEach.call(sec.querySelectorAll(".nspk"), function (b) { b.hidden = true; });
+    return;
+  }
+
+  var SPEECH_LANG = {
+    "zh-hans": "zh-CN", "zh-hant": "zh-TW", "zh": "zh-CN",
+    en: "en-US", ja: "ja-JP", ko: "ko-KR", es: "es-ES", fr: "fr-FR",
+    de: "de-DE", pt: "pt-BR", ru: "ru-RU", ar: "ar-SA"
+  };
+  var SVG_PREV = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="6" width="2.4" height="12" rx="1"/><path d="M19 6.8v10.4L9.5 12z"/></svg>';
+  var SVG_NEXT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.6" y="6" width="2.4" height="12" rx="1"/><path d="M5 6.8v10.4L14.5 12z"/></svg>';
+  var SVG_PLAY = '<svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  var SVG_PAUSE = '<svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
+  var SVG_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function dict() { return window.__i18n || (window.__I18N && window.__I18N["zh-hans"]) || {}; }
+  function t(key, fallback) {
+    var d = dict();
+    return d[key] || (window.__I18N && window.__I18N["zh-hans"] && window.__I18N["zh-hans"][key]) || fallback || key;
+  }
+
+  /* ---------- 语音列表 ---------- */
+  var voices = [];
+  function loadVoices() {
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  loadVoices();
+  if (synth.addEventListener) synth.addEventListener("voiceschanged", loadVoices);
+  else synth.onvoiceschanged = loadVoices;
+
+  function pickVoice(bcp) {
+    if (!voices.length) loadVoices();
+    var want = (bcp || "zh-CN").toLowerCase(), base = want.split("-")[0];
+    var exact = null, localSame = null, anySame = null;
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i], vl = String(v.lang || "").replace("_", "-").toLowerCase();
+      if (vl === want) {
+        if (v.localService) return v;
+        if (!exact) exact = v;
+      } else if (vl.split("-")[0] === base) {
+        if (v.localService && !localSame) localSame = v;
+        if (!anySame) anySame = v;
+      }
+    }
+    return exact || localSame || anySame || null;
+  }
+
+  /* ---------- 取卡片的朗读文本 ---------- */
+  function cardEd(card) {
+    var ed = card.closest ? card.closest(".ed") : null;
+    var k = ed ? ed.getAttribute("data-ed") : "";
+    if (!k && window.__ttsEdition) k = window.__ttsEdition();
+    return k || "zh-hans";
+  }
+  function cardBcp(card) { return SPEECH_LANG[cardEd(card)] || "zh-CN"; }
+  function cardTitle(card) {
+    var el = card.querySelector(".ntitle");
+    return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
+  }
+  function cardText(card) {
+    var title = cardTitle(card);
+    var exc = String(card.getAttribute("data-exc") || "").replace(/\s+/g, " ").trim();
+    if (!title && !exc) return "";
+    var bcp = cardBcp(card);
+    var cjk = /^(zh|ja)/.test(bcp);
+    if (!exc || exc === title || (title && title.indexOf(exc) >= 0)) return title;
+    return title + (cjk ? "。" : ". ") + exc;
+  }
+  function splitSentences(text, bcp) {
+    var cjk = /^(zh|ja)/.test(bcp || "");
+    var out = [], buf = "";
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      buf += ch;
+      var end = false;
+      if (cjk) {
+        end = "。！？!?…؟\n".indexOf(ch) >= 0;
+        if (!end && ch === "." && (i + 1 >= text.length || /\s/.test(text.charAt(i + 1)))) end = true;
+      } else {
+        end = ".!?…؟\n".indexOf(ch) >= 0;
+        if (end && ch === "." && i + 1 < text.length && !/\s/.test(text.charAt(i + 1))) end = false;
+      }
+      if (end) {
+        while (i + 1 < text.length && /["”’」』）)\]】]/.test(text.charAt(i + 1))) {
+          i++;
+          buf += text.charAt(i);
+        }
+        if (buf.trim()) out.push(buf.trim());
+        buf = "";
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    if (!out.length && text.trim()) out.push(text.trim());
+    return out;
+  }
+  function buildStory(card) {
+    var bcp = cardBcp(card);
+    var text = cardText(card);
+    var chunks = splitSentences(text, bcp);
+    var cum = [], acc = 0;
+    for (var i = 0; i < chunks.length; i++) {
+      cum.push(acc);
+      acc += chunks[i].length;
+    }
+    return {
+      card: card, bcp: bcp, title: cardTitle(card), text: text,
+      chunks: chunks, cum: cum, total: Math.max(1, acc)
+    };
+  }
+
+  /* ---------- 状态 ---------- */
+  var active = null;       /* { playlist, index, mode:"all"|"one", card, bcp, title, chunks, cum, total, chunkIndex } */
+  var token = 0;
+  var utter = null;
+  var playing = false;
+  var paused = false;
+  var dragging = false;
+  var barEl = null;
+  var els = {};
+
+  function ensureBar() {
+    if (barEl) return;
+    barEl = document.createElement("div");
+    barEl.className = "tts-bar";
+    barEl.id = "tts-bar";
+    barEl.hidden = true;
+    barEl.setAttribute("role", "region");
+    barEl.setAttribute("aria-label", t("ttsPlayAll", "朗读新闻"));
+    barEl.innerHTML =
+      '<div class="tts-row">' +
+        '<button class="tts-btn" type="button" data-act="prev">' + SVG_PREV + '</button>' +
+        '<button class="tts-btn tts-main" type="button" data-act="toggle">' + SVG_PLAY + SVG_PAUSE + '</button>' +
+        '<button class="tts-btn" type="button" data-act="next">' + SVG_NEXT + '</button>' +
+        '<div class="tts-info"><div class="tts-title"></div><div class="tts-sub">' +
+          '<span class="tts-count"></span><span class="tts-sep" aria-hidden="true">·</span><span class="tts-status"></span>' +
+        '</div></div>' +
+        '<button class="tts-btn tts-close" type="button" data-act="stop">' + SVG_X + '</button>' +
+      '</div>' +
+      '<input class="tts-progress" type="range" min="0" max="1000" step="1" value="0">';
+    document.body.appendChild(barEl);
+    els.title = barEl.querySelector(".tts-title");
+    els.count = barEl.querySelector(".tts-count");
+    els.status = barEl.querySelector(".tts-status");
+    els.prog = barEl.querySelector(".tts-progress");
+    els.prev = barEl.querySelector('[data-act="prev"]');
+    els.next = barEl.querySelector('[data-act="next"]');
+    els.toggle = barEl.querySelector('[data-act="toggle"]');
+    els.stop = barEl.querySelector('[data-act="stop"]');
+    els.stop.setAttribute("aria-label", t("ttsStop", "停止朗读"));
+    els.stop.setAttribute("title", t("ttsStop", "停止朗读"));
+
+    barEl.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
+      if (!b) return;
+      var act = b.getAttribute("data-act");
+      if (act === "toggle") togglePause();
+      else if (act === "prev") prevStory();
+      else if (act === "next") nextStory();
+      else if (act === "stop") stopPlayback();
+    });
+    els.prog.addEventListener("input", function () {
+      dragging = true;
+      var v = parseInt(this.value, 10) || 0;
+      this.style.setProperty("--p", (v / 10).toFixed(1) + "%");
+    });
+    els.prog.addEventListener("change", function () {
+      var v = parseInt(this.value, 10) || 0;
+      dragging = false;
+      seekTo(v / 1000);
+    });
+  }
+
+  function setProgress(frac) {
+    if (!els.prog) return;
+    frac = Math.max(0, Math.min(1, isFinite(frac) ? frac : 0));
+    if (!dragging) {
+      els.prog.value = String(Math.round(frac * 1000));
+      els.prog.style.setProperty("--p", (frac * 100).toFixed(1) + "%");
+    }
+    els.prog.setAttribute("aria-valuetext", Math.round(frac * 100) + "%");
+  }
+
+  function cancelCurrent() {
+    token++;
+    if (utter) {
+      utter.onend = null;
+      utter.onboundary = null;
+      utter.onerror = null;
+      utter = null;
+    }
+    try { synth.cancel(); } catch (e) {}
+    playing = false;
+  }
+
+  function cardSpeaker(card) {
+    return card ? card.querySelector(".nspk") : null;
+  }
+
+  function updateUi() {
+    if (!barEl) return;
+    var on = !!active;
+    var isPlaying = !!(on && playing && !paused);
+    if (on) {
+      if (els.title) els.title.textContent = active.title || "";
+      if (els.count) els.count.textContent = (active.index + 1) + " / " + active.playlist.length;
+      if (els.status) els.status.textContent = paused ? t("ttsPaused", "已暂停") : t("ttsReading", "朗读中");
+      barEl.classList.toggle("is-playing", isPlaying);
+      if (els.toggle) {
+        var tl = paused ? t("ttsPlay", "继续") : t("ttsPause", "暂停");
+        els.toggle.setAttribute("aria-label", tl);
+        els.toggle.setAttribute("title", tl);
+      }
+      if (els.prev) {
+        els.prev.disabled = active.index <= 0;
+        var pl = t("ttsPrev", "上一条");
+        els.prev.setAttribute("aria-label", pl);
+        els.prev.setAttribute("title", pl);
+      }
+      if (els.next) {
+        els.next.disabled = active.index >= active.playlist.length - 1;
+        var nl = t("ttsNext", "下一条");
+        els.next.setAttribute("aria-label", nl);
+        els.next.setAttribute("title", nl);
+      }
+    }
+    /* 单条按钮状态 */
+    Array.prototype.forEach.call(sec.querySelectorAll(".nspk"), function (b) {
+      var card = b.closest ? b.closest(".ncard") : null;
+      var cur = !!(active && active.card === card);
+      b.classList.toggle("is-playing", cur && isPlaying);
+      b.setAttribute("aria-pressed", String(cur && !paused));
+    });
+    /* 总按钮状态 */
+    var allOn = !!(active && active.mode === "all" && playing && !paused);
+    allBtn.classList.toggle("is-on", !!active && active.mode === "all");
+    allBtn.classList.toggle("is-playing", allOn);
+    allBtn.setAttribute("aria-pressed", String(allOn));
+  }
+  function markReading(card) {
+    Array.prototype.forEach.call(sec.querySelectorAll(".ncard.is-reading"), function (c) {
+      if (c !== card) c.classList.remove("is-reading");
+    });
+    if (card) card.classList.add("is-reading");
+  }
+
+  function showBar() {
+    ensureBar();
+    barEl.hidden = false;
+    document.body.classList.add("tts-open");
+    barEl.setAttribute("aria-label", t("ttsPlayAll", "朗读新闻"));
+    var sl = t("ttsStop", "停止朗读");
+    if (els.stop) { els.stop.setAttribute("aria-label", sl); els.stop.setAttribute("title", sl); }
+  }
+
+  function speakChunk(delay) {
+    if (!active) return;
+    if (active.chunkIndex >= active.chunks.length) {
+      nextStory();
+      return;
+    }
+    var myToken = token;
+    var chunk = active.chunks[active.chunkIndex];
+    var u = new Utter(chunk);
+    u.lang = active.bcp;
+    var v = pickVoice(active.bcp);
+    if (v) u.voice = v;
+    u.rate = 1;
+    u.pitch = 1;
+    u.volume = 1;
+    setProgress(active.cum[active.chunkIndex] / active.total);
+    u.onboundary = function (e) {
+      if (myToken !== token || !active) return;
+      if (typeof e.charIndex === "number" && e.charIndex >= 0) {
+        var frac = (active.cum[active.chunkIndex] + Math.min(e.charIndex, chunk.length)) / active.total;
+        setProgress(frac);
+      }
+    };
+    u.onend = function () {
+      if (myToken !== token || !active) return;
+      utter = null;
+      active.chunkIndex++;
+      if (active.chunkIndex >= active.chunks.length) {
+        setProgress(1);
+        playing = false;
+        nextStory();
+      } else {
+        setProgress(active.cum[active.chunkIndex] / active.total);
+        speakChunk(0);
+      }
+    };
+    u.onerror = function (e) {
+      if (myToken !== token) return;
+      var err = e && e.error ? e.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      stopPlayback();
+    };
+    utter = u;
+    playing = true;
+    paused = false;
+    updateUi();
+    var go = function () {
+      if (myToken !== token) return;
+      try { synth.speak(u); } catch (e) { stopPlayback(); }
+    };
+    if (delay) setTimeout(go, delay);
+    else go();
+  }
+
+  function loadStory(idx, startChunk, delay) {
+    if (!active) return;
+    if (idx < 0 || idx >= active.playlist.length) {
+      stopPlayback();
+      return;
+    }
+    active.index = idx;
+    var card = active.playlist[idx];
+    if (window.__ttsEnsure) window.__ttsEnsure(card);
+    var st = buildStory(card);
+    if (!st.chunks.length) {
+      if (idx + 1 < active.playlist.length) {
+        active.index = idx + 1;
+        loadStory(idx + 1, 0, 0);
+      } else {
+        stopPlayback();
+      }
+      return;
+    }
+    active.card = card;
+    active.bcp = st.bcp;
+    active.title = st.title;
+    active.chunks = st.chunks;
+    active.cum = st.cum;
+    active.total = st.total;
+    active.chunkIndex = Math.max(0, Math.min(startChunk || 0, st.chunks.length - 1));
+    markReading(card);
+    showBar();
+    setProgress(active.cum[active.chunkIndex] / active.total);
+    try {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (e) {
+      try { card.scrollIntoView(); } catch (e2) {}
+    }
+    speakChunk(delay || 0);
+  }
+
+  function startPlaylist(cards, startIdx, mode) {
+    var list = (cards || []).filter(function (c) {
+      return c && (cardTitle(c) || String(c.getAttribute("data-exc") || "").trim());
+    });
+    if (!list.length) return;
+    cancelCurrent();
+    paused = false;
+    active = {
+      playlist: list,
+      index: Math.max(0, Math.min(startIdx || 0, list.length - 1)),
+      mode: mode || "all",
+      card: null, bcp: "zh-CN", title: "", chunks: [], cum: [], total: 1, chunkIndex: 0
+    };
+    /* 给 Chrome 一点时间处理 cancel，再开口（否则偶尔第一句不出声） */
+    loadStory(active.index, 0, 60);
+  }
+
+  function nextStory() {
+    if (!active) return;
+    if (active.index + 1 < active.playlist.length) {
+      cancelCurrent();
+      paused = false;
+      loadStory(active.index + 1, 0, 40);
+    } else {
+      stopPlayback();
+    }
+  }
+
+  function prevStory() {
+    if (!active) return;
+    cancelCurrent();
+    paused = false;
+    if (active.index > 0) loadStory(active.index - 1, 0, 40);
+    else loadStory(0, 0, 40);
+  }
+
+  function seekTo(frac) {
+    if (!active) return;
+    frac = Math.max(0, Math.min(1, frac || 0));
+    var pos = frac * active.total;
+    var idx = 0;
+    for (var i = 0; i < active.cum.length; i++) {
+      if (active.cum[i] <= pos) idx = i;
+      else break;
+    }
+    var wasPaused = paused;
+    cancelCurrent();
+    active.chunkIndex = idx;
+    setProgress(active.cum[idx] / active.total);
+    if (wasPaused) {
+      paused = true;
+      playing = false;
+      updateUi();
+    } else {
+      paused = false;
+      speakChunk(40);
+    }
+  }
+
+  function togglePause() {
+    if (!active) return;
+    if (paused) {
+      paused = false;
+      speakChunk(60);
+    } else {
+      cancelCurrent();
+      paused = true;
+      playing = false;
+      updateUi();
+    }
+  }
+
+  function stopPlayback() {
+    cancelCurrent();
+    active = null;
+    paused = false;
+    playing = false;
+    Array.prototype.forEach.call(sec.querySelectorAll(".ncard.is-reading"), function (c) {
+      c.classList.remove("is-reading");
+    });
+    if (barEl) {
+      barEl.hidden = true;
+      barEl.classList.remove("is-playing");
+    }
+    document.body.classList.remove("tts-open");
+    if (els.prog) {
+      els.prog.value = "0";
+      els.prog.style.setProperty("--p", "0%");
+    }
+    updateUi();
+  }
+  window.__ttsStop = stopPlayback;
+
+  function refreshLabels() {
+    var al = t("ttsPlayAll", "朗读新闻");
+    allBtn.setAttribute("aria-label", al);
+    allBtn.setAttribute("title", al);
+    var ll = t("ttsListen", "朗读这条新闻");
+    Array.prototype.forEach.call(sec.querySelectorAll(".nspk"), function (b) {
+      b.setAttribute("aria-label", ll);
+      b.setAttribute("title", ll);
+    });
+    if (barEl) {
+      barEl.setAttribute("aria-label", al);
+      var sl = t("ttsStop", "停止朗读");
+      if (els.stop) { els.stop.setAttribute("aria-label", sl); els.stop.setAttribute("title", sl); }
+      updateUi();
+    }
+  }
+
+  /* 总按钮：按当前筛选 / 版本把卡片一条条读下去；再点一次暂停 / 继续 */
+  allBtn.addEventListener("click", function () {
+    if (active && active.mode === "all") {
+      togglePause();
+      return;
+    }
+    var list = window.__ttsList ? window.__ttsList() : [];
+    startPlaylist(list, 0, "all");
+  });
+
+  /* 单条按钮（事件委托，卡片都是链接，必须拦住默认跳转） */
+  function onSpeakActivate(e) {
+    var b = e.target && e.target.closest ? e.target.closest(".nspk") : null;
+    if (!b) return;
+    if (e.type === "keydown" && !(e.key === "Enter" || e.key === " " || e.key === "Spacebar")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var card = b.closest ? b.closest(".ncard") : null;
+    if (!card) return;
+    if (active && active.mode === "one" && active.card === card) {
+      togglePause();
+      return;
+    }
+    startPlaylist([card], 0, "one");
+  }
+  sec.addEventListener("click", onSpeakActivate, true);
+  sec.addEventListener("keydown", onSpeakActivate, true);
+
+  /* 语言切换时刷新按钮文案 */
+  var prevAfter = window.__afterLang;
+  window.__afterLang = function (code) {
+    if (prevAfter) prevAfter(code);
+    refreshLabels();
+  };
+  refreshLabels();
+
+  window.addEventListener("beforeunload", function () {
+    try { synth.cancel(); } catch (e) {}
+  });
 })();

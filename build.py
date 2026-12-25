@@ -9,6 +9,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import urllib.parse
@@ -583,10 +584,23 @@ def news_card_html(it, src_by_id, variant="grid"):
     ttl_attr = ""
     if it.get("video"):
         thumb += '<span class="nvid" aria-hidden="true">▶</span>'
+    # TTS-1225：每条卡片左下角一个「朗读这条」按钮（Web Speech API，浏览器自带、免费）；
+    # 点按钮不会打开文章链接（由 site.js 拦截冒泡）；朗读文本 = 标题 + 短摘要（data-exc）。
+    thumb += (
+        '<span class="nspk" role="button" tabindex="0" aria-label="朗读这条新闻" title="朗读这条新闻">'
+        '<svg class="spk-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z" fill="currentColor" stroke="none"/>'
+        '<path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.2 6a8.3 8.3 0 0 1 0 12"/></svg>'
+        '<svg class="spk-p" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+        '<rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>'
+        "</span>"
+    )
+    speak_exc = re.sub(r"\s+", " ", (it.get("excerpt") or it.get("summary") or "")).strip()[:160]
     # DIRECT-ORIGINAL-1225：点卡片直接在新标签页打开原媒体文章，不再绕站内详情页中转
     orig = (it.get("url") or "").strip()
     return (
-        '<a class="ncard ncard-%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s" data-topic="%s">'
+        '<a class="ncard ncard-%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s" data-topic="%s" data-exc="%s">'
         '<figure class="nthumb" style="--tint:%s">%s</figure>'
         '<div class="nbody">'
         '<h3 class="ntitle"%s>%s</h3>%s'
@@ -598,6 +612,7 @@ def news_card_html(it, src_by_id, variant="grid"):
         esc(orig),
         esc(it.get("source", "")),
         esc(src.get("topic") or "tech"),
+        esc(speak_exc),
         esc(tint),
         thumb,
         ttl_attr,

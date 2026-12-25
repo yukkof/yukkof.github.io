@@ -565,3 +565,30 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
       4) 依赖与自动更新工作流不受影响（本来也不依赖翻译模块）。
   · 结果：简体中文 / 繁體中文只看中文新闻（含台港，按所选版本转字），English / 日本語 / 한국어 /
     Español / Français / Deutsch / Português / Русский / العربية 各看各语种原文；不再有任何机翻卡片。
+
+二十八、首页新闻朗读（TTS，免费、浏览器自带语音）（TTS-1225）
+  · 功能：
+      1) 每张新闻卡片缩略图左下角一个圆形「朗读这条」按钮：只读这一条（标题 + 短摘要），读完自动停；
+      2) 新闻标题旁一个「朗读新闻」总按钮：按当前版本（简体 / 繁體 / English …）和当前领域筛选，
+         把列表里的卡片从头一条条读下去；读完一条自动滚到并读下一条，读到「展开更多」里没收起的卡片
+         也会自动展开再读；
+      3) 底部固定播放条：上一条 / 暂停·继续 / 下一条 / 停止，显示「第几条 / 共几条」与当前标题，
+         下面有进度条，拖动可按句跳到想听的位置；
+      4) 朗读中的卡片缩略图有描边高亮，左下的按钮变成暂停图标。
+  · 完全免费：用浏览器内置的 Web Speech API（window.speechSynthesis），不调用任何付费接口、
+    不联网翻译、不占服务器；语音来自电脑 / 手机系统自带或浏览器自带（Windows 一般自带
+    Microsoft Huihui / Xiaoxiao 等中文语音，Edge 还有更自然的在线语音；离线也能读）。
+    浏览器没有可用语音时按钮仍能点，只是没声音；若浏览器完全不支持该 API，按钮会自动隐藏。
+  · 实现位置：
+      - build.py 的 news_card_html：卡片加 data-exc（标题 + 最长 160 字摘要，给朗读用）和
+        `.nspk` 按钮（内含喇叭 / 暂停两个 SVG 图标）；
+      - templates/index.html：新闻标题旁 #tts-all 总按钮；
+      - assets/site.js：① I18N 里加 tts 文案（zh / zh-hant / en / ja / ko / es / fr / de / pt / ru / ar）；
+        ② 新闻筛选模块暴露 window.__ttsList（当前筛选下的卡片顺序）/ __ttsEnsure（把还在分页里的卡片展开）
+        / __ttsStop（切版本、换领域时自动停读）；
+        ③ 文件末尾 TTS 模块：读标题 + 摘要 → 按句切分 → 逐句 speechSynthesis.speak，
+        onboundary 更新进度条，onend 自动下一句 / 下一条；语言按版本映射
+        （zh-CN / zh-TW / en-US / ja-JP / ko-KR / es-ES / fr-FR / de-DE / pt-BR / ru-RU / ar-SA），
+        优先选本地语音（localService）；拖动进度条按句定位；
+      - assets/site.css：末尾 TTS-1225 样式块（.tts-all / .nspk / .tts-bar / .ncard.is-reading 等，含手机适配）。
+  · 注意：卡片本身仍是链接，点朗读按钮已拦截冒泡和默认跳转（不会误开原文）；点卡片其他位置照常直达原文。
