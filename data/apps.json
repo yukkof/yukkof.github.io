@@ -55,16 +55,20 @@
       ],
       "download": {
         "type": "store",
-        "note": "三个平台各自买断，互不通用。没有订阅，也没有内购。",
-        "noteEn": "One-time purchase per platform. No subscription, no in-app purchases.",
+        "note": "visionOS 在 App Store，Windows 在 Microsoft Store，Android 在 Google Play；三个平台各自买断，互不通用。没有订阅，也没有内购。",
+        "noteEn": "visionOS on the App Store, Windows on the Microsoft Store, Android on Google Play — one-time purchase per platform. No subscription, no in-app purchases.",
         "stores": [
           {
             "name": "App Store",
-            "url": "https://apps.apple.com/cn/app/duskflow/id6816608893"
+            "url": "https://apps.apple.com/cn/app/duskflow/id6816608893?platform=vision"
           },
           {
             "name": "Microsoft Store",
             "url": "https://apps.microsoft.com/detail/9N0TBKBF85KN"
+          },
+          {
+            "name": "Google Play",
+            "url": "https://play.google.com/store/apps/details?id=com.Duskflow.myapp"
           }
         ]
       }
@@ -111,7 +115,7 @@
         "stores": [
           {
             "name": "App Store",
-            "url": "https://apps.apple.com/cn/app/skytela-player/id6818142778"
+            "url": "https://apps.apple.com/cn/app/skytela-player/id6818142778?platform=vision"
           }
         ]
       }
@@ -158,7 +162,7 @@
         "stores": [
           {
             "name": "App Store",
-            "url": "https://apps.apple.com/cn/app/photo3dx/id6818245035"
+            "url": "https://apps.apple.com/cn/app/photo3dx/id6818245035?platform=vision"
           }
         ]
       }
@@ -205,7 +209,7 @@
         "stores": [
           {
             "name": "App Store",
-            "url": "https://apps.apple.com/cn/app/isomiracad/id6818528461"
+            "url": "https://apps.apple.com/cn/app/isomiracad/id6818528461?platform=vision"
           }
         ]
       }
@@ -252,7 +256,7 @@
         "stores": [
           {
             "name": "App Store",
-            "url": "https://apps.apple.com/cn/app/curvora-browser/id6821381781"
+            "url": "https://apps.apple.com/cn/app/curvora-browser/id6821381781?platform=vision"
           }
         ]
       }
@@ -301,7 +305,7 @@
         "stores": [
           {
             "name": "App Store",
-            "url": "https://apps.apple.com/us/app/arcuva-remote-desktop/id6818957152"
+            "url": "https://apps.apple.com/us/app/arcuva-remote-desktop/id6818957152?platform=vision"
           }
         ]
       }
