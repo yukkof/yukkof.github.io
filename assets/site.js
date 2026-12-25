@@ -832,12 +832,8 @@
   var srcChips = Array.prototype.slice.call(sec.querySelectorAll("#news-sources .chip"));
   var chips = topicChips.concat(srcChips);
   var PAGE = 40;
-  var SIDE_NEWS_MAX = 36;
   var state = {};
   var active = "";
-  var sideBox = document.getElementById("side-news");
-  var sideList = document.getElementById("side-news-list");
-  var sideCount = document.getElementById("side-news-count");
 
   panels.forEach(function (p) {
     state[p.getAttribute("data-ed")] = { topic: "all", src: "all", shown: PAGE };
@@ -914,76 +910,6 @@
     return st.src === "all" || c.getAttribute("data-source") === st.src;
   }
 
-  function relText(ts, ed) {
-    if (!ts) return "";
-    var d = T[ed] || T.zh;
-    var diff = Math.max(0, Math.floor(Date.now() / 1000) - ts);
-    if (diff < 60) return d.justNow;
-    if (diff < 3600) return d.min.replace("{n}", Math.floor(diff / 60));
-    if (diff < 86400) return d.hour.replace("{n}", Math.floor(diff / 3600));
-    if (diff < 86400 * 7) return d.day.replace("{n}", Math.floor(diff / 86400));
-    return "";
-  }
-
-  /* 右栏第三块「更多快讯」：把当前版本 / 领域 / 来源的新闻排成紧凑图文列表，填满右栏空白 */
-  function fillSideNews(ed) {
-    if (!sideBox || !sideList) return;
-    var panel = panelOf(ed);
-    var st = state[ed];
-    if (!panel || !st) { sideBox.hidden = true; return; }
-    var cards = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
-    var pick = cards.filter(function (c) { return hitCard(c, st); }).slice(0, SIDE_NEWS_MAX);
-    sideList.innerHTML = "";
-    if (!pick.length) {
-      sideBox.hidden = true;
-      if (sideCount) sideCount.textContent = "";
-      return;
-    }
-    var frag = document.createDocumentFragment();
-    pick.forEach(function (c) {
-      var a = document.createElement("a");
-      a.className = "sn-item";
-      a.setAttribute("href", c.getAttribute("href") || "#");
-      var fig = document.createElement("figure");
-      fig.className = "sn-thumb";
-      var img = c.querySelector(".nthumb img");
-      var src = img ? img.getAttribute("src") : "";
-      if (src) {
-        var im = document.createElement("img");
-        im.loading = "lazy";
-        im.decoding = "async";
-        im.referrerPolicy = "no-referrer";
-        im.alt = "";
-        im.src = src;
-        im.addEventListener("error", function () { fig.style.display = "none"; });
-        fig.appendChild(im);
-      } else {
-        fig.style.display = "none";
-      }
-      var body = document.createElement("div");
-      body.className = "sn-body";
-      var b = document.createElement("b");
-      b.className = "sn-title";
-      var t = c.querySelector(".ntitle");
-      b.textContent = t ? t.textContent : "";
-      var meta = document.createElement("span");
-      meta.className = "sn-meta";
-      var tag = c.querySelector(".ntag");
-      var tm = c.querySelector(".news-time");
-      var ts = tm ? parseInt(tm.getAttribute("data-ts") || "0", 10) : 0;
-      var when = relText(ts, ed) || (tm ? (tm.getAttribute("data-fallback") || tm.textContent || "") : "");
-      meta.textContent = (tag ? tag.textContent + " · " : "") + when;
-      body.appendChild(b);
-      body.appendChild(meta);
-      a.appendChild(fig);
-      a.appendChild(body);
-      frag.appendChild(a);
-    });
-    sideList.appendChild(frag);
-    if (sideCount) sideCount.textContent = String(pick.length);
-    sideBox.hidden = false;
-  }
-
   function apply(ed) {
     var panel = panelOf(ed);
     if (!panel) return;
@@ -1023,7 +949,6 @@
         wrap.hidden = true;
       }
     }
-    fillSideNews(ed);
   }
 
   function syncChips(ed) {

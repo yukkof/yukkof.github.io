@@ -5167,3 +5167,62 @@ body.home .sapp-nm-short { display: none; }
 @media (max-width: 900px) {
   body.home .side-news { display: none !important; }
 }
+
+/* ============================================================
+   NEWS-4COL-FULL-1225（用户澄清版）
+   · 不要右栏「更多快讯」模块；要新闻本身从 3 列改成 4 列，并铺满整页宽度
+   · 右栏（网页版登录 + 我的软件）只在右上占第 4 列的位置；
+     下面「最新报道」4 列横跨整页，第 4 列正好落在软件下面，样式和左边 3 列完全一致
+   ============================================================ */
+@media (min-width: 901px) {
+  body.home .home-main {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  body.home .home-news { display: contents; }
+
+  body.home .home-news > .news-head {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  body.home .home-side {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+    align-self: start;
+    min-width: 0;
+  }
+
+  body.home .ed[hidden] { display: none !important; }
+  body.home .ed:not([hidden]) { display: contents; }
+
+  body.home .ed-lead {
+    grid-column: 1 / 4;
+    grid-row: 2;
+  }
+
+  body.home .ed-latest {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  body.home .ed-grid {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  body.home .ed-more-wrap {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  body.home .news-note {
+    grid-column: 1 / -1;
+  }
+}
