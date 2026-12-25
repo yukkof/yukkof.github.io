@@ -459,13 +459,24 @@ def app_row_html(app):
     slug = app["slug"]
     name = app.get("name", "")
     tagline = app.get("tagline", "")
+    if app.get("direct"):
+        # 网页版：桌面端显示全名（Curvora 网页版），手机端窄条只留短名（Curvora）
+        short = app.get("shortName") or name
+        nm = (
+            '<b class="sapp-nm">'
+            '<span class="sapp-nm-full" data-i18n="app_%s_name">%s</span>'
+            '<span class="sapp-nm-short" data-i18n="app_%s_short">%s</span>'
+            "</b>"
+        ) % (esc(slug), esc(name), esc(slug), esc(short))
+    else:
+        nm = '<b class="sapp-nm" data-i18n="app_%s_name">%s</b>' % (esc(slug), esc(name))
     body = (
         "%s"
         '<span class="sapp-txt">'
-        '<b data-i18n="app_%s_name">%s</b>'
+        '%s'
         '<span class="sapp-tag" data-i18n="app_%s_tag">%s</span>'
         "</span>"
-    ) % (icon_html(app, "sm"), esc(slug), esc(name), esc(slug), esc(tagline))
+    ) % (icon_html(app, "sm"), nm, esc(slug), esc(tagline))
     if app.get("direct") and app.get("href"):
         # data-sso：已登录 yukkof 账号时，site.js 先换一张一次性登录码再带 ?oauth= 跳过去（免再登）
         sso = (' data-sso="%s"' % esc(app["sso"])) if app.get("sso") else ""
@@ -570,7 +581,7 @@ def news_card_html(it, src_by_id, variant="grid"):
         thumb += '<span class="nvid" aria-hidden="true">▶</span>'
     # 卡片点开进站内详情页（news.html?id=…），原文链接在详情页里
     return (
-        '<a class="ncard ncard-%s" href="news.html?id=%s" data-source="%s">'
+        '<a class="ncard ncard-%s" href="news.html?id=%s" data-source="%s" data-topic="%s">'
         '<figure class="nthumb" style="--tint:%s">%s<span class="ntag">%s</span></figure>'
         '<div class="nbody">'
         '<h3 class="ntitle">%s</h3>%s'
@@ -581,6 +592,7 @@ def news_card_html(it, src_by_id, variant="grid"):
         variant,
         esc(news_id(it)),
         esc(it.get("source", "")),
+        esc(src.get("topic") or "tech"),
         esc(tint),
         thumb,
         esc(name),
@@ -636,22 +648,51 @@ def lang_options_html(editions, first_id):
 BRAND_CURSOR_HTML = '<span class="brand-cursor" aria-hidden="true"></span>'
 
 
-def news_chips_html(sources, items):
+TOPIC_I18N = {
+    "tech": "topicTech", "biz": "topicBiz", "science": "topicSci", "auto": "topicAuto",
+    "game": "topicGame", "health": "topicHealth", "sport": "topicSport",
+    "culture": "topicCulture", "society": "topicSociety",
+}
+
+
+def news_chips_html(sources, items, topics=None):
+    """领域筛选（第一行）+ 该领域下的来源筛选（第二行，选了领域才出现）。"""
     present = set(it.get("source") for it in items)
-    chips = [
-        '<button class="chip" type="button" data-source="all" data-ed="all" aria-pressed="true" '
+    topic_set = set((s.get("topic") or "tech") for s in sources if s["id"] in present)
+    tchips = [
+        '<button class="chip chip-topic" type="button" data-topic-filter="all" aria-pressed="true" '
         'data-i18n="all">全部</button>'
+    ]
+    for t in (topics or []):
+        tid = t.get("id")
+        if tid not in topic_set:
+            continue
+        key = TOPIC_I18N.get(tid)
+        label = t.get("label") or tid
+        attrs = ' data-i18n="%s"' % esc(key) if key else ""
+        tchips.append(
+            '<button class="chip chip-topic" type="button" data-topic-filter="%s" aria-pressed="false"%s>%s</button>'
+            % (esc(tid), attrs, esc(label))
+        )
+    schips = [
+        '<button class="chip chip-src chip-src-all" type="button" data-source="all" aria-pressed="true" '
+        'data-i18n="srcAll">全部来源</button>'
     ]
     count = 0
     for s in sources:
         if s["id"] not in present:
             continue
         count += 1
-        chips.append(
-            '<button class="chip" type="button" data-source="%s" data-ed="%s" aria-pressed="false">%s</button>'
-            % (esc(s["id"]), esc(s.get("lang", "zh")), esc(s.get("name", s["id"])))
+        schips.append(
+            '<button class="chip chip-src" type="button" data-source="%s" data-ed="%s" data-topic="%s" aria-pressed="false">%s</button>'
+            % (esc(s["id"]), esc(s.get("lang", "zh")), esc(s.get("topic") or "tech"), esc(s.get("name", s["id"])))
         )
-    return "".join(chips), count
+    html = (
+        '<div class="chips-row chips-topics" id="news-topics" role="group">%s</div>'
+        '<div class="chips-row chips-sources" id="news-sources" role="group" hidden>%s</div>'
+        % ("".join(tchips), "".join(schips))
+    )
+    return html, count
 
 
 def sources_body_html(editions, sources):
@@ -748,8 +789,15 @@ def main():
     year = datetime.now().year
 
     # ---- 科技新闻：只读各家公开 RSS，失败自动退回本地缓存 ----
+    # 新闻领域（领域筛选 chips 用）：从 news_sources.json 的 topics 读
+    news_topics = []
     sources = []
     news_data = {"updatedAt": "", "items": []}
+    try:
+        with open(os.path.join(BASE, "data", "news_sources.json"), "r", encoding="utf-8") as f:
+            news_topics = json.load(f).get("topics") or []
+    except Exception:
+        news_topics = []
     try:
         import news as news_mod
         sources = news_mod.load_sources()
@@ -770,7 +818,7 @@ def main():
     src_by_id = dict((s["id"], s) for s in sources)
     # 没图的不上页面（news.py 已经过滤过一遍，这里再兜一道底）  /* _fix_news_archive */
     news_items = [it for it in (news_data.get("items") or []) if (it.get("image") or "").startswith("http")]
-    news_chips, source_count = news_chips_html(sources, news_items)
+    news_chips, source_count = news_chips_html(sources, news_items, news_topics)
 
     # 分语言版本：每个版本一块面板（头条大卡 + 卡片流），tab 切换
     try:

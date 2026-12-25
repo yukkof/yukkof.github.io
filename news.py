@@ -48,7 +48,7 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
 )
-MAX_ITEMS = 520       # 一共存多少条（硬上限，超出按来源轮流截断）
+MAX_ITEMS = 1000      # 一共存多少条（硬上限，超出按来源轮流截断）
 MAX_AGE_DAYS = 14     # 超过这么多天的旧闻自动清掉
 TITLE_LEN = 96        # 标题最多留多少字
 EXCERPT_LEN = {
@@ -754,7 +754,7 @@ def refresh(verbose=True):
     fresh = []
     failed = set()
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(8, len(sources)))) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(10, len(sources)))) as pool:
         futs = {pool.submit(_fetch_source, s, img_cache): s for s in sources}
         for fut in concurrent.futures.as_completed(futs):
             src = futs[fut]
@@ -869,7 +869,7 @@ def refresh(verbose=True):
     if len(img_cache) > IMG_CACHE_MAX:
         img_cache = dict(list(img_cache.items())[-IMG_CACHE_MAX:])
 
-    # 清理机制 3：整份新闻缓存体积上限（单文件约 0.8KB/条，520 条 ≈ 0.5MB；图片全在外站，不占本机）
+    # 清理机制 3：整份新闻缓存体积上限（单文件约 0.8KB/条，1000 条 ≈ 0.8MB；图片全在外站，不占本机）
     data = {"updatedAt": updated_at, "updatedTs": updated_ts, "items": items, "imgCache": img_cache}
     tmp = NEWS_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:

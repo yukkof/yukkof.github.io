@@ -4970,3 +4970,200 @@ a.lp-cta:hover {
     min-width: 0;
   }
 }
+
+
+/* ============================================================
+   NEWS-SIDE-4COL-MOBILE-1225（用户 12-25 晚）
+   1) 右栏「更多快讯」：用新闻填满「我的软件」下面的空白
+   2) 桌面「最新报道」4 列（>=1200px），首屏条数 3 倍+
+   3) 手机端顶部极简化：网页版 3 个只留图标 + 短名；我的软件压成一行
+   ============================================================ */
+
+/* 领域 / 来源 两行 chips */
+body.home .chips {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  overflow: visible;
+}
+body.home .chips-row {
+  display: flex;
+  align-items: center;
+  gap: 2px 15px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+body.home .chips-row::-webkit-scrollbar { display: none; }
+body.home .chips-row[hidden] { display: none !important; }
+body.home .chip-src { font-size: 12px; }
+body.home .chips-topics { padding-bottom: 1px; }
+
+/* 右栏第三块：更多快讯 */
+body.home .side-news { padding: 0; }
+body.home .side-news-list { display: flex; flex-direction: column; }
+body.home .sn-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+}
+body.home .sn-thumb {
+  margin: 0;
+  flex: 0 0 76px;
+  width: 76px;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+body.home .sn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.home .sn-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+body.home .sn-title {
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 640;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body.home .sn-item:hover .sn-title { color: var(--accent); }
+body.home .sn-meta {
+  font-size: 10.5px;
+  color: var(--fg-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 网页版短名：桌面显示全名，手机端只显示短名 */
+body.home .sapp-nm-short { display: none; }
+
+/* 桌面「最新报道」4 列 */
+@media (min-width: 1200px) {
+  body.home .ed-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px 18px;
+  }
+  body.home .ed-grid .ntitle { font-size: 15px; }
+}
+
+/* 手机端：顶部极简化 */
+@media (max-width: 760px) {
+  body.home .home-main { gap: 18px; padding-top: 12px; }
+  body.home .home-side { gap: 8px; }
+  body.home .side-news { display: none !important; }
+
+  /* 网页版登录：3 个胶囊一行（图标 + 短名），说明文字全部去掉 */
+  body.home .side-web {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  body.home .side-web .side-head { display: none; }
+  body.home .side-web .side-apps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+  }
+  body.home .side-web .sapp,
+  body.home .side-web .sapp:last-child {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 6px;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  body.home .side-web .sapp .app-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 11px;
+    flex: 0 0 22px;
+  }
+  body.home .side-web .sapp-txt { width: auto; min-width: 0; align-items: center; }
+  body.home .side-web .sapp-txt b {
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+  body.home .side-web .sapp-nm-full { display: none; }
+  body.home .side-web .sapp-nm-short { display: inline; }
+  body.home .side-web .sapp-tag,
+  body.home .side-web .sapp-go,
+  body.home .side-web .side-note { display: none !important; }
+
+  /* 我的软件：压成一行横向滚动胶囊，不再占半屏 */
+  body.home .side-store { padding: 0; }
+  body.home .side-store .side-head {
+    padding: 2px 0 5px;
+    border-top: 0;
+    border-bottom: 0;
+  }
+  body.home .side-store .side-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fg-3);
+    letter-spacing: 0.02em;
+  }
+  body.home .side-store .side-count {
+    min-width: 17px;
+    height: 15px;
+    padding: 0 5px;
+    font-size: 9.5px;
+  }
+  body.home .side-store .side-apps {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 0 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.home .side-store .side-apps::-webkit-scrollbar { display: none; }
+  body.home .side-store .sapp {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px 6px 6px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  body.home .side-store .sapp .app-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 11px;
+    flex: 0 0 22px;
+  }
+  body.home .side-store .sapp-txt { width: auto; }
+  body.home .side-store .sapp-txt b { font-size: 12px; line-height: 1.2; white-space: nowrap; }
+  body.home .side-store .sapp-tag,
+  body.home .side-store .side-note { display: none !important; }
+}
+
+/* 平板竖屏 / 手机：右栏整体在新闻上方，快讯模块不重复出现 */
+@media (max-width: 900px) {
+  body.home .side-news { display: none !important; }
+}

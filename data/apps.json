@@ -610,6 +610,7 @@
     {
       "slug": "onetodo-web",
       "name": "一件清单",
+      "shortName": "一件清单",
       "nameEn": "One Todo",
       "tagline": "在线待办清单：任务、日历、记账三合一",
       "taglineEn": "Free online to-do list with calendar and expenses",
@@ -625,6 +626,7 @@
     {
       "slug": "curvora-web",
       "name": "Curvora 网页版",
+      "shortName": "Curvora",
       "nameEn": "Curvora Web",
       "tagline": "书签 · 收藏 · 多端同步，点开直接用",
       "taglineEn": "Bookmarks and collections, synced across devices",
@@ -640,6 +642,7 @@
     {
       "slug": "arcuva-web",
       "name": "Arcuva 网页版",
+      "shortName": "Arcuva",
       "nameEn": "Arcuva Web",
       "tagline": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用",
       "taglineEn": "Remote control, screen sharing and virtual displays",

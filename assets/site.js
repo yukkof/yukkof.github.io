@@ -580,6 +580,34 @@
     }
   };
 
+  /* 1225 新闻多领域 + 右栏快讯：覆盖/补充文案（不改上面每个语种的大字典） */
+  var EXTRA_I18N = {
+    zh: { newsTitle: "今日新鲜事", navNews: "新闻", footerNews: "新闻", sideNews: "更多快讯", srcAll: "全部来源",
+      topicTech: "科技", topicBiz: "财经", topicSci: "科学", topicAuto: "汽车", topicGame: "游戏", topicHealth: "健康", topicSport: "体育", topicCulture: "文化", topicSociety: "社会" },
+    en: { newsTitle: "Latest news", navNews: "News", footerNews: "News", sideNews: "More stories", srcAll: "All sources",
+      topicTech: "Tech", topicBiz: "Business", topicSci: "Science", topicAuto: "Auto", topicGame: "Gaming", topicHealth: "Health", topicSport: "Sports", topicCulture: "Culture", topicSociety: "Society" },
+    ja: { newsTitle: "最新ニュース", navNews: "ニュース", footerNews: "ニュース", sideNews: "もっと読む", srcAll: "すべての配信元",
+      topicTech: "テック", topicBiz: "経済", topicSci: "科学", topicAuto: "自動車", topicGame: "ゲーム", topicHealth: "健康", topicSport: "スポーツ", topicCulture: "カルチャー", topicSociety: "社会" },
+    ko: { newsTitle: "오늘의 뉴스", navNews: "뉴스", footerNews: "뉴스", sideNews: "더 많은 소식", srcAll: "전체 출처",
+      topicTech: "기술", topicBiz: "경제", topicSci: "과학", topicAuto: "자동차", topicGame: "게임", topicHealth: "건강", topicSport: "스포츠", topicCulture: "문화", topicSociety: "사회" },
+    es: { newsTitle: "Últimas noticias", navNews: "Noticias", footerNews: "Noticias", sideNews: "Más noticias", srcAll: "Todas las fuentes",
+      topicTech: "Tecnología", topicBiz: "Economía", topicSci: "Ciencia", topicAuto: "Motor", topicGame: "Videojuegos", topicHealth: "Salud", topicSport: "Deportes", topicCulture: "Cultura", topicSociety: "Sociedad" },
+    fr: { newsTitle: "À la une", navNews: "Actus", footerNews: "Actus", sideNews: "Plus d'actus", srcAll: "Toutes les sources",
+      topicTech: "Tech", topicBiz: "Économie", topicSci: "Science", topicAuto: "Auto", topicGame: "Jeux", topicHealth: "Santé", topicSport: "Sport", topicCulture: "Culture", topicSociety: "Société" },
+    de: { newsTitle: "Aktuelle News", navNews: "News", footerNews: "News", sideNews: "Mehr Meldungen", srcAll: "Alle Quellen",
+      topicTech: "Tech", topicBiz: "Wirtschaft", topicSci: "Wissenschaft", topicAuto: "Auto", topicGame: "Gaming", topicHealth: "Gesundheit", topicSport: "Sport", topicCulture: "Kultur", topicSociety: "Gesellschaft" },
+    pt: { newsTitle: "Últimas notícias", navNews: "Notícias", footerNews: "Notícias", sideNews: "Mais notícias", srcAll: "Todas as fontes",
+      topicTech: "Tecnologia", topicBiz: "Economia", topicSci: "Ciência", topicAuto: "Carros", topicGame: "Games", topicHealth: "Saúde", topicSport: "Esportes", topicCulture: "Cultura", topicSociety: "Sociedade" },
+    ru: { newsTitle: "Свежие новости", navNews: "Новости", footerNews: "Новости", sideNews: "Ещё новости", srcAll: "Все источники",
+      topicTech: "Технологии", topicBiz: "Экономика", topicSci: "Наука", topicAuto: "Авто", topicGame: "Игры", topicHealth: "Здоровье", topicSport: "Спорт", topicCulture: "Культура", topicSociety: "Общество" },
+    ar: { newsTitle: "أحدث الأخبار", navNews: "الأخبار", footerNews: "الأخبار", sideNews: "المزيد من الأخبار", srcAll: "كل المصادر",
+      topicTech: "تقنية", topicBiz: "اقتصاد", topicSci: "علوم", topicAuto: "سيارات", topicGame: "ألعاب", topicHealth: "صحة", topicSport: "رياضة", topicCulture: "ثقافة", topicSociety: "مجتمع" }
+  };
+  Object.keys(EXTRA_I18N).forEach(function (c) {
+    if (!I18N[c]) return;
+    Object.keys(EXTRA_I18N[c]).forEach(function (k) { I18N[c][k] = EXTRA_I18N[c][k]; });
+  });
+
   window.__I18N = I18N;
 
   function pickLang() {
@@ -800,13 +828,19 @@
   var panels = Array.prototype.slice.call(sec.querySelectorAll(".ed"));
   if (!panels.length) return;
 
-  var chips = Array.prototype.slice.call(sec.querySelectorAll("#news-chips .chip"));
-  var PAGE = 9;
+  var topicChips = Array.prototype.slice.call(sec.querySelectorAll("#news-topics .chip"));
+  var srcChips = Array.prototype.slice.call(sec.querySelectorAll("#news-sources .chip"));
+  var chips = topicChips.concat(srcChips);
+  var PAGE = 40;
+  var SIDE_NEWS_MAX = 36;
   var state = {};
   var active = "";
+  var sideBox = document.getElementById("side-news");
+  var sideList = document.getElementById("side-news-list");
+  var sideCount = document.getElementById("side-news-count");
 
   panels.forEach(function (p) {
-    state[p.getAttribute("data-ed")] = { src: "all", shown: PAGE };
+    state[p.getAttribute("data-ed")] = { topic: "all", src: "all", shown: PAGE };
   });
 
   var T = {
@@ -874,20 +908,92 @@
     });
   }
 
+  function hitCard(c, st) {
+    if (c.getAttribute("data-noimg")) return false;
+    if (st.topic !== "all" && (c.getAttribute("data-topic") || "tech") !== st.topic) return false;
+    return st.src === "all" || c.getAttribute("data-source") === st.src;
+  }
+
+  function relText(ts, ed) {
+    if (!ts) return "";
+    var d = T[ed] || T.zh;
+    var diff = Math.max(0, Math.floor(Date.now() / 1000) - ts);
+    if (diff < 60) return d.justNow;
+    if (diff < 3600) return d.min.replace("{n}", Math.floor(diff / 60));
+    if (diff < 86400) return d.hour.replace("{n}", Math.floor(diff / 3600));
+    if (diff < 86400 * 7) return d.day.replace("{n}", Math.floor(diff / 86400));
+    return "";
+  }
+
+  /* 右栏第三块「更多快讯」：把当前版本 / 领域 / 来源的新闻排成紧凑图文列表，填满右栏空白 */
+  function fillSideNews(ed) {
+    if (!sideBox || !sideList) return;
+    var panel = panelOf(ed);
+    var st = state[ed];
+    if (!panel || !st) { sideBox.hidden = true; return; }
+    var cards = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
+    var pick = cards.filter(function (c) { return hitCard(c, st); }).slice(0, SIDE_NEWS_MAX);
+    sideList.innerHTML = "";
+    if (!pick.length) {
+      sideBox.hidden = true;
+      if (sideCount) sideCount.textContent = "";
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    pick.forEach(function (c) {
+      var a = document.createElement("a");
+      a.className = "sn-item";
+      a.setAttribute("href", c.getAttribute("href") || "#");
+      var fig = document.createElement("figure");
+      fig.className = "sn-thumb";
+      var img = c.querySelector(".nthumb img");
+      var src = img ? img.getAttribute("src") : "";
+      if (src) {
+        var im = document.createElement("img");
+        im.loading = "lazy";
+        im.decoding = "async";
+        im.referrerPolicy = "no-referrer";
+        im.alt = "";
+        im.src = src;
+        im.addEventListener("error", function () { fig.style.display = "none"; });
+        fig.appendChild(im);
+      } else {
+        fig.style.display = "none";
+      }
+      var body = document.createElement("div");
+      body.className = "sn-body";
+      var b = document.createElement("b");
+      b.className = "sn-title";
+      var t = c.querySelector(".ntitle");
+      b.textContent = t ? t.textContent : "";
+      var meta = document.createElement("span");
+      meta.className = "sn-meta";
+      var tag = c.querySelector(".ntag");
+      var tm = c.querySelector(".news-time");
+      var ts = tm ? parseInt(tm.getAttribute("data-ts") || "0", 10) : 0;
+      var when = relText(ts, ed) || (tm ? (tm.getAttribute("data-fallback") || tm.textContent || "") : "");
+      meta.textContent = (tag ? tag.textContent + " · " : "") + when;
+      body.appendChild(b);
+      body.appendChild(meta);
+      a.appendChild(fig);
+      a.appendChild(body);
+      frag.appendChild(a);
+    });
+    sideList.appendChild(frag);
+    if (sideCount) sideCount.textContent = String(pick.length);
+    sideBox.hidden = false;
+  }
+
   function apply(ed) {
     var panel = panelOf(ed);
     if (!panel) return;
     var st = state[ed];
     var d = T[ed] || T.zh;
-    var src = st.src;
     var hero = panel.querySelector(".ncard-lead");
     var sideCards = Array.prototype.slice.call(panel.querySelectorAll(".ed-side .ncard"));
     var cards = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
 
-    var hit = function (c) {
-      if (c.getAttribute("data-noimg")) return false;
-      return src === "all" || c.getAttribute("data-source") === src;
-    };
+    var hit = function (c) { return hitCard(c, st); };
     if (hero) hero.hidden = !hit(hero);
     var sideShown = 0;
     sideCards.forEach(function (c) {
@@ -917,13 +1023,24 @@
         wrap.hidden = true;
       }
     }
+    fillSideNews(ed);
   }
 
   function syncChips(ed) {
-    chips.forEach(function (c) {
+    var st = state[ed];
+    if (!st) return;
+    topicChips.forEach(function (c) {
+      c.setAttribute("aria-pressed", String((c.getAttribute("data-topic-filter") || "all") === st.topic));
+    });
+    var srcRow = document.getElementById("news-sources");
+    if (srcRow) srcRow.hidden = st.topic === "all";
+    srcChips.forEach(function (c) {
+      var isAll = c.classList.contains("chip-src-all");
       var ce = c.getAttribute("data-ed");
-      c.hidden = !(ce === "all" || ce === ed);
-      c.setAttribute("aria-pressed", String(c.getAttribute("data-source") === state[ed].src));
+      var ct = c.getAttribute("data-topic");
+      var ok = st.topic === "all" ? isAll : (isAll || (ce === ed && ct === st.topic));
+      c.hidden = !ok;
+      c.setAttribute("aria-pressed", String(isAll ? (st.src === "all") : (c.getAttribute("data-source") === st.src)));
     });
   }
 
@@ -931,7 +1048,8 @@
     if (!panelOf(ed)) ed = panels[0].getAttribute("data-ed");
     if (!state[ed]) return;
     if (ed !== active) {
-      /* 换版本时回到「全部来源 + 第一页」 */
+      /* 换版本时回到「全部领域 + 全部来源 + 第一页」 */
+      state[ed].topic = "all";
       state[ed].src = "all";
       state[ed].shown = PAGE;
     }
@@ -943,7 +1061,19 @@
     apply(ed);
   }
 
-  chips.forEach(function (c) {
+  topicChips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var ed = active;
+      if (!state[ed]) return;
+      state[ed].topic = c.getAttribute("data-topic-filter") || "all";
+      state[ed].src = "all";
+      state[ed].shown = PAGE;
+      syncChips(ed);
+      apply(ed);
+    });
+  });
+
+  srcChips.forEach(function (c) {
     c.addEventListener("click", function () {
       var ed = active;
       if (!state[ed]) return;

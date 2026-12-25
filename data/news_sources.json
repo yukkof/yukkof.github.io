@@ -1,5 +1,5 @@
 {
-  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，没有配图的条目不展示；全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。想加/换来源或语言版本，改这个文件后重新生成即可。",
+  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，没有配图的条目不展示；全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。topic 是领域（科技/财经/科学/汽车/游戏/健康/体育/文化/社会），首页按领域筛选；想加/换来源、领域或语言版本，改这个文件后重新生成即可。",
   "editions": [
     {
       "id": "zh",
@@ -51,7 +51,8 @@
       "tint": "#d9363e",
       "feed": "https://www.ithome.com/rss/",
       "lang": "zh",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "sspai",
@@ -60,7 +61,8 @@
       "tint": "#c0392b",
       "feed": "https://sspai.com/feed",
       "lang": "zh",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "ifanr",
@@ -69,7 +71,8 @@
       "tint": "#2563eb",
       "feed": "https://www.ifanr.com/feed",
       "lang": "zh",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "huxiu",
@@ -78,7 +81,8 @@
       "tint": "#b45309",
       "feed": "https://www.huxiu.com/rss/0.xml",
       "lang": "zh",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "tmtpost",
@@ -87,7 +91,8 @@
       "tint": "#0ea5e9",
       "feed": "https://www.tmtpost.com/rss.xml",
       "lang": "zh",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "unwire",
@@ -96,7 +101,8 @@
       "tint": "#14b8a6",
       "feed": "https://unwire.hk/feed/",
       "lang": "zh",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "verge",
@@ -105,7 +111,8 @@
       "tint": "#d9480f",
       "feed": "https://www.theverge.com/rss/index.xml",
       "lang": "en",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "techcrunch",
@@ -114,7 +121,8 @@
       "tint": "#0f8f4d",
       "feed": "https://techcrunch.com/feed/",
       "lang": "en",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "ars",
@@ -123,7 +131,8 @@
       "tint": "#c2410c",
       "feed": "https://feeds.arstechnica.com/arstechnica/index",
       "lang": "en",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "engadget",
@@ -132,7 +141,8 @@
       "tint": "#b91c1c",
       "feed": "https://www.engadget.com/rss.xml",
       "lang": "en",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "wired",
@@ -141,7 +151,8 @@
       "tint": "#6b7280",
       "feed": "https://www.wired.com/feed/rss",
       "lang": "en",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "androidauthority",
@@ -150,7 +161,8 @@
       "tint": "#22c55e",
       "feed": "https://www.androidauthority.com/feed/",
       "lang": "en",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "bbc_tech",
@@ -159,7 +171,8 @@
       "tint": "#ef4444",
       "feed": "https://feeds.bbci.co.uk/news/technology/rss.xml",
       "lang": "en",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "gizmodo_jp",
@@ -168,7 +181,8 @@
       "tint": "#a21caf",
       "feed": "https://www.gizmodo.jp/feed",
       "lang": "ja",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "mogura",
@@ -177,7 +191,8 @@
       "tint": "#0284c7",
       "feed": "https://www.moguravr.com/feed/",
       "lang": "ja",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "ascii",
@@ -186,7 +201,8 @@
       "tint": "#0f7a63",
       "feed": "https://ascii.jp/rss.xml",
       "lang": "ja",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "itmedia",
@@ -195,7 +211,8 @@
       "tint": "#e11d48",
       "feed": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
       "lang": "ja",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "itworld_kr",
@@ -204,7 +221,8 @@
       "tint": "#0ea5e9",
       "feed": "https://www.itworld.co.kr/rss/",
       "lang": "ko",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "bloter",
@@ -213,7 +231,8 @@
       "tint": "#3b82f6",
       "feed": "https://www.bloter.net/rss/allArticle.xml",
       "lang": "ko",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "hada",
@@ -222,7 +241,8 @@
       "tint": "#f59e0b",
       "feed": "https://news.hada.io/rss/news",
       "lang": "ko",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "venturesquare",
@@ -231,7 +251,8 @@
       "tint": "#10b981",
       "feed": "https://www.venturesquare.net/feed",
       "lang": "ko",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "xataka",
@@ -240,7 +261,8 @@
       "tint": "#f43f5e",
       "feed": "https://www.xataka.com/index.xml",
       "lang": "es",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "hipertextual",
@@ -249,7 +271,8 @@
       "tint": "#8b5cf6",
       "feed": "https://hipertextual.com/feed",
       "lang": "es",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "genbeta",
@@ -258,7 +281,8 @@
       "tint": "#10b981",
       "feed": "https://www.genbeta.com/index.xml",
       "lang": "es",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "elpais_tec",
@@ -267,7 +291,8 @@
       "tint": "#3b82f6",
       "feed": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada",
       "lang": "es",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "numerama",
@@ -276,7 +301,8 @@
       "tint": "#8b5cf6",
       "feed": "https://www.numerama.com/feed/",
       "lang": "fr",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "frandroid",
@@ -285,7 +311,8 @@
       "tint": "#3b82f6",
       "feed": "https://www.frandroid.com/feed",
       "lang": "fr",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "lesnumeriques",
@@ -294,7 +321,8 @@
       "tint": "#ef4444",
       "feed": "https://www.lesnumeriques.com/rss.xml",
       "lang": "fr",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "lmi",
@@ -303,7 +331,8 @@
       "tint": "#14b8a6",
       "feed": "https://www.lemondeinformatique.fr/flux-rss/thematique/actualites/rss.xml",
       "lang": "fr",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "heise",
@@ -312,7 +341,8 @@
       "tint": "#ef4444",
       "feed": "https://www.heise.de/rss/heise-atom.xml",
       "lang": "de",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "golem",
@@ -321,7 +351,8 @@
       "tint": "#64748b",
       "feed": "https://www.golem.de/rss.php?feed=ATOM1.0",
       "lang": "de",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "computerbase",
@@ -330,7 +361,8 @@
       "tint": "#3b82f6",
       "feed": "https://www.computerbase.de/rss/news.xml",
       "lang": "de",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "olhardigital",
@@ -339,7 +371,8 @@
       "tint": "#3b82f6",
       "feed": "https://olhardigital.com.br/feed/",
       "lang": "pt",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "showmetech",
@@ -348,7 +381,8 @@
       "tint": "#22c55e",
       "feed": "https://www.showmetech.com.br/feed/",
       "lang": "pt",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "macmagazine",
@@ -357,7 +391,8 @@
       "tint": "#a855f7",
       "feed": "https://macmagazine.com.br/feed/",
       "lang": "pt",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "mdinheiro",
@@ -366,7 +401,8 @@
       "tint": "#06b6d4",
       "feed": "https://www.mundoconectado.com.br/feed/",
       "lang": "pt",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "habr",
@@ -375,7 +411,8 @@
       "tint": "#3b82f6",
       "feed": "https://habr.com/ru/rss/news/?fl=ru",
       "lang": "ru",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "3dnews",
@@ -384,7 +421,8 @@
       "tint": "#ef4444",
       "feed": "https://3dnews.ru/news/rss/",
       "lang": "ru",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "ixbt",
@@ -393,7 +431,8 @@
       "tint": "#0ea5e9",
       "feed": "https://www.ixbt.com/export/news.rss",
       "lang": "ru",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "arageek",
@@ -402,7 +441,8 @@
       "tint": "#8b5cf6",
       "feed": "https://www.arageek.com/feed",
       "lang": "ar",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "techwd",
@@ -411,7 +451,8 @@
       "tint": "#0ea5e9",
       "feed": "https://www.tech-wd.com/wd/feed/",
       "lang": "ar",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
     },
     {
       "id": "arabhardware",
@@ -420,7 +461,316 @@
       "tint": "#22c55e",
       "feed": "https://www.arabhardware.net/feed/",
       "lang": "ar",
-      "limit": 12
+      "limit": 12,
+      "topic": "tech"
+    },
+    {
+      "id": "gcores",
+      "name": "机核",
+      "short": "机核",
+      "tint": "#d64541",
+      "feed": "https://www.gcores.com/rss",
+      "lang": "zh",
+      "topic": "game",
+      "limit": 10
+    },
+    {
+      "id": "jiemian",
+      "name": "界面新闻",
+      "short": "界面",
+      "tint": "#1f6feb",
+      "feed": "https://a.jiemian.com/index.php?m=article&a=rss",
+      "lang": "zh",
+      "topic": "biz",
+      "limit": 8
+    },
+    {
+      "id": "cna_tech",
+      "name": "中央社·科技",
+      "short": "中央",
+      "tint": "#0f6e56",
+      "feed": "https://feeds.feedburner.com/rsscna/technology",
+      "lang": "zh",
+      "topic": "tech",
+      "limit": 8
+    },
+    {
+      "id": "cna_finance",
+      "name": "中央社·財經",
+      "short": "中央",
+      "tint": "#0f6e56",
+      "feed": "https://feeds.feedburner.com/rsscna/finance",
+      "lang": "zh",
+      "topic": "biz",
+      "limit": 8
+    },
+    {
+      "id": "cna_sport",
+      "name": "中央社·運動",
+      "short": "中央",
+      "tint": "#0f6e56",
+      "feed": "https://feeds.feedburner.com/rsscna/sport",
+      "lang": "zh",
+      "topic": "sport",
+      "limit": 8
+    },
+    {
+      "id": "cna_culture",
+      "name": "中央社·文化",
+      "short": "中央",
+      "tint": "#0f6e56",
+      "feed": "https://feeds.feedburner.com/rsscna/culture",
+      "lang": "zh",
+      "topic": "culture",
+      "limit": 8
+    },
+    {
+      "id": "cna_society",
+      "name": "中央社·社會",
+      "short": "中央",
+      "tint": "#0f6e56",
+      "feed": "https://feeds.feedburner.com/rsscna/social",
+      "lang": "zh",
+      "topic": "society",
+      "limit": 8
+    },
+    {
+      "id": "guardian_science",
+      "name": "The Guardian Science",
+      "short": "卫报",
+      "tint": "#052962",
+      "feed": "https://www.theguardian.com/science/rss",
+      "lang": "en",
+      "topic": "science",
+      "limit": 8
+    },
+    {
+      "id": "guardian_business",
+      "name": "The Guardian Business",
+      "short": "卫报",
+      "tint": "#052962",
+      "feed": "https://www.theguardian.com/business/rss",
+      "lang": "en",
+      "topic": "biz",
+      "limit": 8
+    },
+    {
+      "id": "guardian_sport",
+      "name": "The Guardian Sport",
+      "short": "卫报",
+      "tint": "#052962",
+      "feed": "https://www.theguardian.com/sport/rss",
+      "lang": "en",
+      "topic": "sport",
+      "limit": 8
+    },
+    {
+      "id": "guardian_culture",
+      "name": "The Guardian Culture",
+      "short": "卫报",
+      "tint": "#052962",
+      "feed": "https://www.theguardian.com/culture/rss",
+      "lang": "en",
+      "topic": "culture",
+      "limit": 8
+    },
+    {
+      "id": "bbc_science",
+      "name": "BBC Science",
+      "short": "BBC",
+      "tint": "#bb1919",
+      "feed": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "lang": "en",
+      "topic": "science",
+      "limit": 8
+    },
+    {
+      "id": "bbc_business",
+      "name": "BBC Business",
+      "short": "BBC",
+      "tint": "#bb1919",
+      "feed": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "lang": "en",
+      "topic": "biz",
+      "limit": 8
+    },
+    {
+      "id": "bbc_health",
+      "name": "BBC Health",
+      "short": "BBC",
+      "tint": "#bb1919",
+      "feed": "https://feeds.bbci.co.uk/news/health/rss.xml",
+      "lang": "en",
+      "topic": "health",
+      "limit": 8
+    },
+    {
+      "id": "bbc_ent",
+      "name": "BBC Entertainment",
+      "short": "BBC",
+      "tint": "#bb1919",
+      "feed": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+      "lang": "en",
+      "topic": "culture",
+      "limit": 8
+    },
+    {
+      "id": "cnbc",
+      "name": "CNBC",
+      "short": "CNBC",
+      "tint": "#005594",
+      "feed": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "lang": "en",
+      "topic": "biz",
+      "limit": 8
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "short": "NASA",
+      "tint": "#0b3d91",
+      "feed": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+      "lang": "en",
+      "topic": "science",
+      "limit": 8
+    },
+    {
+      "id": "sciencedaily",
+      "name": "ScienceDaily",
+      "short": "SD",
+      "tint": "#2e5e8c",
+      "feed": "https://www.sciencedaily.com/rss/top/science.xml",
+      "lang": "en",
+      "topic": "science",
+      "limit": 8
+    },
+    {
+      "id": "spacecom",
+      "name": "Space.com",
+      "short": "SP",
+      "tint": "#1b3a5c",
+      "feed": "https://www.space.com/feeds/all",
+      "lang": "en",
+      "topic": "science",
+      "limit": 8
+    },
+    {
+      "id": "nytsci",
+      "name": "NYT Science",
+      "short": "NYT",
+      "tint": "#111111",
+      "feed": "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml",
+      "lang": "en",
+      "topic": "science",
+      "limit": 6
+    },
+    {
+      "id": "polygon",
+      "name": "Polygon",
+      "short": "PG",
+      "tint": "#e3272f",
+      "feed": "https://www.polygon.com/rss/index.xml",
+      "lang": "en",
+      "topic": "game",
+      "limit": 8
+    },
+    {
+      "id": "electrek",
+      "name": "Electrek",
+      "short": "EL",
+      "tint": "#1a7f5a",
+      "feed": "https://electrek.co/feed/",
+      "lang": "en",
+      "topic": "auto",
+      "limit": 8
+    },
+    {
+      "id": "variety",
+      "name": "Variety",
+      "short": "VY",
+      "tint": "#b40000",
+      "feed": "https://variety.com/feed/",
+      "lang": "en",
+      "topic": "culture",
+      "limit": 8
+    },
+    {
+      "id": "billboard",
+      "name": "Billboard",
+      "short": "BB",
+      "tint": "#222222",
+      "feed": "https://www.billboard.com/feed/",
+      "lang": "en",
+      "topic": "culture",
+      "limit": 6
+    },
+    {
+      "id": "heho",
+      "name": "Heho健康",
+      "short": "Heho",
+      "tint": "#0f9d8a",
+      "feed": "https://heho.com.tw/feed",
+      "lang": "zh",
+      "topic": "health",
+      "limit": 8
+    },
+    {
+      "id": "cnyes",
+      "name": "鉅亨網",
+      "short": "鉅亨",
+      "tint": "#1f4e9c",
+      "feed": "https://news.cnyes.com/rss/v1/news/category/tw_stock",
+      "lang": "zh",
+      "topic": "biz",
+      "limit": 8
+    },
+    {
+      "id": "carnews",
+      "name": "汽車日報",
+      "short": "汽車",
+      "tint": "#c0392b",
+      "feed": "https://www.carnews.com/feed",
+      "lang": "zh",
+      "topic": "auto",
+      "limit": 8
+    }
+  ],
+  "topics": [
+    {
+      "id": "tech",
+      "label": "科技"
+    },
+    {
+      "id": "biz",
+      "label": "财经"
+    },
+    {
+      "id": "science",
+      "label": "科学"
+    },
+    {
+      "id": "auto",
+      "label": "汽车"
+    },
+    {
+      "id": "game",
+      "label": "游戏"
+    },
+    {
+      "id": "health",
+      "label": "健康"
+    },
+    {
+      "id": "sport",
+      "label": "体育"
+    },
+    {
+      "id": "culture",
+      "label": "文化"
+    },
+    {
+      "id": "society",
+      "label": "社会"
     }
   ]
 }
