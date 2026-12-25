@@ -8,6 +8,12 @@
    图片直接引用对方 CDN 上的原地址（热链），不下载、不转存；抓不到配图的条目不上页面；
 3. 某个源抓取失败时沿用上一次的缓存，不让整页开天窗。
 
+每条还会带：
+  · id      —— 原链接的短哈希，用来生成站内详情页 news.html?id=xxx；
+  · excerpt —— 比首页卡片更长一点的摘要（仍只是 RSS 自带的 description 截短，不抓原文全文）；
+  · video   —— RSS 里自带的视频（YouTube / Vimeo / Bilibili 嵌入或直链 mp4/webm），没有就不带。
+视频只认 RSS 里出现的官方嵌入或直链，本站不下载视频、不转存。
+
 配图从哪来（按顺序找，找到就停）：
   a. RSS 里自带的图：media:content / media:thumbnail / enclosure（type=image/*）/ Atom 的 link rel=enclosure；
   b. RSS 的 description / content 里的第一张 <img>（跳过表情、图标、头像这类小图）；
@@ -20,6 +26,7 @@
 """
 
 import concurrent.futures
+import hashlib
 import html
 import json
 import os
@@ -48,7 +55,20 @@ EXCERPT_LEN = {
     "fr": 118, "de": 118, "pt": 118, "ru": 110, "ar": 100,
 }  # 摘要最多留多少字（按语言）
 DEFAULT_EXCERPT = 88
+# 详情页用的「稍长摘要」：仍然只截 RSS 自带的 description，不抓原文全文、不转载全文
+DETAIL_LEN = {
+    "zh": 300, "en": 420, "ja": 220, "ko": 200, "es": 380,
+    "fr": 380, "de": 380, "pt": 380, "ru": 360, "ar": 300,
+}
+DEFAULT_DETAIL = 280
 IMG_CACHE_MAX = 900   # 配图缓存最多留多少条（只留仍在用的条目）
+
+# 摘要尾巴上的「查看全文 / 阅读原文 / Read more」这类按钮文案，去掉
+TAIL_JUNK = re.compile(
+    r"(?:查看全文|阅读全文|查看原文|阅读原文|点击查看|点击阅读|继续阅读|展开全文"
+    r"|Read more|Read the full story|Continue reading|The post .{0,80}? appeared first on .{0,60}?)\.?\s*$",
+    re.I,
+)
 
 # 看起来像表情、图标、头像、统计像素的图，一律不要
 IMG_JUNK = (
@@ -75,6 +95,23 @@ def _clean(text, limit=None):
     if limit and len(text) > limit:
         text = text[:limit].rstrip("，,。.、；;：: ") + "…"
     return text
+
+
+def _truncate(text, limit=None):
+    if limit and text and len(text) > limit:
+        return text[:limit].rstrip("，,。.、；;：: ") + "…"
+    return text or ""
+
+
+def _strip_tail(text):
+    """去掉摘要末尾的「查看全文 / Read more」之类的按钮文案。"""
+    t = (text or "").strip()
+    for _ in range(4):
+        m = TAIL_JUNK.search(t)
+        if not m or m.start() == 0:
+            break
+        t = t[:m.start()].rstrip(" ，,。.、|｜-—·…")
+    return t
 
 
 def _parse_date(raw):
@@ -270,6 +307,96 @@ def _fill_images(items, src, img_cache):
             it["image"] = img_cache[it["url"]]
 
 
+# ---------------- 视频（只认 RSS 里自带的官方嵌入 / 直链，不下载、不转存） ----------------
+
+YT_RE = re.compile(
+    r"(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#\s\"'<>]*&)?v=|embed/|shorts/|live/)|youtu\.be/)"
+    r"([A-Za-z0-9_-]{11})"
+)
+VIMEO_RE = re.compile(r"(?:player\.)?vimeo\.com/(?:video/)?(\d{6,12})")
+BILI_RE = re.compile(
+    r"(?:player\.)?bilibili\.com/(?:player\.html\?(?:[^#\s\"'<>]*&)?bvid=|video/)(BV[0-9A-Za-z]{10})"
+)
+VIDEO_FILE_RE = re.compile(r"\.(?:mp4|webm|m4v|mov|ogv)(?:[?#]|$)", re.I)
+
+
+def _parse_video_ref(raw):
+    """把一条地址认成视频：YouTube / Vimeo / Bilibili 嵌入，或直链视频文件。"""
+    u = html.unescape(str(raw or "")).strip().strip("\"'")
+    if not u:
+        return None
+    if u.startswith("//"):
+        u = "https:" + u
+    m = YT_RE.search(u)
+    if m:
+        return {"kind": "youtube", "vid": m.group(1)}
+    m = VIMEO_RE.search(u)
+    if m:
+        return {"kind": "vimeo", "vid": m.group(1)}
+    m = BILI_RE.search(u)
+    if m:
+        return {"kind": "bilibili", "vid": m.group(1)}
+    if u.startswith("http://"):
+        u = "https://" + u[7:]
+    if u.startswith("https://") and VIDEO_FILE_RE.search(u.split("#")[0]):
+        return {"kind": "file", "url": u.replace(" ", "%20")}
+    return None
+
+
+def _video_from_node(entry):
+    """RSS 自带的视频字段：media:content medium=video / type=video/*、enclosure、Atom link rel=enclosure。"""
+    for node in entry.iter():
+        tag = node.tag.split("}")[-1]
+        if tag not in ("content", "enclosure", "link"):
+            continue
+        typ = (node.get("type") or "").lower()
+        medium = (node.get("medium") or "").lower()
+        url = (node.get("url") or node.get("href") or "").strip()
+        if not url:
+            continue
+        if tag == "link" and (node.get("rel") or "") != "enclosure":
+            continue
+        is_video = medium == "video" or typ.startswith("video/")
+        if not is_video:
+            continue
+        v = _parse_video_ref(url)
+        if v:
+            return v
+    return None
+
+
+def _video_from_html(fragment):
+    """RSS 正文里的 <video>、<iframe>、<embed>，以及正文提到的 YouTube / Vimeo / Bilibili 链接。"""
+    if not fragment:
+        return None
+    # 1) <video ...><source src=...></video> 或 <video src=...>
+    for m in re.finditer(r"<video\b([^>]*)>(.*?)</video>", fragment, re.I | re.S):
+        attrs = _attrs("<video " + m.group(1) + ">")
+        poster = _clean_image_url(attrs.get("poster") or "")
+        cands = []
+        for sm in re.finditer(r"<source\b[^>]*>", m.group(2), re.I):
+            cands.append(_attrs(sm.group(0)).get("src", ""))
+        if attrs.get("src"):
+            cands.append(attrs["src"])
+        for c in cands:
+            v = _parse_video_ref(c)
+            if v:
+                if v["kind"] == "file" and poster:
+                    v["poster"] = poster
+                return v
+    # 2) <iframe src> / <embed src>
+    for m in re.finditer(r"<(?:iframe|embed)\b[^>]*?\bsrc=[\"']([^\"']+)[\"']", fragment, re.I):
+        v = _parse_video_ref(m.group(1))
+        if v:
+            return v
+    # 3) 正文里的裸链接（有些日文 / 葡语站只贴一个 YouTube 链接）
+    for m in re.finditer(r"https?://[^\s\"'<>]+", fragment):
+        v = _parse_video_ref(m.group(0))
+        if v:
+            return v
+    return None
+
+
 # ---------------- 解析 RSS / Atom ----------------
 
 def _parse_feed(raw_bytes):
@@ -303,8 +430,14 @@ def _parse_feed(raw_bytes):
                 or _image_from_html(content)
                 or _image_from_html(summary)
             )
+            video = (
+                _video_from_node(e)
+                or _video_from_html(content)
+                or _video_from_html(summary)
+            )
             entries.append(
-                {"title": title, "link": link, "date": date, "summary": summary, "image": image, "author": author}
+                {"title": title, "link": link, "date": date, "summary": summary,
+                 "image": image, "author": author, "video": video}
             )
     else:
         ns_dc = "{http://purl.org/dc/elements/1.1/}"
@@ -332,8 +465,14 @@ def _parse_feed(raw_bytes):
                 or _image_from_html(content)
                 or _image_from_html(summary)
             )
+            video = (
+                _video_from_node(e)
+                or _video_from_html(content)
+                or _video_from_html(summary)
+            )
             entries.append(
-                {"title": title, "link": link, "date": date, "summary": summary, "image": image, "author": author}
+                {"title": title, "link": link, "date": date, "summary": summary,
+                 "image": image, "author": author, "video": video}
             )
     return entries
 
@@ -352,6 +491,7 @@ def _fetch_source(src, img_cache):
 
     lang = src.get("lang", "zh")
     excerpt_len = EXCERPT_LEN.get(lang, DEFAULT_EXCERPT)
+    detail_len = DETAIL_LEN.get(lang, DEFAULT_DETAIL)
     out = []
     limit = int(src.get("limit") or 12)
     for ent in entries:
@@ -362,39 +502,45 @@ def _fetch_source(src, img_cache):
         dt = _parse_date(ent["date"])
         if dt is None:
             continue
-        summ = _clean(ent["summary"], excerpt_len)
-        summ = re.sub(r"^本文来自微信公众号[：:].*?作者[：:]\s*\S+\s*", "", summ)
+        full = _clean(ent["summary"])
+        full = re.sub(r"^本文来自微信公众号[：:].*?作者[：:]\s*\S+\s*", "", full)
         # 去掉「出品 | xxx 作者 | xxx 编辑 | xxx 头图 | xxx」这类署名开头，最多剥 8 段
         for _ in range(8):
             m = re.match(
                 r"^(?:出品|作者|编辑|头图|题图|监制|排版|校对|来源|出品方|文|图|撰文|设计)"
                 r"\s*[|｜:：]\s*[^\s|｜]+\s*",
-                summ,
+                full,
             )
             if not m:
                 break
-            summ = summ[m.end():]
-        if summ.lower() in ("comments", "read more", "continue reading"):
-            summ = ""
-        if summ and summ.startswith(title_c.rstrip("…")):
-            summ = ""
+            full = full[m.end():]
+        full = _strip_tail(full)
+        if full.lower() in ("comments", "read more", "continue reading"):
+            full = ""
+        if full and full.startswith(title_c.rstrip("…")):
+            full = ""
+        summ = _truncate(full, excerpt_len)
+        excerpt = _truncate(full, detail_len) if full else ""
         author = _clean(ent.get("author"), 26)
         if "@" in author or author.lower() in ("admin", "editor", "wordpress"):
             author = ""
-        out.append(
-            {
-                "title": title_c,
-                "url": link,
-                "source": src["id"],
-                "sourceName": src.get("name", src["id"]),
-                "ts": int(dt.timestamp()),
-                "date": dt.strftime("%Y-%m-%d %H:%M"),
-                "summary": summ,
-                "author": author,
-                "image": ent.get("image") or "",
-                "lang": lang,
-            }
-        )
+        item = {
+            "id": hashlib.sha1(link.encode("utf-8")).hexdigest()[:10],
+            "title": title_c,
+            "url": link,
+            "source": src["id"],
+            "sourceName": src.get("name", src["id"]),
+            "ts": int(dt.timestamp()),
+            "date": dt.strftime("%Y-%m-%d %H:%M"),
+            "summary": summ,
+            "excerpt": excerpt,
+            "author": author,
+            "image": ent.get("image") or "",
+            "lang": lang,
+        }
+        if ent.get("video"):
+            item["video"] = ent["video"]
+        out.append(item)
         if len(out) >= limit:
             break
 
@@ -551,5 +697,6 @@ if __name__ == "__main__":
     d = refresh()
     items = d.get("items", [])
     have_img = len([i for i in items if i.get("image")])
-    print("共 %d 条（带图 %d），更新于 %s（%.1f 秒）" % (
-        len(items), have_img, d.get("updatedAt", "?"), time.time() - t0))
+    have_vid = len([i for i in items if i.get("video")])
+    print("共 %d 条（带图 %d，带视频 %d），更新于 %s（%.1f 秒）" % (
+        len(items), have_img, have_vid, d.get("updatedAt", "?"), time.time() - t0))

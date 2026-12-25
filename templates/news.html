@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科技新闻 · {{SITE_NAME}}</title>
+<meta name="description" content="yukkof 科技新闻详情：标题、来源、作者、时间、摘要、配图与视频，全文请看原文。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{ASSETS}}assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<link rel="stylesheet" href="{{ASSETS}}assets/site.css">
+<link rel="stylesheet" href="{{ASSETS}}assets/doc.css">
+</head>
+<body class="news-page" data-email="{{EMAIL}}" data-sources="{{SOURCE_COUNT}}">
+
+<div class="nav-shell">
+  <nav class="nav">
+    <a class="brand" href="{{ASSETS}}index.html">
+      <span class="brand-word" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>{{BRAND_CURSOR}}
+    </a>
+    <div class="nav-links">{{NAV_LINKS}}</div>
+    <span class="nav-spacer"></span>
+    <div class="lang-pick" id="lang-pick">
+      <button class="lang-pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span id="lang-cur">中文</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div class="lang-pick-menu" id="lang-pick-menu" role="listbox">{{LANG_OPTIONS}}</div>
+    </div>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题"></button>
+  </nav>
+</div>
+
+<main class="wrap wrap-news">
+
+  <div class="nd-loading" id="nd-loading" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <article class="nd" id="nd" hidden>
+    <a class="nd-back" href="{{ASSETS}}index.html#news"><span aria-hidden="true">←</span> <span data-i18n="dBack">返回科技新闻</span></a>
+    <div class="nd-head">
+      <span class="nd-src"><span class="nd-dot" id="nd-dot"></span><b id="nd-source"></b></span>
+      <span class="nd-author" id="nd-author" hidden></span>
+      <time class="nd-time" id="nd-time"></time>
+    </div>
+    <h1 class="nd-title" id="nd-title" dir="auto"></h1>
+    <p class="nd-exc" id="nd-exc" dir="auto" hidden></p>
+    <figure class="nd-fig" id="nd-fig" hidden>
+      <img id="nd-img" alt="" referrerpolicy="no-referrer" decoding="async">
+    </figure>
+    <section class="nd-video" id="nd-video" hidden aria-labelledby="nd-video-label">
+      <div class="nd-video-head">
+        <span class="nd-video-ico" aria-hidden="true">▶</span>
+        <span class="nd-vlabel" id="nd-video-label" data-i18n="dVideo">视频</span>
+      </div>
+      <div class="nd-vbox" id="nd-vbox"></div>
+    </section>
+    <div class="nd-actions">
+      <a class="nd-orig" id="nd-orig" href="#" target="_blank" rel="noopener nofollow">
+        <span data-i18n="dRead">阅读原文</span><span class="nd-orig-arrow" aria-hidden="true">↗</span>
+      </a>
+      <span class="nd-host" id="nd-host"></span>
+    </div>
+    <p class="nd-legal" data-i18n="dLegal">标题、摘要、配图与视频来自原媒体公开的 RSS 与官方嵌入，版权归原作者及原媒体所有；本站只做摘要导读，全文请看原文。若来源方要求下架，请联系 {{EMAIL}}。</p>
+  </article>
+
+  <section class="nd-rel" id="nd-rel" hidden>
+    <h2 class="nd-rel-title" id="nd-rel-title" data-i18n="dRelated">同来源的更多报道</h2>
+    <div class="nd-rel-grid" id="nd-rel-grid"></div>
+  </section>
+
+  <div class="nd-miss" id="nd-miss" hidden>
+    <h1 data-i18n="dMiss">没找到这条新闻</h1>
+    <p data-i18n="dMissDesc">这条可能已经过期（本站只保留最近 14 天的新闻），或者链接有误。</p>
+    <a class="nd-orig" href="{{ASSETS}}index.html#news"><span aria-hidden="true">←</span> <span data-i18n="dBack">返回科技新闻</span></a>
+  </div>
+
+  <noscript>
+    <p class="nd-legal">这个页面需要启用 JavaScript 才能显示新闻详情。<a href="{{ASSETS}}index.html#news">返回科技新闻</a></p>
+  </noscript>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</div>
+        <div class="footer-note" data-zh="{{COPYRIGHT}}" data-en="{{COPYRIGHT_EN}}">{{COPYRIGHT}}</div>
+      </div>
+      <div class="footer-links">{{FOOTER_LINKS}}</div>
+    </div>
+    <div class="footer-wordmark">{{BRAND_WORDMARK}}</div>
+  </div>
+</footer>
+
+<script src="{{ASSETS}}assets/site.js"></script>
+</body>
+</html>

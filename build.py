@@ -6,6 +6,7 @@
 每次改了 apps.json 之后都要重新跑一次，改动才会出现在网页上。
 """
 
+import hashlib
 import json
 import os
 import shutil
@@ -327,6 +328,14 @@ def nav_web_html(direct_apps):
 TZ = timezone(timedelta(hours=8))
 
 
+def news_id(it):
+    """每条新闻的稳定短 id（原链接的 sha1 前 10 位）；详情页地址 news.html?id=xxx。"""
+    nid = (it.get("id") or "").strip()
+    if nid:
+        return nid
+    return hashlib.sha1((it.get("url") or "").encode("utf-8")).hexdigest()[:10]
+
+
 def news_card_html(it, src_by_id, variant="grid"):
     """一条新闻卡片（variant: lead 头条大卡 / side 副稿 / grid 三列流）。
     配图直接引用原站图片地址；来源标签压在图片左上角；标题 + 作者/时间（头条另带一句摘要）。"""
@@ -354,8 +363,11 @@ def news_card_html(it, src_by_id, variant="grid"):
         exc = ""
     author = (it.get("author") or "").strip()
     by = '<span class="nby">%s</span>' % esc(author) if author else ""
+    if it.get("video"):
+        thumb += '<span class="nvid" aria-hidden="true">▶</span>'
+    # 卡片点开进站内详情页（news.html?id=…），原文链接在详情页里
     return (
-        '<a class="ncard ncard-%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s">'
+        '<a class="ncard ncard-%s" href="news.html?id=%s" data-source="%s">'
         '<figure class="nthumb" style="--tint:%s">%s<span class="ntag">%s</span></figure>'
         '<div class="nbody">'
         '<h3 class="ntitle">%s</h3>%s'
@@ -364,7 +376,7 @@ def news_card_html(it, src_by_id, variant="grid"):
         "</div></div></a>"
     ) % (
         variant,
-        esc(it.get("url", "#")),
+        esc(news_id(it)),
         esc(it.get("source", "")),
         esc(tint),
         thumb,
@@ -654,7 +666,7 @@ def main():
     # 条款 / 隐私 / 定价 / 新闻来源（放在根目录，路径不带前缀）
     doc_pages = []
     sources_body = sources_body_html(editions, sources)
-    for name in ("terms", "privacy", "pricing", "sources"):
+    for name in ("terms", "privacy", "pricing", "sources", "news"):
         tpl_path = os.path.join(TPL, name + ".html")
         if not os.path.exists(tpl_path):
             continue
@@ -665,6 +677,7 @@ def main():
                 ASSETS="",
                 NAV_LINKS=nav_links_html("index.html", "", github, email),
                 FOOTER_LINKS=footer_links_html("index.html", "", github, email),
+                LANG_OPTIONS=lang_options,
                 SOURCES_BODY=sources_body,
             ),
         )

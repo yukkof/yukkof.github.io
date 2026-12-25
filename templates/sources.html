@@ -34,8 +34,8 @@
     <span class="doc-eyebrow">Sources &amp; Copyright</span>
     <h1 class="lang-zh">新闻来源与版权说明</h1>
     <h1 class="lang-en">News sources &amp; copyright</h1>
-    <p class="lede lang-zh">首页的科技新闻只是「标题 + 一句短摘要 + 来源 + 时间 + 原站链接」的导览，全文和版权都在原媒体。这一页把现在订阅的 {{SOURCE_COUNT}} 家来源、{{EDITION_COUNT}} 个语言版本和它们的公开 RSS 地址全部列出来。</p>
-    <p class="lede lang-en">Tech news on the homepage is only a pointer: headline, a one-sentence excerpt, source, time and a link back. The full story and all rights stay with the publisher. This page lists all {{SOURCE_COUNT}} sources across {{EDITION_COUNT}} language editions, with their public RSS feeds.</p>
+    <p class="lede lang-zh">首页的科技新闻只是「标题 + 一句短摘要 + 来源 + 时间」的导览：点卡片进本站的摘要详情页，要看全文再去原媒体。全文和版权都在原媒体。这一页把现在订阅的 {{SOURCE_COUNT}} 家来源、{{EDITION_COUNT}} 个语言版本和它们的公开 RSS 地址全部列出来。</p>
+    <p class="lede lang-en">Tech news on the homepage is only a pointer: headline, a one-sentence excerpt, source and time. A card opens a summary page on this site; to read the whole story you go to the publisher. The full text and all rights stay with the publisher. This page lists all {{SOURCE_COUNT}} sources across {{EDITION_COUNT}} language editions, with their public RSS feeds.</p>
     <div class="doc-meta">
       <span class="lang-zh">更新于 2026 年 12 月 25 日</span>
       <span class="lang-en">Updated 25 December 2026</span>
@@ -59,14 +59,16 @@
           <li><strong>标题、作者（有就写）、来源媒体、发布时间</strong>；</li>
           <li><strong>一句短摘要</strong>（按语言截到 70–120 字左右，不是全文）；</li>
           <li><strong>一张分享配图</strong>：直接引用原媒体 CDN 上的图片地址（热链），本站不下载、不转存、不去水印；</li>
-          <li><strong>原文链接</strong>：点卡片上的任意位置都会跳到原媒体的文章页。</li>
+          <li><strong>本站的摘要详情页</strong>（news.html?id=…）：点卡片进入，里面是标题、来源、作者、时间、稍长一点的摘要（仍只是 RSS 自带 description 截到 200–420 字）、同一张外链大图，以及「阅读原文」按钮；</li>
+          <li><strong>RSS 里自带的视频</strong>（部分来源有）：只嵌入原媒体公开的官方播放器（YouTube / Vimeo / Bilibili）或它自己给出的 mp4/webm 直链，点封面才加载；本站不下载视频、不转存；</li>
+          <li><strong>原文链接</strong>：详情页最显眼的是「阅读原文」，点开新标签页进入原媒体的文章页，全文都在那里。</li>
         </ul>
-        <p>页面不转载全文、不保存原站图片、不提供「阅读全文」以外的替代阅读方式。</p>
+        <p>页面不转载全文、不保存原站图片与视频、不做原站的镜像；详情页只是把 RSS 里本来就公开的那点摘要排得更清楚，并且始终把读者送回原文。</p>
       </section>
 
       <section>
         <h2>3. 版权归谁</h2>
-        <p>所有新闻的文字、标题、摘要与配图的版权归<strong>原作者及原来源媒体</strong>所有。本站只做标题与短摘要的引用导读，并注明来源、附上原文链接，属于「适当引用」的范畴；如果某位作者或某家媒体不希望被收录，联系我们后会立即删除对应条目或整个来源。</p>
+        <p>所有新闻的文字、标题、摘要、配图与视频的版权归<strong>原作者及原来源媒体</strong>所有。本站只做标题与短摘要的引用导读，并注明来源、附上原文链接，属于「适当引用」的范畴；如果某位作者或某家媒体不希望被收录，联系我们后会立即删除对应条目或整个来源。</p>
         <div class="callout">
           <p><strong>下架 / 版权联系：</strong><a href="mailto:{{EMAIL}}">{{EMAIL}}</a>（运营者：黄彧）。来信请注明媒体名称与文章链接，一般 48 小时内处理。</p>
         </div>
@@ -102,14 +104,16 @@
           <li><strong>Headline, byline (when provided), publisher and publish time</strong>;</li>
           <li><strong>One short excerpt</strong> (roughly 70–120 characters by language — never the full text);</li>
           <li><strong>One share image</strong> hot-linked straight from the publisher's CDN — nothing is downloaded, re-hosted or watermarked;</li>
-          <li><strong>A link to the original article</strong>: every card opens the publisher's page.</li>
+          <li><strong>A summary page on this site</strong> (<code>news.html?id=…</code>): a card opens it, showing headline, publisher, byline, time, a slightly longer excerpt (still only the feed's own description, cut to 200–420 characters), the same hot-linked image and a prominent “Read the original” button;</li>
+          <li><strong>Video when the feed carries one</strong> (some sources do): only the publisher's official embed (YouTube / Vimeo / Bilibili) or its own direct mp4/webm link — loaded on click; nothing is downloaded or re-hosted;</li>
+          <li><strong>A link to the original article</strong>: the obvious button on the summary page opens the publisher's article in a new tab — that is where the full story lives.</li>
         </ul>
-        <p>We do not repost full articles, store images on our servers, or offer any substitute for reading the original.</p>
+        <p>We do not repost full articles, store images or video on our servers, or mirror publishers' sites; the summary page only lays out the excerpt the public feed already provides and always sends readers back to the original.</p>
       </section>
 
       <section>
         <h2>3. Who owns the copyright</h2>
-        <p>All headlines, excerpts and photos belong to the <strong>original authors and publishers</strong>. This site only quotes a headline and a short excerpt with clear attribution and a link back. If an author or publisher would rather not be included, contact us and we will remove the item or the whole source promptly.</p>
+        <p>All headlines, excerpts, photos and video belong to the <strong>original authors and publishers</strong>. This site only quotes a headline and a short excerpt with clear attribution and a link back. If an author or publisher would rather not be included, contact us and we will remove the item or the whole source promptly.</p>
         <div class="callout">
           <p><strong>Takedown / copyright contact:</strong> <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> (operator: Huang Yu). Please include the publisher and the article link; we usually act within 48 hours.</p>
         </div>
