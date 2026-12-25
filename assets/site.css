@@ -5914,3 +5914,89 @@ body.home.tts-open {
     display: none;
   }
 }
+
+
+/* ============================================================
+   MOBILE-TOPCLEAN-1226（用户 12-26 凌晨）：
+   · 竖屏（<=760px）顶部不再单独出现那 3 个「网页版」胶囊（.side-web 原卡片隐藏），
+     网页版入口改到每一块「我的软件」卡片底部一行小链接（由 site.js 的 .mob-web 生成）；
+   · 同时把文字导航（新闻 / 我的软件 / 联系）继续藏住（<=980px 已在 NAV-MOBILE-1225 里）。
+   ============================================================ */
+@media (max-width: 760px) {
+  body.home .home-side .side-web {
+    display: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.home .ed .side-store.in-flow .mob-web,
+  body.home .side-store.in-flow.mob-ad .mob-web {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 7px;
+    margin: 2px 0 0;
+    padding: 9px 0 2px;
+    border-top: 1px solid var(--border);
+  }
+  body.home .ed .side-store.in-flow .mob-web-k,
+  body.home .side-store.in-flow.mob-ad .mob-web-k {
+    flex: 0 0 100%;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--fg-3);
+  }
+  body.home .ed .side-store.in-flow .mob-web .sapp,
+  body.home .side-store.in-flow.mob-ad .mob-web .sapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 4px 9px 4px 5px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  body.home .ed .side-store.in-flow .mob-web .app-icon,
+  body.home .side-store.in-flow.mob-ad .mob-web .app-icon {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    border-radius: 5px;
+    font-size: 10px;
+  }
+  body.home .ed .side-store.in-flow .mob-web .sapp-txt,
+  body.home .side-store.in-flow.mob-ad .mob-web .sapp-txt {
+    width: auto;
+    min-width: 0;
+  }
+  body.home .ed .side-store.in-flow .mob-web .sapp-txt b,
+  body.home .side-store.in-flow.mob-ad .mob-web .sapp-txt b {
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--fg-2);
+  }
+  body.home .ed .side-store.in-flow .mob-web .sapp-nm-full,
+  body.home .side-store.in-flow.mob-ad .mob-web .sapp-nm-full {
+    display: none;
+  }
+  body.home .ed .side-store.in-flow .mob-web .sapp-nm-short,
+  body.home .side-store.in-flow.mob-ad .mob-web .sapp-nm-short {
+    display: inline;
+  }
+  body.home .ed .side-store.in-flow .mob-web .sapp-tag,
+  body.home .ed .side-store.in-flow .mob-web .sapp-go,
+  body.home .side-store.in-flow.mob-ad .mob-web .sapp-tag,
+  body.home .side-store.in-flow.mob-ad .mob-web .sapp-go {
+    display: none !important;
+  }
+  /* 网页版卡片被藏起来后，右栏位不再留空白间隔 */
+  body.home .home-side:empty {
+    display: none;
+  }
+}

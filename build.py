@@ -907,8 +907,34 @@ def read(path):
         return f.read()
 
 
+_ASSET_VER = {}
+
+
+def _asset_ver(rel):
+    """ASSET-VER-1226：给 site.css / site.js / doc.css 带一个内容哈希 ?v=xxx，
+    避免浏览器继续用旧缓存（改完样式用户那边要强刷才生效的问题）。"""
+    if rel not in _ASSET_VER:
+        try:
+            with open(os.path.join(BASE, rel), "rb") as f:
+                _ASSET_VER[rel] = hashlib.md5(f.read()).hexdigest()[:8]
+        except Exception:
+            _ASSET_VER[rel] = ""
+    return _ASSET_VER[rel]
+
+
+def bust_assets(html):
+    def rep(m):
+        rel = m.group(1)
+        v = _asset_ver("assets/" + rel)
+        return ('assets/%s?v=%s"' % (rel, v)) if v else m.group(0)
+
+    return re.sub(r'assets/((?:site|doc)\.(?:css|js))"', rep, html)
+
+
 def write(path, content):
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if path.endswith(".html"):
+        content = bust_assets(content)
     # 固定写 LF：Windows 本地 build 与 GitHub Actions（Linux）产出一致，避免整文件换行符来回改写  /* newline_always_lf */
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)

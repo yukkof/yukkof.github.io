@@ -1277,9 +1277,47 @@
      —— 头条区（5 条）之后放一块；最新报道里每 6 条新闻再插一块（.mob-ad 克隆块）；
      桌面端（>760px）全部收回右栏。窗口缩放 / 切语言 / 切领域 / 展开更多都会自动重排。 */
   var sideStore = document.querySelector(".home-side .side-store");
+  var sideWeb = document.querySelector(".home-side .side-web");
   var homeSide = document.querySelector(".home-side");
   var mqMobile = window.matchMedia("(max-width: 760px)");
   var ADS_EVERY = 6;
+
+  /* MOBILE-TOPCLEAN-1226：手机端顶部不再单列「网页版」3 个胶囊；
+     改成把网页版入口折进每一块「我的软件」卡片底部（网页版 · 一件清单 / Curvora / Arcuva），
+     桌面端右栏的网页版卡片保持原样。 */
+  function makeWebRow() {
+    if (!sideWeb) return null;
+    var links = sideWeb.querySelectorAll(".side-apps a.sapp");
+    if (!links.length) return null;
+    var wrap = document.createElement("div");
+    wrap.className = "mob-web";
+    var lab = document.createElement("span");
+    lab.className = "mob-web-k";
+    lab.setAttribute("data-i18n", "webTitle");
+    lab.textContent = (window.__i18n && window.__i18n.webTitle) || "网页版 · 直接登录";
+    wrap.appendChild(lab);
+    Array.prototype.forEach.call(links, function (a) {
+      var c = a.cloneNode(true);
+      c.classList.add("mob-web-a");
+      c.removeAttribute("id");
+      Array.prototype.forEach.call(c.querySelectorAll("[id]"), function (el) { el.removeAttribute("id"); });
+      wrap.appendChild(c);
+    });
+    return wrap;
+  }
+
+  function decorateStoreBlock(block, wantWeb) {
+    if (!block) return;
+    Array.prototype.forEach.call(block.querySelectorAll(".mob-web"), function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    if (!wantWeb) return;
+    var row = makeWebRow();
+    if (!row) return;
+    var note = block.querySelector(".side-note");
+    if (note) block.insertBefore(row, note);
+    else block.appendChild(row);
+  }
 
   function makeAdSlot() {
     var slot = sideStore.cloneNode(true);
@@ -1307,9 +1345,11 @@
       sideStore.classList.add("in-flow");
       var latest = panel.querySelector(".ed-latest");
       if (latest && sideStore.parentNode !== panel) panel.insertBefore(sideStore, latest);
+      decorateStoreBlock(sideStore, true);
     } else {
       sideStore.classList.remove("in-flow");
       if (sideStore.parentNode !== homeSide) homeSide.appendChild(sideStore);
+      decorateStoreBlock(sideStore, false);
     }
 
     var grid = panel.querySelector(".ed-grid");
@@ -1342,6 +1382,9 @@
     for (var j = 0; j < stops.length; j++) {
       grid.insertBefore(makeAdSlot(), stops[j].nextSibling);
     }
+    Array.prototype.forEach.call(panel.querySelectorAll(".side-store.mob-ad"), function (n) {
+      decorateStoreBlock(n, true);
+    });
   }
 
   function placeStore() {
