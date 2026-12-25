@@ -6000,3 +6000,201 @@ body.home.tts-open {
     display: none;
   }
 }
+
+
+/* ============================================================
+   TTS-BAR-POLISH-1226（用户 12-26 凌晨）：底部朗读播放条整体美化
+   · 桌面端压成两行：上排 = 控制胶囊（上一条 / 暂停 / 下一条）+ 标题 + 关闭；
+     下排 = 进度条 + 右侧「声音 / 语速」两个圆角胶囊下拉（不再多占一行）；
+   · 播放控件收进一个浅底胶囊里，主按钮保持黑白圆形；下拉去边框改浅底胶囊，聚焦用柔和光圈；
+   · 手机端（<=600px）：进度条独占一行，声音 / 语速并排在下。
+   ============================================================ */
+.tts-bar {
+  width: min(720px, calc(100vw - 24px));
+  padding: 12px 14px 11px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tts-row {
+  gap: 12px;
+}
+
+.tts-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.tts-btn {
+  width: 32px;
+  height: 32px;
+  color: var(--fg-2);
+}
+
+.tts-btn:hover {
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--fg);
+}
+
+.tts-btn.tts-main {
+  width: 36px;
+  height: 36px;
+  margin: 0 1px;
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+}
+
+.tts-btn.tts-main:hover {
+  opacity: 0.9;
+}
+
+.tts-btn.tts-close {
+  width: 32px;
+  height: 32px;
+  color: var(--fg-3);
+}
+
+.tts-info {
+  padding: 0;
+}
+
+.tts-title {
+  font-size: 14px;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.tts-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  gap: 7px;
+  letter-spacing: 0.01em;
+}
+
+.tts-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+.tts-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.tts-bottom .tts-progress {
+  flex: 1 1 auto;
+  min-width: 80px;
+  margin: 0;
+}
+
+.tts-bottom .tts-opts {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.tts-bottom .tts-opt {
+  gap: 6px;
+  font-size: 11px;
+}
+
+.tts-bottom .tts-opt-k {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.tts-bottom .tts-sel {
+  height: 28px;
+  padding: 0 25px 0 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: var(--surface-2);
+  background-position: right 9px center;
+  font-size: 11.5px;
+  font-weight: 620;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+
+.tts-bottom .tts-sel:hover {
+  border-color: var(--border);
+  background-color: var(--surface);
+}
+
+.tts-bottom .tts-sel:focus-visible {
+  outline: none;
+  border-color: var(--border-strong);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tts-bottom .tts-voice {
+  max-width: 188px;
+}
+
+.tts-bottom .tts-rate {
+  padding-right: 25px;
+}
+
+[dir="rtl"] .tts-bottom .tts-sel {
+  padding: 0 11px 0 25px;
+  background-position: left 9px center;
+}
+
+@media (max-width: 600px) {
+  .tts-bar {
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    padding: 10px 11px 10px;
+    border-radius: 16px;
+  }
+  .tts-row {
+    gap: 9px;
+  }
+  .tts-ctl {
+    padding: 2px;
+  }
+  .tts-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .tts-btn.tts-main {
+    width: 36px;
+    height: 36px;
+  }
+  .tts-title {
+    font-size: 12.5px;
+  }
+  .tts-bottom {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .tts-bottom .tts-progress {
+    flex: 1 1 100%;
+  }
+  .tts-bottom .tts-opts {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .tts-bottom .tts-voice {
+    max-width: 128px;
+  }
+  .tts-bottom .tts-sel {
+    height: 26px;
+  }
+}

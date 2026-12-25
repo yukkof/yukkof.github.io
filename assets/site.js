@@ -2914,20 +2914,24 @@
     }).join("");
     barEl.innerHTML =
       '<div class="tts-row">' +
-        '<button class="tts-btn" type="button" data-act="prev">' + SVG_PREV + '</button>' +
-        '<button class="tts-btn tts-main" type="button" data-act="toggle">' + SVG_PLAY + SVG_PAUSE + '</button>' +
-        '<button class="tts-btn" type="button" data-act="next">' + SVG_NEXT + '</button>' +
+        '<div class="tts-ctl">' +
+          '<button class="tts-btn" type="button" data-act="prev">' + SVG_PREV + '</button>' +
+          '<button class="tts-btn tts-main" type="button" data-act="toggle">' + SVG_PLAY + SVG_PAUSE + '</button>' +
+          '<button class="tts-btn" type="button" data-act="next">' + SVG_NEXT + '</button>' +
+        '</div>' +
         '<div class="tts-info"><div class="tts-title"></div><div class="tts-sub">' +
           '<span class="tts-count"></span><span class="tts-sep" aria-hidden="true">·</span><span class="tts-status"></span>' +
         '</div></div>' +
         '<button class="tts-btn tts-close" type="button" data-act="stop">' + SVG_X + '</button>' +
       '</div>' +
-      '<input class="tts-progress" type="range" min="0" max="1000" step="1" value="0">' +
-      '<div class="tts-opts">' +
-        '<label class="tts-opt"><span class="tts-opt-k tts-voice-k"></span>' +
-          '<select class="tts-sel tts-voice" aria-label="Voice"></select></label>' +
-        '<label class="tts-opt"><span class="tts-opt-k tts-rate-k"></span>' +
-          '<select class="tts-sel tts-rate" aria-label="Speed">' + rateOpts + '</select></label>' +
+      '<div class="tts-bottom">' +
+        '<input class="tts-progress" type="range" min="0" max="1000" step="1" value="0">' +
+        '<div class="tts-opts">' +
+          '<label class="tts-opt"><span class="tts-opt-k tts-voice-k"></span>' +
+            '<select class="tts-sel tts-voice" aria-label="Voice"></select></label>' +
+          '<label class="tts-opt"><span class="tts-opt-k tts-rate-k"></span>' +
+            '<select class="tts-sel tts-rate" aria-label="Speed">' + rateOpts + '</select></label>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(barEl);
     els.title = barEl.querySelector(".tts-title");
