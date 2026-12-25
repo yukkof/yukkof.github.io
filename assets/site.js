@@ -334,3 +334,44 @@
   setEdition(savedLang === "en" && panelOf("en") ? "en" : panels[0].getAttribute("data-ed"));
   renderTimes();
 })();
+
+/* ---------------- 导航高亮：滚动到新闻 / 软件区时对应链接点亮 ---------------- */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var pairs = [];
+  links.forEach(function (a) {
+    var href = a.getAttribute("href") || "";
+    var m = href.match(/#(news|library)$/);
+    if (!m) return;
+    var sec = document.getElementById(m[1]);
+    if (!sec) return;
+    pairs.push({ a: a, sec: sec });
+  });
+  if (!pairs.length) return;
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var line = 132; /* 导航下沿往下一点 */
+    var current = null;
+    pairs.forEach(function (p) {
+      var top = p.sec.getBoundingClientRect().top;
+      if (top <= line) current = p;
+    });
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+      current = pairs[pairs.length - 1];
+    }
+    pairs.forEach(function (p) {
+      p.a.classList.toggle("is-active", p === current);
+    });
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
