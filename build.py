@@ -10,6 +10,7 @@ import json
 import os
 import shutil
 import sys
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -280,20 +281,20 @@ def changelog_html(app):
 
 
 def app_row_html(app):
-    """右侧软件栏的一行：图标 + 名字 + 一句介绍。"""
+    """右侧软件栏的一行：图标 + 名字 + 一句介绍。
+    带 direct=true + href 的网页版软件：点一下直接打开对应网页（新窗口）。"""
     slug = app["slug"]
     name = app.get("name", "")
     name_en = app.get("nameEn") or name
     tagline = app.get("tagline", "")
     tagline_en = app.get("taglineEn") or tagline
-    return (
-        '<a class="sapp" href="apps/%s/index.html">%s'
+    body = (
+        "%s"
         '<span class="sapp-txt">'
         '<b data-zh="%s" data-en="%s">%s</b>'
         '<span class="sapp-tag" data-zh="%s" data-en="%s">%s</span>'
-        "</span></a>"
+        "</span>"
     ) % (
-        esc(slug),
         icon_html(app, "sm"),
         esc(name),
         esc(name_en),
@@ -302,6 +303,12 @@ def app_row_html(app):
         esc(tagline_en),
         esc(tagline),
     )
+    if app.get("direct") and app.get("href"):
+        return (
+            '<a class="sapp sapp-direct" href="%s" target="_blank" rel="noopener">'
+            '%s<span class="sapp-go" aria-hidden="true">↗</span></a>'
+        ) % (esc(app["href"]), body)
+    return '<a class="sapp" href="apps/%s/index.html">%s</a>' % (esc(slug), body)
 
 
 # ---------------- 科技新闻 ----------------
@@ -363,12 +370,15 @@ def edition_panel_html(ed, items, src_by_id, first):
     """一个语言版本：1 条头条大卡 + 三列图文卡片流 + 展开更多。"""
     eid = ed.get("id", "zh")
     hid = "" if first else " hidden"
+    attrs = ' lang="%s"' % esc(eid)
+    if ed.get("dir"):
+        attrs += ' dir="%s"' % esc(ed.get("dir"))
     if not items:
         return (
             '<div class="ed" data-ed="%s"%s>'
             '<p class="news-empty" data-zh="这个版本暂时没抓到新闻，稍后再来看看。" '
             'data-en="This edition could not be loaded right now — check back soon.">'
-            "这个版本暂时没抓到新闻，稍后再来看看。</p></div>" % (esc(eid), hid)
+            "这个版本暂时没抓到新闻，稍后再来看看。</p></div>" % (esc(eid), hid + attrs)
         )
     hero = news_card_html(items[0], src_by_id, lead=True)
     rest = "".join(news_card_html(it, src_by_id) for it in items[1:])
@@ -378,7 +388,7 @@ def edition_panel_html(ed, items, src_by_id, first):
         '<div class="ed-grid">%s</div>'
         '<div class="ed-more-wrap"><button class="btn btn-ghost ed-more" type="button">展开更多</button></div>'
         "</div>"
-    ) % (esc(eid), hid, hero, rest)
+    ) % (esc(eid), hid + attrs, hero, rest)
 
 
 def edition_tabs_html(editions, first_id):
@@ -386,10 +396,20 @@ def edition_tabs_html(editions, first_id):
     for ed in editions:
         eid = ed.get("id", "")
         out.append(
-            '<button class="ed-tab" type="button" role="tab" data-ed="%s" aria-pressed="%s">%s</button>'
-            % (esc(eid), "true" if eid == first_id else "false", esc(ed.get("label") or eid))
+            '<button class="ed-tab" type="button" role="tab" lang="%s" data-ed="%s" aria-pressed="%s">%s</button>'
+            % (esc(eid), esc(eid), "true" if eid == first_id else "false", esc(ed.get("label") or eid))
         )
     return "".join(out)
+
+
+# 品牌标记：暖色渐变小方块 + 白色 Y（用户选定的样式，favicon 同款）
+BRAND_MARK_HTML = (
+    '<span class="mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 64 64" fill="none">'
+    '<path fill="currentColor" d="M17.5 20.5c3.4 3.1 9.6 8 14 13.3 3.6-5.3 9.8-10.2 14.2-13.3 '
+    "2-1.6 5.6-2.8 8.3-3.4-1.4 5.3-5 10.4-8.9 15.5-3.1 4-6.9 7.6-9.5 10.3v12.6c0 2.4-1.6 4.2-4 4.2"
+    "s-4-1.8-4-4.2V42.9c-2.6-2.7-6.5-6.3-9.7-10.3-3.8-5.1-7.4-10.2-8.8-15.5 2.7.6 6.2 1.8 8.4 3.4z\"/>"
+    "</svg></span>"
+)
 
 
 def news_chips_html(sources, items):
@@ -408,6 +428,41 @@ def news_chips_html(sources, items):
             % (esc(s["id"]), esc(s.get("lang", "zh")), esc(s.get("name", s["id"])))
         )
     return "".join(chips), count
+
+
+def sources_body_html(editions, sources):
+    """新闻来源与版权说明页：按语言版本列出每家媒体的官网 + 公开 RSS 地址。"""
+    by_lang = {}
+    for s in sources:
+        by_lang.setdefault(s.get("lang", "zh"), []).append(s)
+    blocks = []
+    for ed in editions:
+        lst = by_lang.get(ed.get("id")) or []
+        if not lst:
+            continue
+        rows = []
+        for s in lst:
+            feed = s.get("feed", "")
+            host = urllib.parse.urlparse(feed).netloc
+            home = ("https://" + host) if host else feed
+            rows.append(
+                '<a class="src-row" href="%s" target="_blank" rel="noopener nofollow">'
+                '<span class="src-dot" style="--tint:%s"></span>'
+                '<span class="src-main"><b>%s</b><span class="src-feed">%s</span></span>'
+                '<span class="src-go">RSS ↗</span></a>'
+                % (esc(home), esc(s.get("tint", "#5b6472")), esc(s.get("name", s.get("id", ""))), esc(feed))
+            )
+        blocks.append(
+            '<section class="src-group"%s><h2>%s<span class="src-count">%d</span></h2>'
+            '<div class="src-list">%s</div></section>'
+            % (
+                (' dir="rtl"' if ed.get("dir") == "rtl" else ""),
+                esc(ed.get("label") or ed.get("id")),
+                len(lst),
+                "".join(rows),
+            )
+        )
+    return "".join(blocks)
 
 
 # ---------------- 导航与页脚链接 ----------------
@@ -432,7 +487,8 @@ def footer_links_html(home, assets, github, email):
         '<a href="%spricing.html" data-zh="定价" data-en="Pricing">定价</a>'
         '<a href="%sterms.html" data-zh="服务条款" data-en="Terms">服务条款</a>'
         '<a href="%sprivacy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a>'
-    ) % (home, home, assets, assets, assets, assets)
+        '<a href="%ssources.html" data-zh="新闻来源" data-en="News sources">新闻来源</a>'
+    ) % (home, home, assets, assets, assets, assets, assets)
     if email:
         links += '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
     return links
@@ -464,6 +520,7 @@ def main():
 
     site = data.get("site", {})
     apps = [a for a in data.get("apps", []) if a.get("slug")]
+    page_apps = [a for a in apps if not a.get("direct")]
     year = datetime.now().year
 
     # ---- 科技新闻：只读各家公开 RSS，失败自动退回本地缓存 ----
@@ -520,9 +577,17 @@ def main():
                 platforms.append(p)
     platforms.sort()
 
-    side_apps = "".join(app_row_html(a) for a in apps).replace("{{ASSETS}}", "") or (
-        '<p class="side-empty">还没有软件，去 data/apps.json 里加一个吧。</p>'
-    )
+    store_apps = [a for a in apps if not a.get("direct")]
+    direct_apps = [a for a in apps if a.get("direct")]
+    side_apps = "".join(app_row_html(a) for a in store_apps).replace("{{ASSETS}}", "")
+    if direct_apps:
+        side_apps += (
+            '<div class="side-sep" data-zh="网页版 · 点开直接用" data-en="Web apps · open instantly">'
+            "网页版 · 点开直接用</div>"
+        )
+        side_apps += "".join(app_row_html(a) for a in direct_apps).replace("{{ASSETS}}", "")
+    if not side_apps:
+        side_apps = '<p class="side-empty">还没有软件，去 data/apps.json 里加一个吧。</p>'
 
     github = (site.get("github") or "").strip()
     email = (site.get("email") or "").strip()
@@ -541,6 +606,9 @@ def main():
         "SITE_NAME": esc(site.get("name", "我的软件")),
         "SITE_NAME_EN": esc(site.get("nameEn", "") or site.get("name", "我的软件")),
         "BRAND_LETTER": esc(site.get("brandLetter", "S")),
+        "BRAND_MARK": BRAND_MARK_HTML,
+        "BRAND_WORDMARK": esc((site.get("nameEn") or site.get("name") or "yukkof").lower()),
+        "EDITION_COUNT": len(active_editions),
         "TAGLINE": esc(site.get("tagline", "")),
         "TAGLINE_EN": esc(site.get("taglineEn", "") or site.get("tagline", "")),
         "TAGLINE_1": esc(t1),
@@ -575,9 +643,10 @@ def main():
     )
     write(os.path.join(BASE, "index.html"), index_html)
 
-    # 条款 / 隐私 / 定价（放在根目录，路径不带前缀）
+    # 条款 / 隐私 / 定价 / 新闻来源（放在根目录，路径不带前缀）
     doc_pages = []
-    for name in ("terms", "privacy", "pricing"):
+    sources_body = sources_body_html(editions, sources)
+    for name in ("terms", "privacy", "pricing", "sources"):
         tpl_path = os.path.join(TPL, name + ".html")
         if not os.path.exists(tpl_path):
             continue
@@ -588,12 +657,13 @@ def main():
                 ASSETS="",
                 NAV_LINKS=nav_links_html("index.html", "", github, email),
                 FOOTER_LINKS=footer_links_html("index.html", "", github, email),
+                SOURCES_BODY=sources_body,
             ),
         )
         write(os.path.join(BASE, name + ".html"), doc)
         doc_pages.append(name + ".html")
 
-    for a in apps:
+    for a in page_apps:
         body = render(
             app_tpl,
             dict(
@@ -630,7 +700,7 @@ def main():
             prev_generated = []
     except Exception:
         prev_generated = []
-    keep = set(a["slug"] for a in apps)
+    keep = set(a["slug"] for a in page_apps)
     apps_dir = os.path.join(BASE, "apps")
     if os.path.isdir(apps_dir):
         for d in os.listdir(apps_dir):
@@ -642,8 +712,8 @@ def main():
     except Exception:
         pass
 
-    print("生成完成：%d 个软件页面 + 1 个首页；新闻 %d 条（%d 个来源，更新于 %s）" % (
-        len(apps), len(news_items), source_count, news_updated))
+    print("生成完成：%d 个软件页面 + 1 个首页（另有 %d 个网页版直达入口）；新闻 %d 条（%d 个来源，更新于 %s）" % (
+        len(page_apps), len(direct_apps), len(news_items), source_count, news_updated))
     if doc_pages:
         print("文档页：" + "、".join(doc_pages))
     print("首页：%s" % os.path.join(BASE, "index.html"))

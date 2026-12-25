@@ -58,7 +58,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Malgun Gothic",
+    "Apple SD Gothic Neo", "Noto Sans KR", "Tahoma", "Noto Sans Arabic", sans-serif;
   font-size: 15.5px;
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
@@ -176,24 +177,20 @@ body.home .nav {
   opacity: 0.82;
 }
 
-/* 品牌标记：单色圆角方块 + Y 字，跟页面里的「白底黑字」按钮同一套语言 */
+/* 品牌标记：暖色渐变圆角方块 + 白色 Y 徽标（跟 favicon 同款，2026-12-25 按老板选定的样式） */
 .brand .mark {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
   display: grid;
   place-items: center;
-  color: var(--bg);
-  background: var(--fg);
-  box-shadow: 0 2px 8px -3px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  background: linear-gradient(135deg, #ffbb3a 0%, #ff5f2e 52%, #e02b74 100%);
+  box-shadow: 0 4px 12px -4px rgba(255, 95, 46, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .brand .mark svg {
   display: block;
-}
-
-[data-theme="light"] .brand .mark {
-  box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.5);
 }
 
 /* 链接居中，左右两边分量平衡 */
@@ -793,8 +790,8 @@ body.home .nav {
 
 .footer-wordmark {
   margin-top: 54px;
-  font-size: clamp(52px, 12vw, 150px);
-  line-height: 0.84;
+  font-size: clamp(46px, 10.5vw, 132px);
+  line-height: 0.9;
   font-weight: 680;
   letter-spacing: -0.055em;
   text-align: center;
@@ -1294,28 +1291,36 @@ body.home .nav {
 }
 
 
-/* ---------- 一件清单横幅 ---------- */
-.potato-band { padding: 72px 0 10px; }
-.pb-card {
-  display: flex; align-items: center; gap: 18px;
-  padding: 18px 22px; border: 1px solid var(--border);
-  border-radius: var(--radius); background: var(--surface);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+/* ---------- 右侧栏：网页版直达行 ---------- */
+.side-sep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 8px 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.05em;
+  color: var(--fg-3);
 }
-.pb-ico {
-  width: 46px; height: 46px; flex: 0 0 46px; border-radius: 14px;
-  display: grid; place-items: center; font-size: 23px;
-  background: linear-gradient(145deg, rgba(194,105,31,.30), rgba(224,138,60,.10));
-  border: 1px solid rgba(224,138,60,.28);
+
+.sapp-go {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 4px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--fg-3);
+  opacity: 0.6;
+  transition: color 0.18s var(--ease), opacity 0.18s var(--ease),
+    transform 0.18s var(--ease);
 }
-.pb-txt { min-width: 0; flex: 1; }
-.pb-txt b { display: block; font-size: 15.5px; letter-spacing: .2px; margin-bottom: 3px; }
-.pb-txt p { margin: 0; font-size: 13px; color: var(--fg-2); line-height: 1.65; }
-.pb-go { flex: 0 0 auto; }
-@media (max-width: 720px) {
-  .pb-card { flex-wrap: wrap; gap: 14px; padding: 16px 18px; }
-  .pb-txt { flex: 1 1 100%; order: 3; }
-  .pb-go { margin-left: auto; }
+
+.sapp-direct:hover .sapp-go {
+  color: var(--accent);
+  opacity: 1;
+  transform: translate(1px, -1px);
 }
 
 /* ---------- 区块标题（科技新闻 / 我的软件） ---------- */
@@ -1440,6 +1445,7 @@ body.home .nav {
 }
 
 .sapp-txt {
+  flex: 1 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1497,32 +1503,43 @@ body.home .nav {
 
 .news-bar {
   display: flex;
-  align-items: center;
-  gap: 10px 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   margin-bottom: 22px;
 }
 
-/* 语言版本切换 */
+/* 语言版本切换：10 个版本一行排开，窄屏可横向滑动 */
 .ed-tabs {
   display: inline-flex;
-  gap: 3px;
+  align-items: center;
+  gap: 2px;
   padding: 4px;
+  max-width: 100%;
+  overflow-x: auto;
   border-radius: 100px;
   border: 1px solid var(--border);
   background: var(--surface);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ed-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .ed-tab {
+  flex: 0 0 auto;
   height: 32px;
-  padding: 0 15px;
+  padding: 0 11px;
   border: 0;
   border-radius: 100px;
   background: transparent;
   color: var(--fg-2);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 560;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.18s var(--ease), color 0.18s var(--ease);
 }
@@ -1537,8 +1554,22 @@ body.home .nav {
 }
 
 .news-bar .chips {
-  margin-left: auto;
+  margin-left: 0;
   gap: 6px;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.news-bar .chips::-webkit-scrollbar {
+  display: none;
+}
+
+.news-bar .chips .chip {
+  flex: 0 0 auto;
 }
 
 .news-bar .chip {
@@ -1758,6 +1789,21 @@ body.home .nav {
 
 [data-theme="light"] .news-note {
   color: var(--fg-2);
+}
+
+.news-src-link {
+  margin-top: 6px;
+}
+
+.news-src-link a {
+  color: var(--fg-2);
+  border-bottom: 1px solid var(--border-strong);
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.news-src-link a:hover {
+  color: var(--fg);
+  border-bottom-color: var(--fg-3);
 }
 
 .news-empty {

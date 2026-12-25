@@ -120,53 +120,67 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
 是页面自带的词典，不用你管，自动跟着切。
 
 ────────────────────────────────────────
-九、科技新闻是怎么来的（2026-12-25 更新：图文卡片 + 三语版本）
+九、科技新闻是怎么来的（2026-12-25 大改版：十语版本 + 图文卡片 + 只收有图的）
 ────────────────────────────────────────
-首页布局：左边大部分面积是「科技新鲜事」图文新闻流（一条头条大图 + 三列卡片），
-右边一列是「我的软件」：一行一个，图标 + 名字 + 一句介绍，点一下进详情页。
+首页布局：左边大部分面积是「科技新鲜事」图文新闻流（一条头条大卡 + 三列卡片），
+右边一列是「我的软件」：一行一个，图标 + 名字 + 一句介绍；最下面三行是网页版软件，
+点一下直接打开对应网页（新标签页），不再放在页面底部横幅里。
 
 【新闻从哪来】
   data/news_sources.json   新闻源清单 + 语言版本（想加/换媒体，改这个文件）
   news.py                  抓取脚本：只读各家媒体公开提供的 RSS
   data/news.json           抓取结果缓存（自动生成，不要手改）
 
-  现在订阅了 12 家、三个语言版本（全部是媒体自己公开的 RSS 地址）：
-    中文版    IT之家、少数派、爱范儿、虎嗅
-    English   The Verge、TechCrunch、Ars Technica、Engadget、Hacker News
-    日本語    GIZMODO JP、Mogura VR、ASCII.jp
+  现在订阅了 42 家、10 个语言版本（全部是媒体自己公开的 RSS 地址；共 244 条，条条带图）：
+    中文      IT之家、少数派、爱范儿、虎嗅、钛媒体、unwire.hk              （6 家）
+    English   The Verge、TechCrunch、Ars Technica、Engadget、Wired、
+              Android Authority、BBC Technology                         （7 家）
+    日本語    GIZMODO JP、Mogura VR、ASCII.jp、ITmedia News              （4 家）
+    한국어    ITWorld Korea、Bloter、GeekNews、VentureSquare             （4 家）
+    Español   Xataka、Hipertextual、Genbeta、El País Tecnología          （4 家）
+    Français  Numerama、Frandroid、Les Numériques、
+              Le Monde Informatique                                    （4 家）
+    Deutsch   heise online、Golem.de、ComputerBase                     （3 家）
+    Português Olhar Digital、Showmetech、MacMagazine、Mundo Conectado     （4 家）
+    Русский   Habr、3DNews、iXBT                                      （3 家）
+    العربية   أراجيك、عالم التقنية、عرب هاردوير                          （3 家）
+  某一家暂时抓不到 / 返回解析失败，就少那一家，不影响其它家。
 
 【配图从哪来（重点）】
   顺序找，找到就停：
     1. RSS 里自带的图：media:content / media:thumbnail / enclosure / 正文里的 <img>；
     2. RSS 里没图时，打开这篇原文的网页，读它公开的分享图 og:image / twitter:image；
        （IT之家这种没有 og:image 的，取原文正文里的第一张图）
-    3. 还是没有（比如虎嗅有些文章网页是脚本渲染的、Hacker News 本身是链接列表），
-       就留空 —— 页面上用该来源的色块代替（比如「虎」「Y」），不硬凑图、不用假图。
+    3. 还是没有（比如虎嗅有些文章网页是脚本渲染的）：这条直接不收录。
+       —— 2026-12-25 起「没有配图的新闻不上页面」，不再用色块占位。
   图片地址直接引用对方 CDN 的原地址（热链），本站不下载、不转存；
   个别大图会做无损瘦身：The Verge 的图加 ?w=800，MOGURA 去掉 -300x169 缩略后缀，
   ASCII 的 /s/ 小图换成 /l/ 大图。页面上 img 带 referrerpolicy="no-referrer"。
-  读者那边图片加载失败（原站防盗链、图挂了）会自动露出底下的来源色块。
-  每张卡片都写明来源媒体名，页脚有版权说明和你的邮箱（下架用）。
-  抓过的 og:image 结果缓存在 data/news.json 的 imgCache 里，不会每次重复请求原文页。
+  读者那边图片加载失败（原站防盗链、图挂了）会露出底下的来源色块兜底。
+  每张卡片都写明来源媒体名，新闻区底部有版权说明，并链到 sources.html（全部来源清单）。
+  抓过的原文分享图缓存在 data/news.json 的 imgCache 里，不会每次重复请求原文页。
 
 【合规是怎么做的】
   1. 只订阅公开 RSS，不抓列表页、不绕任何限制；原文页只在 RSS 没图时读一次拿分享图；
   2. 页面上放「标题 + 作者（有就写）+ 来源 + 时间 + 一句短摘要 + 一张分享图」，
      全文一律点链接回原站；
   3. 图片只引用原地址、不复制到本站服务器；
-  4. 页面底部写明版权归原作者与来源媒体所有，并留了邮箱处理下架请求。
+  4. 页面底部写明版权归原作者与来源媒体所有，留了邮箱处理下架请求；
+  5. 另做了一页「新闻来源与版权说明」sources.html：逐家列出名称、RSS 地址、语种，
+     说明怎么拿新闻、展示什么、版权归谁、怎么申请下架；页脚「新闻来源」可进。
 
-【想加一个新闻源】
+【想加 / 换一个新闻源】
   打开 data/news_sources.json，照着已有的复制一段：
     id          英文短名，不能重复
     name        页面上显示的名字
-    short       没图时色块里的字（2-4 个字符）
+    short       没图时色块里的字（2-4 个字符，现在只作兜底）
     tint        标签 / 色块的颜色，十六进制
     feed        该媒体公开的 RSS 地址（浏览器能直接打开看到 XML 才行）
-    lang        zh / en / ja，决定它进哪个语言版本
+    lang        语种 id（要和 editions 里的 id 对得上）
     limit       最多取几条
-    page_image  （可选）写 false 表示 RSS 没图也不去读原文页（比如 Hacker News）
-  想加/减语言版本，改上面的 "editions" 列表（id 要和来源的 lang 对得上）。
+    page_image  （可选）写 false 表示 RSS 没图也不去读原文页
+  想加/减语言版本，改同文件的 "editions" 列表（id、label）。
+  阿拉伯语（ar）等从右往左的语种，前端会自动给卡片区加 dir="rtl"。
   改完双击「更新网站.bat」，会重新抓取并生成页面。
 
 【什么时候更新】
@@ -176,12 +190,25 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   3. 某个源抓取失败时会沿用上次缓存，不会让页面开天窗。
 
 【首页新闻的交互】
-  上面一排「中文 / English / 日本語」切语言版本（点站点的 中/EN 也会跟着切）；
+  上面一排 10 个语言版本 tab：中文 / English / 日本語 / 한국어 / Español / Français /
+  Deutsch / Português / Русский / العربية；点站点右上角 中/EN 也会跟着切到中文或英文版；
   每个版本里 1 条头条大卡 + 9 条卡片，点「展开更多」每次多 9 条；
-  来源小按钮可以只看某一家；没图的条目不显示图，露出色块。
-  时间是按访客电脑时间算的「几分钟前」，日文版本显示「何時間前」。
+  来源小按钮可以只看某一家（当前版本内的来源）；
+  时间按访客电脑时间算「几分钟前」，10 种语言各有各的写法。
 
 【首页的软件栏】
   右边那一列「我的软件」由 build.py 的 app_row_html() 生成：图标 + 名字 + 一句介绍；
-  加软件还是只改 data/apps.json，重新生成后侧栏自动多一行。
+  普通软件行点进 apps/<slug>/index.html 详情页；
+  网页版直达行（data/apps.json 里写了 "direct": true 和 "href": "https://..." 的）：
+  分隔线「网页版 · 点开直接用」下面一行一个，图标用各自软件的图标，行尾有 ↗，
+  点一下新标签页直接打开对应网页。现在 3 个：
+    一件清单        https://todo.yukkof.com/
+    Curvora 网页版   https://curvora.yukkof.com/
+    Arcuva 网页版    https://remote.yukkof.com/
+  这类条目 build.py 不会再生成详情页，避免重复；顶部统计「N 个软件」按总条目数算。
+  首页底部原来的「一件清单」横幅已去掉（按老板要求挪到右侧直达行）。
   首页不再放 GitHub 链接（2026-12-25 按老板要求去掉）。
+
+【品牌与归档】
+  站名已改英文 yukkof；Logo 换成暖色渐变圆角方块 + 白色 Y 徽标（favicon.svg / og.png 同款）。
+  重要资料归档在：F://YUK//Software//02.YUK自已造的//0.我的网站门//yukkof.com 软件站\

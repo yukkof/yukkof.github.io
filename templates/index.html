@@ -19,7 +19,7 @@
 <div class="nav-shell">
   <nav class="nav">
     <a class="brand" href="{{ASSETS}}index.html">
-      <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.4 6.8 12 13.2l5.6-6.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.2v4.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
+      {{BRAND_MARK}}<span data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
     </a>
     <div class="nav-links">{{NAV_LINKS}}</div>
     <span class="nav-spacer"></span>
@@ -63,7 +63,8 @@
         <div class="chips" id="news-chips" role="group">{{NEWS_CHIPS}}</div>
       </div>
       {{NEWS_PANELS}}
-      <p class="news-note" data-zh="新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没图的条目用来源色块代替。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。" data-en="Headlines, bylines, excerpts and photos come from publishers' public RSS feeds (or the article's public share image, og:image). Copyright stays with the original authors and publishers. Photos are hot-linked straight from the original CDN — nothing is downloaded or re-hosted here; stories without an image get a source-coloured tile. Takedown requests: {{EMAIL}}.">新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没图的条目用来源色块代替。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。</p>
+      <p class="news-note" data-zh="新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。" data-en="Headlines, bylines, excerpts and photos come from publishers' public RSS feeds (or the article's public share image, og:image). Copyright stays with the original authors and publishers. Photos are hot-linked straight from the original CDN — nothing is downloaded or re-hosted here; stories without an image are left out. Takedown requests: {{EMAIL}}.">新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {{EMAIL}}，会马上处理。</p>
+      <p class="news-note news-src-link"><a href="{{ASSETS}}sources.html" data-zh="查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →" data-en="See all {{SOURCE_COUNT}} sources &amp; copyright notes →">查看全部 {{SOURCE_COUNT}} 家来源与版权说明 →</a></p>
     </section>
 
     <!-- 右边：我的软件，一行一个：图标 + 名字 + 介绍 -->
@@ -73,22 +74,11 @@
         <span class="side-count" data-zh="{{APP_COUNT}} 个" data-en="{{APP_COUNT}} apps">{{APP_COUNT}} 个</span>
       </div>
       <div class="side-apps">{{SIDE_APPS}}</div>
-      <p class="side-note" data-zh="全部一次性买断，没有订阅、不用注册账号、不联网上传。点开看详情和购买入口。" data-en="One-time purchase. No subscription, no account, nothing uploaded. Tap an app for details and where to buy.">全部一次性买断，没有订阅、不用注册账号、不联网上传。点开看详情和购买入口。</p>
+      <p class="side-note" data-zh="App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。" data-en="Apps are one-time purchases — no subscription, no account, nothing uploaded. Web apps open straight away.">App 一次性买断，没有订阅、不用注册账号、不联网上传，点开看详情；网页版点开直接用。</p>
     </aside>
 
   </div>
 
-  <section class="potato-band">
-    <div class="pb-card">
-      <div class="pb-ico">🥔</div>
-      <div class="pb-txt">
-        <b data-zh="一件清单 · One" data-en="One">一件清单 · One</b>
-        <p data-zh="免费在线待办清单：任务、日历、收支记账三合一。注册就能用，手机电脑自动同步，不用装 App，没有广告。"
-           data-en="A free online to-do list with tasks, calendar and expense tracking. Sign up and use it anywhere — no install, no ads.">免费在线待办清单：任务、日历、收支记账三合一。注册就能用，手机电脑自动同步，不用装 App，没有广告。</p>
-      </div>
-      <a class="btn btn-primary pb-go" href="https://todo.yukkof.com/"><span data-zh="立即打开" data-en="Open now">立即打开</span></a>
-    </div>
-  </section>
 
 </main>
 
@@ -101,7 +91,7 @@
       </div>
       <div class="footer-links">{{FOOTER_LINKS}}</div>
     </div>
-    <div class="footer-wordmark">{{BRAND_LETTER}}</div>
+    <div class="footer-wordmark">{{BRAND_WORDMARK}}</div>
   </div>
 </footer>
 

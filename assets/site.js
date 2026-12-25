@@ -194,7 +194,14 @@
   var T = {
     zh: { justNow: "刚刚", min: "{n} 分钟前", hour: "{n} 小时前", day: "{n} 天前", more: "展开更多", left: "展开更多（还有 {n} 条）" },
     en: { justNow: "just now", min: "{n}m ago", hour: "{n}h ago", day: "{n}d ago", more: "Show more", left: "Show more ({n} left)" },
-    ja: { justNow: "たった今", min: "{n}分前", hour: "{n}時間前", day: "{n}日前", more: "もっと見る", left: "もっと見る（残り {n} 件）" }
+    ja: { justNow: "たった今", min: "{n}分前", hour: "{n}時間前", day: "{n}日前", more: "もっと見る", left: "もっと見る（残り {n} 件）" },
+    ko: { justNow: "방금", min: "{n}분 전", hour: "{n}시간 전", day: "{n}일 전", more: "더 보기", left: "더 보기 (남은 {n}개)" },
+    es: { justNow: "ahora mismo", min: "hace {n} min", hour: "hace {n} h", day: "hace {n} d", more: "Ver más", left: "Ver más (quedan {n})" },
+    fr: { justNow: "à l'instant", min: "il y a {n} min", hour: "il y a {n} h", day: "il y a {n} j", more: "Afficher plus", left: "Afficher plus ({n} restants)" },
+    de: { justNow: "gerade eben", min: "vor {n} Min.", hour: "vor {n} Std.", day: "vor {n} Tagen", more: "Mehr anzeigen", left: "Mehr anzeigen (noch {n})" },
+    pt: { justNow: "agora mesmo", min: "há {n} min", hour: "há {n} h", day: "há {n} d", more: "Ver mais", left: "Ver mais ({n} restantes)" },
+    ru: { justNow: "только что", min: "{n} мин назад", hour: "{n} ч назад", day: "{n} дн назад", more: "Показать ещё", left: "Показать ещё (осталось {n})" },
+    ar: { justNow: "الآن", min: "قبل {n} دقيقة", hour: "قبل {n} ساعة", day: "قبل {n} يوم", more: "عرض المزيد", left: "عرض المزيد (بقي {n})" }
   };
 
   function panelOf(ed) {
@@ -284,7 +291,16 @@
     }
     active = ed;
     tabs.forEach(function (t) {
-      t.setAttribute("aria-pressed", String(t.getAttribute("data-ed") === ed));
+      var on = t.getAttribute("data-ed") === ed;
+      t.setAttribute("aria-pressed", String(on));
+      /* 选中的版本如果在横向滚动条外面，把它滚进可视区（只动 tab 条，不动页面） */
+      if (on && t.parentElement) {
+        var strip = t.parentElement;
+        var tr = t.getBoundingClientRect();
+        var sr = strip.getBoundingClientRect();
+        if (tr.left < sr.left) strip.scrollLeft -= sr.left - tr.left + 8;
+        else if (tr.right > sr.right) strip.scrollLeft += tr.right - sr.right + 8;
+      }
     });
     panels.forEach(function (p) {
       p.hidden = p.getAttribute("data-ed") !== ed;

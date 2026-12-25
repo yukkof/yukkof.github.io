@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻来源与版权说明 · News Sources — {{SITE_NAME}}</title>
+<meta name="description" content="yukkof.com 首页科技新闻的全部来源媒体、公开 RSS 地址、版权归属与下架联系方式。">
+<meta name="theme-color" content="#08090a">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="{{ASSETS}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ASSETS}}assets/site.css">
+<link rel="stylesheet" href="{{ASSETS}}assets/doc.css">
+</head>
+<body>
+
+<div class="nav-shell">
+  <nav class="nav">
+    <a class="brand" href="{{ASSETS}}index.html">
+      {{BRAND_MARK}}<span data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</span>
+    </a>
+    <div class="nav-links">{{NAV_LINKS}}</div>
+    <span class="nav-spacer"></span>
+    <div class="lang-switch" id="lang-switch">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题"></button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <header class="doc-hero">
+    <span class="doc-eyebrow">Sources &amp; Copyright</span>
+    <h1 class="lang-zh">新闻来源与版权说明</h1>
+    <h1 class="lang-en">News sources &amp; copyright</h1>
+    <p class="lede lang-zh">首页的科技新闻只是「标题 + 一句短摘要 + 来源 + 时间 + 原站链接」的导览，全文和版权都在原媒体。这一页把现在订阅的 {{SOURCE_COUNT}} 家来源、{{EDITION_COUNT}} 个语言版本和它们的公开 RSS 地址全部列出来。</p>
+    <p class="lede lang-en">Tech news on the homepage is only a pointer: headline, a one-sentence excerpt, source, time and a link back. The full story and all rights stay with the publisher. This page lists all {{SOURCE_COUNT}} sources across {{EDITION_COUNT}} language editions, with their public RSS feeds.</p>
+    <div class="doc-meta">
+      <span class="lang-zh">更新于 2026 年 12 月 25 日</span>
+      <span class="lang-en">Updated 25 December 2026</span>
+      <span class="lang-zh">{{SOURCE_COUNT}} 家媒体 · {{EDITION_COUNT}} 个语言版本</span>
+      <span class="lang-en">{{SOURCE_COUNT}} publishers · {{EDITION_COUNT}} editions</span>
+    </div>
+  </header>
+
+  <article class="doc-body doc-body-wide">
+
+    <div class="lang-zh">
+
+      <section>
+        <h2>1. 我们怎么拿新闻</h2>
+        <p>只订阅各媒体<strong>自己公开提供</strong>的 RSS / Atom 地址（下面每个都列了原文链接），不爬列表页、不绕登录或付费墙、不解密任何受保护的内容。某个来源抓取失败时沿用上一次的缓存；抓不到配图的条目直接不收录。</p>
+      </section>
+
+      <section>
+        <h2>2. 页面上展示什么</h2>
+        <ul>
+          <li><strong>标题、作者（有就写）、来源媒体、发布时间</strong>；</li>
+          <li><strong>一句短摘要</strong>（按语言截到 70–120 字左右，不是全文）；</li>
+          <li><strong>一张分享配图</strong>：直接引用原媒体 CDN 上的图片地址（热链），本站不下载、不转存、不去水印；</li>
+          <li><strong>原文链接</strong>：点卡片上的任意位置都会跳到原媒体的文章页。</li>
+        </ul>
+        <p>页面不转载全文、不保存原站图片、不提供「阅读全文」以外的替代阅读方式。</p>
+      </section>
+
+      <section>
+        <h2>3. 版权归谁</h2>
+        <p>所有新闻的文字、标题、摘要与配图的版权归<strong>原作者及原来源媒体</strong>所有。本站只做标题与短摘要的引用导读，并注明来源、附上原文链接，属于「适当引用」的范畴；如果某位作者或某家媒体不希望被收录，联系我们后会立即删除对应条目或整个来源。</p>
+        <div class="callout">
+          <p><strong>下架 / 版权联系：</strong><a href="mailto:{{EMAIL}}">{{EMAIL}}</a>（运营者：黄彧）。来信请注明媒体名称与文章链接，一般 48 小时内处理。</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. 配图是怎么来的</h2>
+        <ol>
+          <li>优先用 RSS 条目里自带的图（<code>media:content</code> / <code>media:thumbnail</code> / <code>enclosure</code> / 正文里的 <code>&lt;img&gt;</code>）；</li>
+          <li>RSS 没带图时，打开这篇文章自己的公开网页，读它公开的分享图 <code>og:image</code> / <code>twitter:image</code>（少数站点没有 og，就取正文第一张图）；</li>
+          <li>仍然没有图的条目直接不展示。</li>
+        </ol>
+        <p>图片地址只做无损瘦身（例如给 The Verge 的图加宽度参数、去掉 MOGURA 的缩略后缀），不改内容。个别原站有防盗链，图片加载失败时卡片会露出该来源的色块。</p>
+      </section>
+
+      <section>
+        <h2>5. 现在订阅的来源（{{SOURCE_COUNT}} 家）</h2>
+        <p>按语言版本分组，点任意一行可以打开该媒体的官网；小字是它公开的 RSS 地址。</p>
+      </section>
+
+    </div>
+
+    <div class="lang-en">
+
+      <section>
+        <h2>1. How we get the news</h2>
+        <p>We only subscribe to the RSS / Atom feeds that each publisher <strong>publicly offers</strong> (listed below). We do not crawl listing pages, bypass logins or paywalls, or touch protected content. If a source fails, its last cache is kept; stories with no image are simply left out.</p>
+      </section>
+
+      <section>
+        <h2>2. What appears on the page</h2>
+        <ul>
+          <li><strong>Headline, byline (when provided), publisher and publish time</strong>;</li>
+          <li><strong>One short excerpt</strong> (roughly 70–120 characters by language — never the full text);</li>
+          <li><strong>One share image</strong> hot-linked straight from the publisher's CDN — nothing is downloaded, re-hosted or watermarked;</li>
+          <li><strong>A link to the original article</strong>: every card opens the publisher's page.</li>
+        </ul>
+        <p>We do not repost full articles, store images on our servers, or offer any substitute for reading the original.</p>
+      </section>
+
+      <section>
+        <h2>3. Who owns the copyright</h2>
+        <p>All headlines, excerpts and photos belong to the <strong>original authors and publishers</strong>. This site only quotes a headline and a short excerpt with clear attribution and a link back. If an author or publisher would rather not be included, contact us and we will remove the item or the whole source promptly.</p>
+        <div class="callout">
+          <p><strong>Takedown / copyright contact:</strong> <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> (operator: Huang Yu). Please include the publisher and the article link; we usually act within 48 hours.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. Where the images come from</h2>
+        <ol>
+          <li>Images included in the RSS item (<code>media:content</code> / <code>media:thumbnail</code> / <code>enclosure</code> / inline <code>&lt;img&gt;</code>) come first;</li>
+          <li>If the feed has none, we read the article's own public share image (<code>og:image</code> / <code>twitter:image</code>; the first body image for sites without og);</li>
+          <li>If there is still none, the story is not shown.</li>
+        </ol>
+        <p>Image URLs are only lightly optimised for size (for example a width parameter for The Verge, or dropping MOGURA's thumbnail suffix), never altered in content. If a publisher blocks hot-linking and the image fails, the card falls back to a source-coloured tile.</p>
+      </section>
+
+      <section>
+        <h2>5. Current sources ({{SOURCE_COUNT}})</h2>
+        <p>Grouped by language edition. Click a row to open the publisher's site; the small line is its public RSS feed.</p>
+      </section>
+
+    </div>
+
+    {{SOURCES_BODY}}
+
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand" data-zh="{{SITE_NAME}}" data-en="{{SITE_NAME_EN}}">{{SITE_NAME}}</div>
+        <div class="footer-note" data-zh="{{COPYRIGHT}}" data-en="{{COPYRIGHT_EN}}">{{COPYRIGHT}}</div>
+      </div>
+      <div class="footer-links">{{FOOTER_LINKS}}</div>
+    </div>
+    <div class="footer-wordmark">{{BRAND_WORDMARK}}</div>
+  </div>
+</footer>
+
+<script src="{{ASSETS}}assets/site.js"></script>
+</body>
+</html>

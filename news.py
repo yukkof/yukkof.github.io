@@ -5,7 +5,7 @@
 三条原则：
 1. 只订阅媒体自己公开的 RSS 地址，不抓网页列表、不绕任何限制；
 2. 只留标题、作者、来源、时间、一句短摘要和配图地址；全文和图片都指回原站，
-   图片直接引用对方 CDN 上的原地址（热链），不下载、不转存到本站；
+   图片直接引用对方 CDN 上的原地址（热链），不下载、不转存；抓不到配图的条目不上页面；
 3. 某个源抓取失败时沿用上一次的缓存，不让整页开天窗。
 
 配图从哪来（按顺序找，找到就停）：
@@ -40,9 +40,12 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
 )
-MAX_ITEMS = 150       # 一共存多少条
+MAX_ITEMS = 280       # 一共存多少条
 TITLE_LEN = 96        # 标题最多留多少字
-EXCERPT_LEN = {"zh": 84, "en": 118, "ja": 76}  # 摘要最多留多少字（按语言）
+EXCERPT_LEN = {
+    "zh": 84, "en": 118, "ja": 76, "ko": 68, "es": 118,
+    "fr": 118, "de": 118, "pt": 118, "ru": 110, "ar": 100,
+}  # 摘要最多留多少字（按语言）
 DEFAULT_EXCERPT = 88
 IMG_CACHE_MAX = 400   # 配图缓存最多留多少条
 
@@ -395,6 +398,8 @@ def _fetch_source(src, img_cache):
             break
 
     _fill_images(out, src, img_cache)
+    # 只留抓得到配图的条目：没有图的新闻不上页面（老板要求：没图的不要来）
+    out = [it for it in out if it.get("image")]
     return out
 
 
@@ -417,7 +422,11 @@ def load_editions():
             lg = s.get("lang", "zh")
             if lg not in seen:
                 seen.append(lg)
-        label = {"zh": "中文", "en": "English", "ja": "日本語"}
+        label = {
+            "zh": "中文", "en": "English", "ja": "日本語", "ko": "한국어",
+            "es": "Español", "fr": "Français", "de": "Deutsch",
+            "pt": "Português", "ru": "Русский", "ar": "العربية",
+        }
         eds = [{"id": lg, "label": label.get(lg, lg)} for lg in seen]
     return eds
 
@@ -465,7 +474,8 @@ def refresh(verbose=True):
     seen = set()
     deduped = []
     for it in merged:
-        key = re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", (it.get("title") or "").lower())[:30]
+        # 保留所有语种的文字（韩文、俄文、阿拉伯文、假名…），别把非拉丁标题清成空串
+        key = re.sub(r"[\W_]+", "", (it.get("title") or "").lower())[:40]
         if not key or key in seen:
             continue
         seen.add(key)

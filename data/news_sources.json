@@ -1,9 +1,16 @@
 {
-  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。想加/换来源或语言版本，改这个文件后重新生成即可。",
+  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，没有配图的条目不展示；全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。想加/换来源或语言版本，改这个文件后重新生成即可。",
   "editions": [
     { "id": "zh", "label": "中文" },
     { "id": "en", "label": "English" },
-    { "id": "ja", "label": "日本語" }
+    { "id": "ja", "label": "日本語" },
+    { "id": "ko", "label": "한국어" },
+    { "id": "es", "label": "Español" },
+    { "id": "fr", "label": "Français" },
+    { "id": "de", "label": "Deutsch" },
+    { "id": "pt", "label": "Português" },
+    { "id": "ru", "label": "Русский" },
+    { "id": "ar", "label": "العربية", "dir": "rtl" }
   ],
   "sources": [
     {
@@ -13,7 +20,7 @@
       "tint": "#d9363e",
       "feed": "https://www.ithome.com/rss/",
       "lang": "zh",
-      "limit": 10
+      "limit": 8
     },
     {
       "id": "sspai",
@@ -22,7 +29,7 @@
       "tint": "#c0392b",
       "feed": "https://sspai.com/feed",
       "lang": "zh",
-      "limit": 8
+      "limit": 6
     },
     {
       "id": "ifanr",
@@ -31,7 +38,7 @@
       "tint": "#2563eb",
       "feed": "https://www.ifanr.com/feed",
       "lang": "zh",
-      "limit": 8
+      "limit": 6
     },
     {
       "id": "huxiu",
@@ -40,7 +47,25 @@
       "tint": "#b45309",
       "feed": "https://www.huxiu.com/rss/0.xml",
       "lang": "zh",
-      "limit": 8
+      "limit": 6
+    },
+    {
+      "id": "tmtpost",
+      "name": "钛媒体",
+      "short": "钛",
+      "tint": "#0ea5e9",
+      "feed": "https://www.tmtpost.com/rss.xml",
+      "lang": "zh",
+      "limit": 6
+    },
+    {
+      "id": "unwire",
+      "name": "unwire.hk",
+      "short": "UW",
+      "tint": "#14b8a6",
+      "feed": "https://unwire.hk/feed/",
+      "lang": "zh",
+      "limit": 6
     },
     {
       "id": "verge",
@@ -49,7 +74,7 @@
       "tint": "#d9480f",
       "feed": "https://www.theverge.com/rss/index.xml",
       "lang": "en",
-      "limit": 8
+      "limit": 6
     },
     {
       "id": "techcrunch",
@@ -58,7 +83,7 @@
       "tint": "#0f8f4d",
       "feed": "https://techcrunch.com/feed/",
       "lang": "en",
-      "limit": 8
+      "limit": 6
     },
     {
       "id": "ars",
@@ -67,7 +92,7 @@
       "tint": "#c2410c",
       "feed": "https://feeds.arstechnica.com/arstechnica/index",
       "lang": "en",
-      "limit": 8
+      "limit": 6
     },
     {
       "id": "engadget",
@@ -76,17 +101,34 @@
       "tint": "#b91c1c",
       "feed": "https://www.engadget.com/rss.xml",
       "lang": "en",
-      "limit": 8
+      "limit": 6
     },
     {
-      "id": "hn",
-      "name": "Hacker News",
-      "short": "Y",
-      "tint": "#e8590c",
-      "feed": "https://news.ycombinator.com/rss",
+      "id": "wired",
+      "name": "Wired",
+      "short": "W",
+      "tint": "#6b7280",
+      "feed": "https://www.wired.com/feed/rss",
       "lang": "en",
-      "limit": 6,
-      "page_image": false
+      "limit": 6
+    },
+    {
+      "id": "androidauthority",
+      "name": "Android Authority",
+      "short": "AA",
+      "tint": "#22c55e",
+      "feed": "https://www.androidauthority.com/feed/",
+      "lang": "en",
+      "limit": 6
+    },
+    {
+      "id": "bbc_tech",
+      "name": "BBC Technology",
+      "short": "BBC",
+      "tint": "#ef4444",
+      "feed": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "lang": "en",
+      "limit": 5
     },
     {
       "id": "gizmodo_jp",
@@ -95,7 +137,7 @@
       "tint": "#a21caf",
       "feed": "https://www.gizmodo.jp/feed",
       "lang": "ja",
-      "limit": 10
+      "limit": 6
     },
     {
       "id": "mogura",
@@ -104,7 +146,7 @@
       "tint": "#0284c7",
       "feed": "https://www.moguravr.com/feed/",
       "lang": "ja",
-      "limit": 8
+      "limit": 6
     },
     {
       "id": "ascii",
@@ -113,7 +155,241 @@
       "tint": "#0f7a63",
       "feed": "https://ascii.jp/rss.xml",
       "lang": "ja",
-      "limit": 8
+      "limit": 6
+    },
+    {
+      "id": "itmedia",
+      "name": "ITmedia News",
+      "short": "ITM",
+      "tint": "#e11d48",
+      "feed": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+      "lang": "ja",
+      "limit": 6
+    },
+    {
+      "id": "itworld_kr",
+      "name": "ITWorld Korea",
+      "short": "ITW",
+      "tint": "#0ea5e9",
+      "feed": "https://www.itworld.co.kr/rss/",
+      "lang": "ko",
+      "limit": 6
+    },
+    {
+      "id": "bloter",
+      "name": "Bloter",
+      "short": "BL",
+      "tint": "#3b82f6",
+      "feed": "https://www.bloter.net/rss/allArticle.xml",
+      "lang": "ko",
+      "limit": 6
+    },
+    {
+      "id": "hada",
+      "name": "GeekNews",
+      "short": "GN",
+      "tint": "#f59e0b",
+      "feed": "https://news.hada.io/rss/news",
+      "lang": "ko",
+      "limit": 5
+    },
+    {
+      "id": "venturesquare",
+      "name": "VentureSquare",
+      "short": "VS",
+      "tint": "#10b981",
+      "feed": "https://www.venturesquare.net/feed",
+      "lang": "ko",
+      "limit": 6
+    },
+    {
+      "id": "xataka",
+      "name": "Xataka",
+      "short": "X",
+      "tint": "#f43f5e",
+      "feed": "https://www.xataka.com/index.xml",
+      "lang": "es",
+      "limit": 6
+    },
+    {
+      "id": "hipertextual",
+      "name": "Hipertextual",
+      "short": "HT",
+      "tint": "#8b5cf6",
+      "feed": "https://hipertextual.com/feed",
+      "lang": "es",
+      "limit": 6
+    },
+    {
+      "id": "genbeta",
+      "name": "Genbeta",
+      "short": "GB",
+      "tint": "#10b981",
+      "feed": "https://www.genbeta.com/index.xml",
+      "lang": "es",
+      "limit": 6
+    },
+    {
+      "id": "elpais_tec",
+      "name": "El País Tecnología",
+      "short": "EP",
+      "tint": "#3b82f6",
+      "feed": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada",
+      "lang": "es",
+      "limit": 5
+    },
+    {
+      "id": "numerama",
+      "name": "Numerama",
+      "short": "NR",
+      "tint": "#8b5cf6",
+      "feed": "https://www.numerama.com/feed/",
+      "lang": "fr",
+      "limit": 6
+    },
+    {
+      "id": "frandroid",
+      "name": "Frandroid",
+      "short": "FR",
+      "tint": "#3b82f6",
+      "feed": "https://www.frandroid.com/feed",
+      "lang": "fr",
+      "limit": 6
+    },
+    {
+      "id": "lesnumeriques",
+      "name": "Les Numériques",
+      "short": "LN",
+      "tint": "#ef4444",
+      "feed": "https://www.lesnumeriques.com/rss.xml",
+      "lang": "fr",
+      "limit": 6
+    },
+    {
+      "id": "lmi",
+      "name": "Le Monde Informatique",
+      "short": "LMI",
+      "tint": "#14b8a6",
+      "feed": "https://www.lemondeinformatique.fr/flux-rss/thematique/actualites/rss.xml",
+      "lang": "fr",
+      "limit": 5
+    },
+    {
+      "id": "heise",
+      "name": "heise online",
+      "short": "HEI",
+      "tint": "#ef4444",
+      "feed": "https://www.heise.de/rss/heise-atom.xml",
+      "lang": "de",
+      "limit": 6
+    },
+    {
+      "id": "golem",
+      "name": "Golem.de",
+      "short": "GOL",
+      "tint": "#64748b",
+      "feed": "https://www.golem.de/rss.php?feed=ATOM1.0",
+      "lang": "de",
+      "limit": 6
+    },
+    {
+      "id": "computerbase",
+      "name": "ComputerBase",
+      "short": "CB",
+      "tint": "#3b82f6",
+      "feed": "https://www.computerbase.de/rss/news.xml",
+      "lang": "de",
+      "limit": 6
+    },
+    {
+      "id": "olhardigital",
+      "name": "Olhar Digital",
+      "short": "OD",
+      "tint": "#3b82f6",
+      "feed": "https://olhardigital.com.br/feed/",
+      "lang": "pt",
+      "limit": 6
+    },
+    {
+      "id": "showmetech",
+      "name": "Showmetech",
+      "short": "SMT",
+      "tint": "#22c55e",
+      "feed": "https://www.showmetech.com.br/feed/",
+      "lang": "pt",
+      "limit": 6
+    },
+    {
+      "id": "macmagazine",
+      "name": "MacMagazine",
+      "short": "MM",
+      "tint": "#a855f7",
+      "feed": "https://macmagazine.com.br/feed/",
+      "lang": "pt",
+      "limit": 5
+    },
+    {
+      "id": "mdinheiro",
+      "name": "Mundo Conectado",
+      "short": "MC",
+      "tint": "#06b6d4",
+      "feed": "https://www.mundoconectado.com.br/feed/",
+      "lang": "pt",
+      "limit": 6
+    },
+    {
+      "id": "habr",
+      "name": "Habr",
+      "short": "HAB",
+      "tint": "#3b82f6",
+      "feed": "https://habr.com/ru/rss/news/?fl=ru",
+      "lang": "ru",
+      "limit": 6
+    },
+    {
+      "id": "3dnews",
+      "name": "3DNews",
+      "short": "3D",
+      "tint": "#ef4444",
+      "feed": "https://3dnews.ru/news/rss/",
+      "lang": "ru",
+      "limit": 6
+    },
+    {
+      "id": "ixbt",
+      "name": "iXBT",
+      "short": "IX",
+      "tint": "#0ea5e9",
+      "feed": "https://www.ixbt.com/export/news.rss",
+      "lang": "ru",
+      "limit": 6
+    },
+    {
+      "id": "arageek",
+      "name": "أراجيك",
+      "short": "AG",
+      "tint": "#8b5cf6",
+      "feed": "https://www.arageek.com/feed",
+      "lang": "ar",
+      "limit": 6
+    },
+    {
+      "id": "techwd",
+      "name": "عالم التقنية",
+      "short": "TW",
+      "tint": "#0ea5e9",
+      "feed": "https://www.tech-wd.com/wd/feed/",
+      "lang": "ar",
+      "limit": 6
+    },
+    {
+      "id": "arabhardware",
+      "name": "عرب هاردوير",
+      "short": "AH",
+      "tint": "#22c55e",
+      "feed": "https://www.arabhardware.net/feed/",
+      "lang": "ar",
+      "limit": 6
     }
   ]
 }

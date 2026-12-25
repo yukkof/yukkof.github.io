@@ -309,6 +309,42 @@
           }
         ]
       }
+    },
+    {
+      "slug": "onetodo-web",
+      "name": "一件清单",
+      "nameEn": "One Todo",
+      "tagline": "在线待办清单：任务、日历、记账三合一",
+      "taglineEn": "Free online to-do list with calendar and expenses",
+      "platforms": ["Web"],
+      "status": "released",
+      "icon": "assets/img/onetodo-icon.png",
+      "direct": true,
+      "href": "https://todo.yukkof.com/"
+    },
+    {
+      "slug": "curvora-web",
+      "name": "Curvora 网页版",
+      "nameEn": "Curvora Web",
+      "tagline": "书签 · 收藏 · 多端同步，点开直接用",
+      "taglineEn": "Bookmarks and collections, synced across devices",
+      "platforms": ["Web"],
+      "status": "released",
+      "icon": "assets/img/curvora-icon.jpg",
+      "direct": true,
+      "href": "https://curvora.yukkof.com/"
+    },
+    {
+      "slug": "arcuva-web",
+      "name": "Arcuva 网页版",
+      "nameEn": "Arcuva Web",
+      "tagline": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用",
+      "taglineEn": "Remote control, screen sharing and virtual displays",
+      "platforms": ["Web"],
+      "status": "released",
+      "icon": "assets/img/arcuva-icon.jpg",
+      "direct": true,
+      "href": "https://remote.yukkof.com/"
     }
   ]
 }
