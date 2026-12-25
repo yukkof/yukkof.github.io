@@ -1,5 +1,10 @@
 {
-  "note": "只用各家媒体公开提供的 RSS 地址；页面只展示标题、来源、时间和一句短摘要，全文点链接回原站。想加/换来源，改这个文件后重新生成即可。",
+  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。想加/换来源或语言版本，改这个文件后重新生成即可。",
+  "editions": [
+    { "id": "zh", "label": "中文" },
+    { "id": "en", "label": "English" },
+    { "id": "ja", "label": "日本語" }
+  ],
   "sources": [
     {
       "id": "ithome",
@@ -65,12 +70,49 @@
       "limit": 8
     },
     {
+      "id": "engadget",
+      "name": "Engadget",
+      "short": "EG",
+      "tint": "#b91c1c",
+      "feed": "https://www.engadget.com/rss.xml",
+      "lang": "en",
+      "limit": 8
+    },
+    {
       "id": "hn",
       "name": "Hacker News",
       "short": "Y",
       "tint": "#e8590c",
       "feed": "https://news.ycombinator.com/rss",
       "lang": "en",
+      "limit": 6,
+      "page_image": false
+    },
+    {
+      "id": "gizmodo_jp",
+      "name": "GIZMODO JP",
+      "short": "GZ",
+      "tint": "#a21caf",
+      "feed": "https://www.gizmodo.jp/feed",
+      "lang": "ja",
+      "limit": 10
+    },
+    {
+      "id": "mogura",
+      "name": "Mogura VR",
+      "short": "MOG",
+      "tint": "#0284c7",
+      "feed": "https://www.moguravr.com/feed/",
+      "lang": "ja",
+      "limit": 8
+    },
+    {
+      "id": "ascii",
+      "name": "ASCII.jp",
+      "short": "ASC",
+      "tint": "#0f7a63",
+      "feed": "https://ascii.jp/rss.xml",
+      "lang": "ja",
       "limit": 8
     }
   ]

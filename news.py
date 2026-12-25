@@ -3,9 +3,17 @@
 科技新闻抓取 —— 只读各家媒体公开提供的 RSS，生成 data/news.json。
 
 三条原则：
-1. 只订阅媒体自己公开的 RSS 地址，不抓网页、不绕任何限制；
-2. 只留标题、来源、时间、链接和一句短摘要，全文让读者点回原站；
+1. 只订阅媒体自己公开的 RSS 地址，不抓网页列表、不绕任何限制；
+2. 只留标题、作者、来源、时间、一句短摘要和配图地址；全文和图片都指回原站，
+   图片直接引用对方 CDN 上的原地址（热链），不下载、不转存到本站；
 3. 某个源抓取失败时沿用上一次的缓存，不让整页开天窗。
+
+配图从哪来（按顺序找，找到就停）：
+  a. RSS 里自带的图：media:content / media:thumbnail / enclosure（type=image/*）/ Atom 的 link rel=enclosure；
+  b. RSS 的 description / content 里的第一张 <img>（跳过表情、图标、头像这类小图）；
+  c. 上面都没有时，打开这篇文章自己的网页，读它公开的 og:image / twitter:image 分享图；
+  d. 仍没有（或站点拒绝）就留空，页面上用来源色块兜底，不硬凑图。
+  c 这一步的结果缓存在 news.json 的 imgCache 里，不会每次重复请求。
 
 用法：双击「更新网站.bat」，或者命令行 python build.py（build.py 会自动调用这里）。
 单独测试：python news.py
@@ -17,6 +25,7 @@ import json
 import os
 import re
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -31,9 +40,24 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
 )
-MAX_ITEMS = 60       # 一共存多少条
-TITLE_LEN = 96       # 标题最多留多少字
-EXCERPT_LEN = 88     # 摘要最多留多少字
+MAX_ITEMS = 150       # 一共存多少条
+TITLE_LEN = 96        # 标题最多留多少字
+EXCERPT_LEN = {"zh": 84, "en": 118, "ja": 76}  # 摘要最多留多少字（按语言）
+DEFAULT_EXCERPT = 88
+IMG_CACHE_MAX = 400   # 配图缓存最多留多少条
+
+# 看起来像表情、图标、头像、统计像素的图，一律不要
+IMG_JUNK = (
+    "emoji", "smiley", "avatar", "icon", "logo", "spacer", "blank", "pixel",
+    "1x1", "badge", "s.w.org", "gravatar", "feedburner", "doubleclick",
+    "stat.", "analytics", ".svg", "data:image", "loading.gif", "placeholder",
+)
+# 正文容器常见的 class / id，用于从文章页找第一张正文图
+CONTENT_MARKERS = (
+    'id="paragraph"', "class=\"post_content", "class=\"article-content",
+    "class=\"entry-content", "class=\"post-body", "class=\"article_body",
+    "class=\"article-body", "class=\"content-body", "class=\"rich_media_content",
+)
 
 
 def _clean(text, limit=None):
@@ -68,8 +92,184 @@ def _parse_date(raw):
     return dt.astimezone(TZ_CN)
 
 
+def _int(v):
+    try:
+        return int(float(v))
+    except Exception:
+        return 0
+
+
+# ---------------- 配图地址处理 ----------------
+
+def _is_junk_img(url):
+    low = url.lower()
+    return any(k in low for k in IMG_JUNK)
+
+
+def _optimize_image(url):
+    """个别站点的图片地址可以做无损瘦身，让读者少下几 MB。"""
+    try:
+        host = urllib.parse.urlparse(url).netloc.lower()
+    except Exception:
+        return url
+    if host.endswith("theverge.com"):
+        # Verge 的图默认给原图（有时 4-5MB），加 ?w=800 让它出 800 宽的版本
+        return url.split("?")[0] + "?w=800&quality=85&strip=all"
+    if host.endswith("moguravr.com"):
+        # WordPress 缩略图 -300x169.webp → 去掉尺寸后缀拿原图
+        return re.sub(r"-\d+x\d+(?=\.(?:webp|jpe?g|png)$)", "", url)
+    if host.endswith("ascii.jp"):
+        # 小图 /s/ → 大图 /l/
+        return url.replace("/s/", "/l/", 1)
+    return url
+
+
+def _clean_image_url(raw):
+    u = html.unescape(str(raw or "")).strip().strip("\"'")
+    if not u or u.startswith("data:"):
+        return ""
+    if u.startswith("//"):
+        u = "https:" + u
+    if u.startswith("http://"):
+        u = "https://" + u[7:]
+    if not u.startswith("https://"):
+        return ""
+    u = u.replace(" ", "%20")
+    if _is_junk_img(u):
+        return ""
+    return _optimize_image(u)
+
+
+def _image_from_html(fragment):
+    """从一段 HTML 里拿第一张像样的图。"""
+    if not fragment:
+        return ""
+    urls = []
+    for m in re.finditer(r'<img\b[^>]*?\bdata-(?:original|src)=["\']([^"\']+)["\']', fragment):
+        urls.append(m.group(1))
+    for m in re.finditer(r'<img\b[^>]*?\bsrc=["\']([^"\']+)["\']', fragment):
+        urls.append(m.group(1))
+    for u in urls:
+        clean = _clean_image_url(u)
+        if clean:
+            return clean
+    return ""
+
+
+def _image_from_node(entry):
+    """RSS / Atom 条目里自带的图片字段：media:content、media:thumbnail、enclosure。"""
+    cands = []  # (url, width)
+    for node in entry.iter():
+        tag = node.tag.split("}")[-1]
+        url = (node.get("url") or node.get("href") or "").strip()
+        if not url:
+            continue
+        typ = (node.get("type") or "").lower()
+        medium = (node.get("medium") or "").lower()
+        if tag == "content":  # media:content
+            if medium in ("video", "audio") or (typ and not typ.startswith("image")):
+                continue
+            cands.append((url, _int(node.get("width"))))
+        elif tag == "thumbnail":  # media:thumbnail
+            cands.append((url, _int(node.get("width"))))
+        elif tag == "enclosure" and typ.startswith("image"):
+            cands.append((url, _int(node.get("width"))))
+        elif tag == "link" and (node.get("rel") or "") == "enclosure" and typ.startswith("image"):
+            cands.append((url, _int(node.get("width"))))
+    if not cands:
+        return ""
+    wide = [c for c in cands if c[1] >= 600]
+    if wide:
+        # 够用就好：挑 ≥600 宽里最小的那张，省读者流量
+        wide.sort(key=lambda c: c[1] if c[1] else 10 ** 6)
+        pick = wide[0][0]
+    else:
+        cands.sort(key=lambda c: c[1], reverse=True)
+        pick = cands[0][0]
+    return _clean_image_url(pick)
+
+
+def _attrs(tag):
+    return dict(
+        (k.lower(), v)
+        for k, v in re.findall(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*["\']([^"\']*)["\']', tag)
+    )
+
+
+def _extract_page_image(html_text, base_url):
+    """文章页里公开的分享图：og:image / twitter:image / image_src，兜底正文首图。"""
+    head = html_text[:160000]
+    og = ""
+    for tag in re.findall(r"<meta\b[^>]*>", head):
+        a = _attrs(tag)
+        key = (a.get("property") or a.get("name") or a.get("itemprop") or "").lower()
+        if key in ("og:image", "og:image:secure_url", "twitter:image", "twitter:image:src"):
+            val = (a.get("content") or "").strip()
+            if val and not og:
+                og = val
+    if og:
+        return _clean_image_url(urllib.parse.urljoin(base_url, og))
+    for tag in re.findall(r"<link\b[^>]*>", head):
+        a = _attrs(tag)
+        if (a.get("rel") or "").lower() == "image_src" and a.get("href"):
+            return _clean_image_url(urllib.parse.urljoin(base_url, a["href"]))
+    # 没有 og:image 的站（比如 IT之家），从正文容器里拿第一张图
+    for marker in CONTENT_MARKERS:
+        i = head.find(marker)
+        if i > 0:
+            img = _image_from_html(head[i:i + 40000])
+            if img:
+                return img
+    return ""
+
+
+def _page_image(url):
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        raw = resp.read(170000)
+        final_url = resp.geturl()
+    text = raw.decode("utf-8", "ignore")
+    return _extract_page_image(text, final_url)
+
+
+def _fill_images(items, src, img_cache):
+    """给 RSS 里没配图的条目补图：先看缓存，再读一次文章页的分享图。"""
+    if src.get("page_image") is False:
+        return
+    todo = [it for it in items if not it.get("image") and it.get("url")]
+    if not todo:
+        return
+
+    def work(it):
+        u = it["url"]
+        if u in img_cache:
+            return
+        try:
+            img = _page_image(u)
+        except Exception:
+            img = ""
+        if img:
+            img_cache[u] = img
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(work, todo))
+
+    for it in todo:
+        if not it.get("image") and img_cache.get(it["url"]):
+            it["image"] = img_cache[it["url"]]
+
+
+# ---------------- 解析 RSS / Atom ----------------
+
 def _parse_feed(raw_bytes):
-    """兼容 RSS 2.0 与 Atom，返回 [(title, link, date, summary), ...]。"""
+    """兼容 RSS 2.0 与 Atom，返回 [{title, link, date, summary, image, author}, ...]。"""
     text = raw_bytes.decode("utf-8", "ignore")
     text = text.lstrip("\ufeff \t\r\n")
     text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
@@ -82,15 +282,29 @@ def _parse_feed(raw_bytes):
             title = e.findtext(ns + "title") or ""
             link = ""
             for l in e.findall(ns + "link"):
-                if not l.get("rel") or l.get("rel") == "alternate":
-                    link = l.get("href") or ""
+                if (not l.get("rel") or l.get("rel") == "alternate") and l.get("href"):
+                    link = l.get("href")
                     if link:
                         break
             date = e.findtext(ns + "published") or e.findtext(ns + "updated") or ""
-            summary = e.findtext(ns + "summary") or e.findtext(ns + "content") or ""
-            entries.append((title, link, date, summary))
+            summary = e.findtext(ns + "summary") or ""
+            content = e.findtext(ns + "content") or ""
+            author = ""
+            for a in e.findall(ns + "author"):
+                author = (a.findtext(ns + "name") or "").strip()
+                if author:
+                    break
+            image = (
+                _image_from_node(e)
+                or _image_from_html(content)
+                or _image_from_html(summary)
+            )
+            entries.append(
+                {"title": title, "link": link, "date": date, "summary": summary, "image": image, "author": author}
+            )
     else:
         ns_dc = "{http://purl.org/dc/elements/1.1/}"
+        ns_content = "{http://purl.org/rss/1.0/modules/content/}"
         ns_atom = "{http://www.w3.org/2005/Atom}"
         for e in root.iter("item"):
             title = e.findtext("title") or ""
@@ -106,12 +320,21 @@ def _parse_feed(raw_bytes):
                 or e.findtext("published")
                 or ""
             )
-            summary = e.findtext("description") or e.findtext("summary") or ""
-            entries.append((title, link, date, summary))
+            summary = e.findtext("description") or ""
+            content = e.findtext(ns_content + "encoded") or ""
+            author = (e.findtext(ns_dc + "creator") or e.findtext("author") or "").strip()
+            image = (
+                _image_from_node(e)
+                or _image_from_html(content)
+                or _image_from_html(summary)
+            )
+            entries.append(
+                {"title": title, "link": link, "date": date, "summary": summary, "image": image, "author": author}
+            )
     return entries
 
 
-def _fetch_source(src):
+def _fetch_source(src, img_cache):
     req = urllib.request.Request(
         src["feed"],
         headers={
@@ -123,17 +346,19 @@ def _fetch_source(src):
         raw = resp.read()
     entries = _parse_feed(raw)
 
+    lang = src.get("lang", "zh")
+    excerpt_len = EXCERPT_LEN.get(lang, DEFAULT_EXCERPT)
     out = []
     limit = int(src.get("limit") or 8)
-    for title, link, date, summary in entries:
-        title_c = _clean(title, TITLE_LEN)
-        link = (link or "").strip()
+    for ent in entries:
+        title_c = _clean(ent["title"], TITLE_LEN)
+        link = (ent["link"] or "").strip()
         if not title_c or not link.startswith("http"):
             continue
-        dt = _parse_date(date)
+        dt = _parse_date(ent["date"])
         if dt is None:
             continue
-        summ = _clean(summary, EXCERPT_LEN)
+        summ = _clean(ent["summary"], excerpt_len)
         summ = re.sub(r"^本文来自微信公众号[：:].*?作者[：:]\s*\S+\s*", "", summ)
         # 去掉「出品 | xxx 作者 | xxx 编辑 | xxx 头图 | xxx」这类署名开头，最多剥 8 段
         for _ in range(8):
@@ -149,6 +374,9 @@ def _fetch_source(src):
             summ = ""
         if summ and summ.startswith(title_c.rstrip("…")):
             summ = ""
+        author = _clean(ent.get("author"), 26)
+        if "@" in author or author.lower() in ("admin", "editor", "wordpress"):
+            author = ""
         out.append(
             {
                 "title": title_c,
@@ -158,17 +386,40 @@ def _fetch_source(src):
                 "ts": int(dt.timestamp()),
                 "date": dt.strftime("%Y-%m-%d %H:%M"),
                 "summary": summ,
-                "lang": src.get("lang", "zh"),
+                "author": author,
+                "image": ent.get("image") or "",
+                "lang": lang,
             }
         )
         if len(out) >= limit:
             break
+
+    _fill_images(out, src, img_cache)
     return out
 
 
 def load_sources():
     with open(SOURCES_PATH, "r", encoding="utf-8") as f:
         return json.load(f).get("sources", [])
+
+
+def load_editions():
+    """语言版本列表，顺序就是页面上的 tab 顺序；没配就按来源语言自动凑。"""
+    try:
+        with open(SOURCES_PATH, "r", encoding="utf-8") as f:
+            conf = json.load(f)
+    except Exception:
+        return [{"id": "zh", "label": "中文"}]
+    eds = conf.get("editions") or []
+    if not eds:
+        seen = []
+        for s in conf.get("sources", []):
+            lg = s.get("lang", "zh")
+            if lg not in seen:
+                seen.append(lg)
+        label = {"zh": "中文", "en": "English", "ja": "日本語"}
+        eds = [{"id": lg, "label": label.get(lg, lg)} for lg in seen]
+    return eds
 
 
 def load_cache():
@@ -184,11 +435,12 @@ def refresh(verbose=True):
     sources = load_sources()
     cache = load_cache()
     old_items = cache.get("items") or []
+    img_cache = dict(cache.get("imgCache") or {})
     fresh = []
     failed = set()
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(8, len(sources)))) as pool:
-        futs = {pool.submit(_fetch_source, s): s for s in sources}
+        futs = {pool.submit(_fetch_source, s, img_cache): s for s in sources}
         for fut in concurrent.futures.as_completed(futs):
             src = futs[fut]
             try:
@@ -197,7 +449,8 @@ def refresh(verbose=True):
                     raise ValueError("没有解析到条目")
                 fresh.extend(got)
                 if verbose:
-                    print("  新闻源 %-12s %d 条" % (src.get("name", src["id"]), len(got)))
+                    with_img = len([g for g in got if g.get("image")])
+                    print("  新闻源 %-12s %d 条（带图 %d）" % (src.get("name", src["id"]), len(got), with_img))
             except Exception as e:
                 failed.add(src["id"])
                 if verbose:
@@ -246,7 +499,13 @@ def refresh(verbose=True):
         updated_at = cache.get("updatedAt", updated_at)
         updated_ts = cache.get("updatedTs", updated_ts)
 
-    data = {"updatedAt": updated_at, "updatedTs": updated_ts, "items": items}
+    # 只保留还在用的配图缓存，别越滚越大
+    keep_urls = set(it.get("url") for it in items)
+    img_cache = dict((u, v) for u, v in img_cache.items() if u in keep_urls and v)
+    if len(img_cache) > IMG_CACHE_MAX:
+        img_cache = dict(list(img_cache.items())[-IMG_CACHE_MAX:])
+
+    data = {"updatedAt": updated_at, "updatedTs": updated_ts, "items": items, "imgCache": img_cache}
     tmp = NEWS_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -257,4 +516,7 @@ def refresh(verbose=True):
 if __name__ == "__main__":
     t0 = time.time()
     d = refresh()
-    print("共 %d 条，更新于 %s（%.1f 秒）" % (len(d.get("items", [])), d.get("updatedAt", "?"), time.time() - t0))
+    items = d.get("items", [])
+    have_img = len([i for i in items if i.get("image")])
+    print("共 %d 条（带图 %d），更新于 %s（%.1f 秒）" % (
+        len(items), have_img, d.get("updatedAt", "?"), time.time() - t0))

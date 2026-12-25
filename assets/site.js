@@ -110,6 +110,7 @@
     }
 
     if (window.__newsRefresh) window.__newsRefresh();
+    if (window.__newsSetEdition) window.__newsSetEdition(lang === "en" ? "en" : "zh");
   }
 
   var savedLang = localStorage.getItem("lang");
@@ -172,118 +173,164 @@
   }
 })();
 
-/* ---------------- 科技新闻：来源筛选 / 展开更多 / 相对时间 ---------------- */
+/* ---------------- 科技新闻：语言版本 / 来源筛选 / 展开更多 / 相对时间 ---------------- */
 (function () {
-  var grid = document.getElementById("news-grid");
-  if (!grid) return;
+  var sec = document.getElementById("news");
+  if (!sec) return;
 
-  var items = Array.prototype.slice.call(grid.querySelectorAll(".news-item"));
-  if (!items.length) return;
+  var tabs = Array.prototype.slice.call(sec.querySelectorAll(".ed-tab"));
+  var panels = Array.prototype.slice.call(sec.querySelectorAll(".ed"));
+  if (!panels.length) return;
 
-  var chips = Array.prototype.slice.call(
-    document.querySelectorAll("#news-chips .chip")
-  );
-  var moreWrap = document.getElementById("news-more-wrap");
-  var moreBtn = document.getElementById("news-more");
-  var PAGE = 12;
-  var shown = PAGE;
-  var src = "all";
+  var chips = Array.prototype.slice.call(sec.querySelectorAll("#news-chips .chip"));
+  var PAGE = 9;
+  var state = {};
+  var active = "";
 
-  var TIME_DICT = {
-    zh: {
-      justNow: "刚刚",
-      min: "{n} 分钟前",
-      hour: "{n} 小时前",
-      day: "{n} 天前",
-      more: "展开更多",
-      left: "展开更多（还有 {n} 条）"
-    },
-    en: {
-      justNow: "just now",
-      min: "{n}m ago",
-      hour: "{n}h ago",
-      day: "{n}d ago",
-      more: "Show more",
-      left: "Show more ({n} left)"
-    }
+  panels.forEach(function (p) {
+    state[p.getAttribute("data-ed")] = { src: "all", shown: PAGE };
+  });
+
+  var T = {
+    zh: { justNow: "刚刚", min: "{n} 分钟前", hour: "{n} 小时前", day: "{n} 天前", more: "展开更多", left: "展开更多（还有 {n} 条）" },
+    en: { justNow: "just now", min: "{n}m ago", hour: "{n}h ago", day: "{n}d ago", more: "Show more", left: "Show more ({n} left)" },
+    ja: { justNow: "たった今", min: "{n}分前", hour: "{n}時間前", day: "{n}日前", more: "もっと見る", left: "もっと見る（残り {n} 件）" }
   };
 
-  function currentLang() {
-    return localStorage.getItem("lang") === "en" ? "en" : "zh";
+  function panelOf(ed) {
+    for (var i = 0; i < panels.length; i++) {
+      if (panels[i].getAttribute("data-ed") === ed) return panels[i];
+    }
+    return null;
   }
 
+  /* 配图加载失败（原站防盗链、图挂了）→ 露出底下的来源色块 */
+  sec.querySelectorAll(".nthumb img").forEach(function (img) {
+    img.addEventListener("error", function () {
+      img.classList.add("is-broken");
+    });
+  });
+
   function renderTimes() {
-    var d = TIME_DICT[currentLang()];
     var now = Math.floor(Date.now() / 1000);
-    grid.querySelectorAll(".news-time").forEach(function (el) {
+    sec.querySelectorAll(".news-time").forEach(function (el) {
       var ts = parseInt(el.getAttribute("data-ts") || "0", 10);
       var fallback = el.getAttribute("data-fallback") || "";
+      var panel = el.closest ? el.closest(".ed") : null;
+      var ed = panel ? panel.getAttribute("data-ed") : "zh";
+      var d = T[ed] || T.zh;
       var diff = Math.max(0, now - ts);
       var text = fallback;
-      if (!ts) {
-        text = fallback;
-      } else if (diff < 60) {
-        text = d.justNow;
-      } else if (diff < 3600) {
-        text = d.min.replace("{n}", Math.floor(diff / 60));
-      } else if (diff < 86400) {
-        text = d.hour.replace("{n}", Math.floor(diff / 3600));
-      } else if (diff < 86400 * 7) {
-        text = d.day.replace("{n}", Math.floor(diff / 86400));
+      if (ts) {
+        if (diff < 60) text = d.justNow;
+        else if (diff < 3600) text = d.min.replace("{n}", Math.floor(diff / 60));
+        else if (diff < 86400) text = d.hour.replace("{n}", Math.floor(diff / 3600));
+        else if (diff < 86400 * 7) text = d.day.replace("{n}", Math.floor(diff / 86400));
       }
       el.textContent = text;
     });
   }
 
-  function list() {
-    return items.filter(function (it) {
-      return src === "all" || it.getAttribute("data-source") === src;
-    });
-  }
+  function apply(ed) {
+    var panel = panelOf(ed);
+    if (!panel) return;
+    var st = state[ed];
+    var d = T[ed] || T.zh;
+    var hero = panel.querySelector(".ncard-hero");
+    var cards = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
 
-  function apply() {
-    var matched = list();
-    items.forEach(function (it) {
-      it.hidden = true;
+    if (hero) {
+      hero.hidden = !(st.src === "all" || hero.getAttribute("data-source") === st.src);
+    }
+
+    var matched = cards.filter(function (c) {
+      return st.src === "all" || c.getAttribute("data-source") === st.src;
     });
-    matched.forEach(function (it, i) {
-      it.hidden = i >= shown;
+
+    cards.forEach(function (c) {
+      c.hidden = true;
     });
-    if (moreWrap && moreBtn) {
-      if (shown >= matched.length) {
-        moreWrap.hidden = true;
+    matched.forEach(function (c, i) {
+      c.hidden = i >= st.shown;
+    });
+
+    var wrap = panel.querySelector(".ed-more-wrap");
+    var btn = panel.querySelector(".ed-more");
+    if (wrap && btn) {
+      if (matched.length > st.shown) {
+        wrap.hidden = false;
+        var left = matched.length - st.shown;
+        btn.textContent = left > PAGE ? d.left.replace("{n}", left) : d.more;
       } else {
-        moreWrap.hidden = false;
-        var left = matched.length - shown;
-        var d = TIME_DICT[currentLang()];
-        moreBtn.textContent = left > PAGE ? d.left.replace("{n}", left) : d.more;
+        wrap.hidden = true;
       }
     }
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chips.forEach(function (c) {
-        c.setAttribute("aria-pressed", String(c === chip));
-      });
-      src = chip.getAttribute("data-source") || "all";
-      shown = PAGE;
-      apply();
-    });
-  });
-
-  if (moreBtn) {
-    moreBtn.addEventListener("click", function () {
-      shown += PAGE;
-      apply();
+  function syncChips(ed) {
+    chips.forEach(function (c) {
+      var ce = c.getAttribute("data-ed");
+      c.hidden = !(ce === "all" || ce === ed);
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-source") === state[ed].src));
     });
   }
 
+  function setEdition(ed) {
+    if (!panelOf(ed)) ed = panels[0].getAttribute("data-ed");
+    if (ed !== active) {
+      /* 换版本时回到「全部来源 + 第一页」 */
+      state[ed].src = "all";
+      state[ed].shown = PAGE;
+    }
+    active = ed;
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-pressed", String(t.getAttribute("data-ed") === ed));
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute("data-ed") !== ed;
+    });
+    syncChips(ed);
+    apply(ed);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      setEdition(t.getAttribute("data-ed"));
+    });
+  });
+
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var ed = active;
+      if (!state[ed]) return;
+      state[ed].src = c.getAttribute("data-source") || "all";
+      state[ed].shown = PAGE;
+      syncChips(ed);
+      apply(ed);
+    });
+  });
+
+  panels.forEach(function (p) {
+    var ed = p.getAttribute("data-ed");
+    var btn = p.querySelector(".ed-more");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        state[ed].shown += PAGE;
+        apply(ed);
+      });
+    }
+  });
+
+  window.__newsSetEdition = function (ed) {
+    setEdition(ed);
+  };
   window.__newsRefresh = function () {
     renderTimes();
-    apply();
+    if (active) apply(active);
   };
 
+  /* 首屏：跟着站点语言走（中文界面看中文版，English 看英文版） */
+  var savedLang = localStorage.getItem("lang") === "en" ? "en" : "zh";
+  setEdition(savedLang === "en" && panelOf("en") ? "en" : panels[0].getAttribute("data-ed"));
   renderTimes();
-  apply();
 })();

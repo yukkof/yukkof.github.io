@@ -10,7 +10,7 @@ import json
 import os
 import shutil
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data", "apps.json")
@@ -279,127 +279,135 @@ def changelog_html(app):
     )
 
 
-def card_html(app, featured=False):
+def app_row_html(app):
+    """右侧软件栏的一行：图标 + 名字 + 一句介绍。"""
     slug = app["slug"]
-    text = " ".join(
-        [app.get("name", ""), app.get("tagline", "")] + list(app.get("platforms", []))
-    )
-    text_en = " ".join(
-        [
-            app.get("nameEn", "") or app.get("name", ""),
-            app.get("taglineEn", "") or app.get("tagline", ""),
-        ]
-        + list(app.get("platforms", []))
-    )
-    badge = (
-        '<span class="sample-badge" data-zh="示例" data-en="Sample">示例</span>'
-        if app.get("sample")
-        else ""
-    )
     name = app.get("name", "")
     name_en = app.get("nameEn") or name
     tagline = app.get("tagline", "")
     tagline_en = app.get("taglineEn") or tagline
     return (
-        '<a class="card%s" href="apps/%s/index.html" '
-        'data-platforms="%s" data-text="%s" data-text-en="%s">%s'
-        '<div class="card-top">%s'
-        '<div><h3 data-zh="%s" data-en="%s">%s</h3>'
-        '<p class="tagline" data-zh="%s" data-en="%s">%s</p></div></div>'
-        '<div class="card-bottom">%s<span class="card-arrow">%s</span></div></a>'
+        '<a class="sapp" href="apps/%s/index.html">%s'
+        '<span class="sapp-txt">'
+        '<b data-zh="%s" data-en="%s">%s</b>'
+        '<span class="sapp-tag" data-zh="%s" data-en="%s">%s</span>'
+        "</span></a>"
     ) % (
-        " grand" if featured else "",
         esc(slug),
-        esc(",".join(app.get("platforms", []))),
-        esc(text),
-        esc(text_en),
-        badge,
-        icon_html(app),
+        icon_html(app, "sm"),
         esc(name),
         esc(name_en),
         esc(name),
         esc(tagline),
         esc(tagline_en),
         esc(tagline),
-        pills_html(app, with_version=False),
-        ARROW_ICON,
     )
 
 
 # ---------------- 科技新闻 ----------------
 
-def news_cards_html(news_data, src_by_id):
-    from datetime import datetime, timedelta, timezone
+TZ = timezone(timedelta(hours=8))
 
-    items = news_data.get("items") or []
+
+def news_card_html(it, src_by_id, lead=False):
+    """一条新闻卡片：配图（直接引用原站图地址）+ 来源标签 + 标题 + 摘要 + 作者/时间。"""
+    ts = int(it.get("ts") or 0)
+    if not ts:
+        return ""
+    src = src_by_id.get(it.get("source"), {})
+    tint = src.get("tint") or "#5b6472"
+    short = src.get("short") or (it.get("sourceName") or "?")[:2]
+    name = src.get("name") or it.get("sourceName") or ""
+    dt = datetime.fromtimestamp(ts, TZ)
+    date_text = dt.strftime("%m-%d %H:%M")
+    iso = dt.isoformat()
+    img = (it.get("image") or "").strip()
+    thumb = '<span class="nthumb-fb" aria-hidden="true">%s</span>' % esc(short)
+    if img.startswith("http"):
+        thumb += (
+            '<img src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+            % esc(img)
+        )
+    summary = (it.get("summary") or "").strip()
+    exc = '<p class="nexc">%s</p>' % esc(summary) if summary else ""
+    author = (it.get("author") or "").strip()
+    by = ('<span class="nby">%s</span><span class="nsep">·</span>' % esc(author)) if author else ""
+    return (
+        '<a class="ncard%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s">'
+        '<figure class="nthumb" style="--tint:%s">%s</figure>'
+        '<div class="nbody">'
+        '<span class="ntag" style="--tint:%s">%s</span>'
+        '<h3 class="ntitle">%s</h3>%s'
+        '<div class="nmeta">%s'
+        '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time>'
+        "</div></div></a>"
+    ) % (
+        " ncard-hero" if lead else "",
+        esc(it.get("url", "#")),
+        esc(it.get("source", "")),
+        esc(tint),
+        thumb,
+        esc(tint),
+        esc(name),
+        esc(it.get("title", "")),
+        exc,
+        by,
+        esc(iso),
+        ts,
+        esc(date_text),
+        esc(date_text),
+    )
+
+
+def edition_panel_html(ed, items, src_by_id, first):
+    """一个语言版本：1 条头条大卡 + 三列图文卡片流 + 展开更多。"""
+    eid = ed.get("id", "zh")
+    hid = "" if first else " hidden"
     if not items:
         return (
-            '<div class="news-empty" data-zh="新闻暂时没抓到，稍后再来看看。" '
-            'data-en="News could not be loaded right now — check back soon.">'
-            "新闻暂时没抓到，稍后再来看看。</div>"
+            '<div class="ed" data-ed="%s"%s>'
+            '<p class="news-empty" data-zh="这个版本暂时没抓到新闻，稍后再来看看。" '
+            'data-en="This edition could not be loaded right now — check back soon.">'
+            "这个版本暂时没抓到新闻，稍后再来看看。</p></div>" % (esc(eid), hid)
         )
-    tz = timezone(timedelta(hours=8))
+    hero = news_card_html(items[0], src_by_id, lead=True)
+    rest = "".join(news_card_html(it, src_by_id) for it in items[1:])
+    return (
+        '<div class="ed" data-ed="%s"%s>'
+        "%s"
+        '<div class="ed-grid">%s</div>'
+        '<div class="ed-more-wrap"><button class="btn btn-ghost ed-more" type="button">展开更多</button></div>'
+        "</div>"
+    ) % (esc(eid), hid, hero, rest)
+
+
+def edition_tabs_html(editions, first_id):
     out = []
-    for it in items:
-        ts = int(it.get("ts") or 0)
-        if not ts:
-            continue
-        src = src_by_id.get(it.get("source"), {})
-        tint = src.get("tint") or "#5b6472"
-        short = src.get("short") or (it.get("sourceName") or "?")[:2]
-        name = src.get("name") or it.get("sourceName") or ""
-        dt = datetime.fromtimestamp(ts, tz)
-        date_text = dt.strftime("%m-%d %H:%M")
-        iso = dt.isoformat()
-        summary = (it.get("summary") or "").strip()
-        excerpt = '<p class="news-excerpt">%s</p>' % esc(summary) if summary else ""
-        item_html = (
-            '<a class="news-item" href="%s" target="_blank" rel="noopener nofollow" '
-            'data-source="%s" data-ts="%d">'
-            '<span class="news-src" style="--tint:%s" aria-hidden="true">%s</span>'
-            '<span class="news-body">'
-            '<h3 class="news-title">%s</h3>%s'
-            '<span class="news-meta"><span class="news-source">%s</span>'
-            '<span class="news-sep">·</span>'
-            '<time class="news-time" datetime="%s" data-ts="%d" data-fallback="%s">%s</time></span>'
-            "</span>"
-            '<span class="news-arrow" aria-hidden="true">'
-            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-            '<path d="M7 17L17 7M9 7h8v8"/></svg></span>'
-            "</a>"
-        ) % (
-            esc(it.get("url", "#")),
-            esc(it.get("source", "")),
-            ts,
-            esc(tint),
-            esc(short),
-            esc(it.get("title", "")),
-            excerpt,
-            esc(name),
-            esc(iso),
-            ts,
-            esc(date_text),
-            esc(date_text),
+    for ed in editions:
+        eid = ed.get("id", "")
+        out.append(
+            '<button class="ed-tab" type="button" role="tab" data-ed="%s" aria-pressed="%s">%s</button>'
+            % (esc(eid), "true" if eid == first_id else "false", esc(ed.get("label") or eid))
         )
-        out.append(item_html)
     return "".join(out)
 
 
 def news_chips_html(sources, items):
     present = set(it.get("source") for it in items)
     chips = [
-        '<button class="chip" type="button" data-source="all" aria-pressed="true" '
+        '<button class="chip" type="button" data-source="all" data-ed="all" aria-pressed="true" '
         'data-zh="全部" data-en="All">全部</button>'
     ]
+    count = 0
     for s in sources:
         if s["id"] not in present:
             continue
+        count += 1
         chips.append(
-            '<button class="chip" type="button" data-source="%s" aria-pressed="false">%s</button>'
-            % (esc(s["id"]), esc(s.get("name", s["id"])))
+            '<button class="chip" type="button" data-source="%s" data-ed="%s" aria-pressed="false">%s</button>'
+            % (esc(s["id"]), esc(s.get("lang", "zh")), esc(s.get("name", s["id"])))
         )
-    return "".join(chips), len([s for s in sources if s["id"] in present])
+    return "".join(chips), count
 
 
 # ---------------- 导航与页脚链接 ----------------
@@ -411,8 +419,6 @@ def nav_links_html(home, assets, github, email):
         '<a href="%spotato/" data-zh="一件清单" data-en="One">一件清单</a>'
         '<a href="%spricing.html" data-zh="定价" data-en="Pricing">定价</a>'
     ) % (home, home, assets, assets)
-    if github:
-        links += '<a href="%s" target="_blank" rel="noopener">GitHub</a>' % esc(github)
     if email:
         links += '<a href="mailto:%s" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
     return links
@@ -427,8 +433,6 @@ def footer_links_html(home, assets, github, email):
         '<a href="%sterms.html" data-zh="服务条款" data-en="Terms">服务条款</a>'
         '<a href="%sprivacy.html" data-zh="隐私政策" data-en="Privacy">隐私政策</a>'
     ) % (home, home, assets, assets, assets, assets)
-    if github:
-        links += '<a href="%s" target="_blank" rel="noopener">GitHub</a>' % esc(github)
     if email:
         links += '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
     return links
@@ -485,7 +489,24 @@ def main():
     src_by_id = dict((s["id"], s) for s in sources)
     news_items = news_data.get("items") or []
     news_chips, source_count = news_chips_html(sources, news_items)
-    news_cards = news_cards_html(news_data, src_by_id)
+
+    # 分语言版本：每个版本一块面板（头条大卡 + 卡片流），tab 切换
+    try:
+        import news as news_mod
+        editions = news_mod.load_editions()
+    except Exception:
+        editions = [{"id": "zh", "label": "中文"}]
+    by_lang = {}
+    for it in news_items:
+        by_lang.setdefault(it.get("lang") or "zh", []).append(it)
+    active_editions = [ed for ed in editions if by_lang.get(ed.get("id"))]
+    if not active_editions:
+        active_editions = editions[:1] or [{"id": "zh", "label": "中文"}]
+    news_tabs = edition_tabs_html(active_editions, active_editions[0].get("id"))
+    news_panels = "".join(
+        edition_panel_html(ed, by_lang.get(ed.get("id"), []), src_by_id, i == 0)
+        for i, ed in enumerate(active_editions)
+    )
     updated_raw = (news_data.get("updatedAt") or "").strip()
     news_updated = updated_raw[5:16] if len(updated_raw) >= 16 else (updated_raw or "—")
 
@@ -499,18 +520,9 @@ def main():
                 platforms.append(p)
     platforms.sort()
 
-    chips = ['<button class="chip" type="button" data-platform="all" aria-pressed="true" data-zh="全部" data-en="All">全部</button>']
-    for p in platforms:
-        chips.append(
-            '<button class="chip" type="button" data-platform="%s" aria-pressed="false" data-zh="%s" data-en="%s">%s</button>'
-            % (esc(p), esc(p), esc(p), esc(p))
-        )
-
-    # 数量能被 3 整除时不做主推大卡，让网格刚好排满，避免最后一行只剩一个
-    featured_at = -1 if (len(apps) % 3 == 0 or len(apps) < 4) else 0
-    cards = "".join(
-        card_html(a, featured=(i == featured_at)) for i, a in enumerate(apps)
-    ) or ('<div class="empty">还没有软件，去 data/apps.json 里加一个吧。</div>')
+    side_apps = "".join(app_row_html(a) for a in apps).replace("{{ASSETS}}", "") or (
+        '<p class="side-empty">还没有软件，去 data/apps.json 里加一个吧。</p>'
+    )
 
     github = (site.get("github") or "").strip()
     email = (site.get("email") or "").strip()
@@ -554,11 +566,11 @@ def main():
             ASSETS="",
             NAV_LINKS=nav_links_html("", "", github, email),
             FOOTER_LINKS=footer_links_html("", "", github, email),
-            CHIPS="".join(chips),
-            CARDS=cards.replace("{{ASSETS}}", ""),
+            EDITION_TABS=news_tabs,
             NEWS_CHIPS=news_chips,
-            NEWS_CARDS=news_cards,
+            NEWS_PANELS=news_panels,
             NEWS_UPDATED=esc(news_updated),
+            SIDE_APPS=side_apps,
         ),
     )
     write(os.path.join(BASE, "index.html"), index_html)
