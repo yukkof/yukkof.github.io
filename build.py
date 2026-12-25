@@ -14,6 +14,8 @@ import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 
+import zh_conv  # ZH-MERGE-CONVERT-V1：中文简繁按用户所选版本转换文字
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data", "apps.json")
 TPL = os.path.join(BASE, "templates")
@@ -579,9 +581,10 @@ def news_card_html(it, src_by_id, variant="grid"):
     by = '<span class="nby">%s</span>' % esc(author) if author else ""
     if it.get("video"):
         thumb += '<span class="nvid" aria-hidden="true">▶</span>'
-    # 卡片点开进站内详情页（news.html?id=…），原文链接在详情页里
+    # DIRECT-ORIGINAL-1225：点卡片直接在新标签页打开原媒体文章，不再绕站内详情页中转
+    orig = (it.get("url") or "").strip()
     return (
-        '<a class="ncard ncard-%s" href="news.html?id=%s" data-source="%s" data-topic="%s">'
+        '<a class="ncard ncard-%s" href="%s" target="_blank" rel="noopener nofollow" data-source="%s" data-topic="%s">'
         '<figure class="nthumb" style="--tint:%s">%s</figure>'
         '<div class="nbody">'
         '<h3 class="ntitle">%s</h3>%s'
@@ -590,7 +593,7 @@ def news_card_html(it, src_by_id, variant="grid"):
         "</div></div></a>"
     ) % (
         variant,
-        esc(news_id(it)),
+        esc(orig),
         esc(it.get("source", "")),
         esc(src.get("topic") or "tech"),
         esc(tint),
@@ -604,6 +607,47 @@ def news_card_html(it, src_by_id, variant="grid"):
         esc(date_text),
         esc(date_text),
     )
+
+
+# 中文两个版本（简体中文 / 繁體中文）共用全部中文源，只按所选版本转换文字  /* ZH-MERGE-CONVERT-V1 */
+ZH_EDITIONS = ("zh-hans", "zh-hant")
+ZH_ALT_PAIRS = (
+    ("title", "title_alt"), ("summary", "summary_alt"),
+    ("excerpt", "excerpt_alt"), ("sourceName", "sourceName_alt"),
+)
+
+
+def edition_item(it, eid):
+    """按版本给出要显示的条目：中文条目在简体版统一用简体文本、繁體版统一用繁體文本；
+    文字取自 news.py 预先存好的另一份（_alt），非中文条目原样返回。"""
+    script = zh_conv.script_of(it.get("lang") or "zh")
+    if not script or eid not in ZH_EDITIONS:
+        return it
+    want = "hant" if eid == "zh-hant" else "hans"
+    if want == script:
+        return it
+    out = dict(it)
+    for src_key, alt_key in ZH_ALT_PAIRS:
+        if it.get(alt_key):
+            out[src_key] = it[alt_key]
+    return out
+
+
+def edition_sources(src_by_id, eid):
+    """来源名 / 短名也按版本转字（如简体版显示「自由时报」、繁體版显示「自由時報」）。"""
+    if eid not in ZH_EDITIONS:
+        return src_by_id
+    out = {}
+    for k, s in src_by_id.items():
+        if zh_conv.script_of(s.get("lang") or "zh"):
+            ns = dict(s)
+            for f in ("name", "short"):
+                if ns.get(f):
+                    ns[f] = zh_conv.convert(ns[f], eid)
+            out[k] = ns
+        else:
+            out[k] = s
+    return out
 
 
 def edition_panel_html(ed, items, src_by_id, first):
@@ -656,7 +700,7 @@ TOPIC_I18N = {
 
 
 def news_chips_html(sources, items, topics=None):
-    """领域筛选（第一行）+ 该领域下的来源筛选（第二行，选了领域才出现）。"""
+    """领域筛选 chips（只保留第一行领域按钮，来源筛选行已去掉）。"""
     present = set(it.get("source") for it in items)
     topic_set = set((s.get("topic") or "tech") for s in sources if s["id"] in present)
     tchips = [
@@ -674,23 +718,11 @@ def news_chips_html(sources, items, topics=None):
             '<button class="chip chip-topic" type="button" data-topic-filter="%s" aria-pressed="false"%s>%s</button>'
             % (esc(tid), attrs, esc(label))
         )
-    schips = [
-        '<button class="chip chip-src chip-src-all" type="button" data-source="all" aria-pressed="true" '
-        'data-i18n="srcAll">全部来源</button>'
-    ]
-    count = 0
-    for s in sources:
-        if s["id"] not in present:
-            continue
-        count += 1
-        schips.append(
-            '<button class="chip chip-src" type="button" data-source="%s" data-ed="%s" data-topic="%s" aria-pressed="false">%s</button>'
-            % (esc(s["id"]), esc(s.get("lang", "zh")), esc(s.get("topic") or "tech"), esc(s.get("name", s["id"])))
-        )
+    count = sum(1 for s in sources if s["id"] in present)
+    # NOSRC-CHIPS-1225: 只输出领域这一行；「全部来源 + 各媒体」那一行不再出现在页面
     html = (
         '<div class="chips-row chips-topics" id="news-topics" role="group">%s</div>'
-        '<div class="chips-row chips-sources" id="news-sources" role="group" hidden>%s</div>'
-        % ("".join(tchips), "".join(schips))
+        % ("".join(tchips),)
     )
     return html, count
 
@@ -829,12 +861,26 @@ def main():
     by_lang = {}
     for it in news_items:
         by_lang.setdefault(it.get("lang") or "zh", []).append(it)
-    active_editions = [ed for ed in editions if by_lang.get(ed.get("id"))]
+    # ZH-MERGE-CONVERT-V1：全部中文源（大陆简体 + 台港繁体）合成一批，简体版 / 繁體版共用；
+    # 选哪个版本，就把标题和摘要转成哪种文字显示（不改原文内容，只换字）。
+    zh_all = sorted(
+        [it for it in news_items if (it.get("lang") or "").startswith("zh")],
+        key=lambda x: x.get("ts", 0),
+        reverse=True,
+    )
+
+    def panel_items(ed):
+        eid = ed.get("id")
+        if eid in ZH_EDITIONS:
+            return [edition_item(it, eid) for it in zh_all]
+        return by_lang.get(eid, [])
+
+    active_editions = [ed for ed in editions if panel_items(ed)]
     if not active_editions:
         active_editions = editions[:1] or [{"id": "zh", "label": "中文"}]
     lang_options = lang_options_html(active_editions, active_editions[0].get("id"))
     news_panels = "".join(
-        edition_panel_html(ed, by_lang.get(ed.get("id"), []), src_by_id, i == 0)
+        edition_panel_html(ed, panel_items(ed), edition_sources(src_by_id, ed.get("id", "")), i == 0)
         for i, ed in enumerate(active_editions)
     )
     updated_raw = (news_data.get("updatedAt") or "").strip()

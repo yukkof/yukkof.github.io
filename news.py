@@ -39,6 +39,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
+import zh_conv  # ZH-MERGE-CONVERT-V1：中文条目另存一份「另一种文字」的标题/摘要，供简繁两个版本共用
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 SOURCES_PATH = os.path.join(BASE, "data", "news_sources.json")
 NEWS_PATH = os.path.join(BASE, "data", "news.json")
@@ -669,16 +671,47 @@ def load_archive_items():
     return items
 
 
+# 中文条目「另一种文字」的对应字段：原字段 → 转换后的字段
+ALT_PAIRS = (
+    ("title", "title_alt"),
+    ("summary", "summary_alt"),
+    ("excerpt", "excerpt_alt"),
+    ("sourceName", "sourceName_alt"),
+)
+
+
+def ensure_alt(it):
+    """给中文条目补一份另一种文字的标题/摘要（简→繁 或 繁→简，只转字）。
+    简体版、繁体版共用同一批中文源：简体版用简体字段、繁体版用繁体字段；
+    非中文条目不动。已经存过就跳过，不重复转换。"""
+    lang = (it.get("lang") or "zh").lower()
+    script = zh_conv.script_of(lang)
+    if not script:
+        return it
+    target = "zh-hant" if script == "hans" else "zh-hans"
+    for src_key, alt_key in ALT_PAIRS:
+        val = it.get(src_key) or ""
+        if val and alt_key not in it:
+            it[alt_key] = zh_conv.convert(val, target)
+    return it
+
+
 def _archive_slim(it):
     """归档条目只留详情页要用的字段并砍短摘要（体积能省一半多）。"""
+    ensure_alt(it)
     out = {}
-    for k in ("id", "title", "url", "source", "sourceName", "ts", "author", "image", "lang", "video"):
+    for k in (
+        "id", "title", "title_alt", "url", "source", "sourceName", "sourceName_alt",
+        "ts", "author", "image", "lang", "video",
+    ):
         v = it.get(k)
         if v:
             out[k] = v
     exc = it.get("excerpt") or it.get("summary") or ""
     if exc:
         out["excerpt"] = _truncate(exc, ARCHIVE_EXCERPT_LEN)
+        if src_alt := it.get("excerpt_alt") or it.get("summary_alt"):
+            out["excerpt_alt"] = _truncate(src_alt, ARCHIVE_EXCERPT_LEN)
     return out
 
 
@@ -800,7 +833,12 @@ def refresh(verbose=True):
     src_lang = dict((s["id"], s.get("lang", "zh")) for s in sources)
     for it in deduped:
         if it.get("source") in src_lang:
-            it["lang"] = src_lang[it["source"]]
+            new_lang = src_lang[it["source"]]
+            if it.get("lang") != new_lang:
+                for _sk, _ak in ALT_PAIRS:
+                    it.pop(_ak, None)  # 文字方向变了，旧译文作废，下面重算
+            it["lang"] = new_lang
+        ensure_alt(it)  # ZH-MERGE-CONVERT-V1
     # 历史池（归档用，保留一年）：上次首页上的 + 上次归档的，按 1 年窗口去重（不受首页 14 天窗口限制）  /* ARCHIVE-SHARD-V2 */
     arch_cutoff = int((datetime.now(TZ_CN) - timedelta(days=ARCHIVE_DAYS)).timestamp())
 
@@ -867,7 +905,12 @@ def refresh(verbose=True):
         if int(it.get("ts") or 0) < arch_cutoff:
             continue
         if it.get("source") in src_lang:
-            it["lang"] = src_lang[it["source"]]
+            new_lang = src_lang[it["source"]]
+            if it.get("lang") != new_lang:
+                for _sk, _ak in ALT_PAIRS:
+                    it.pop(_ak, None)
+            it["lang"] = new_lang
+        ensure_alt(it)  # ZH-MERGE-CONVERT-V1：归档里的旧条也给详情页留一份另一种文字
         arch_seen.add(iid)
         arch.append(_archive_slim(it))
     arch.sort(key=lambda x: x.get("ts", 0), reverse=True)

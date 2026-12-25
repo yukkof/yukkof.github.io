@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 安装繁简转换依赖
+        run: pip install opencc-python-reimplemented
+
       - name: 抓取新闻并重新生成页面
         run: python build.py
 

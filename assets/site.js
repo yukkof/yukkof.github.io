@@ -1066,8 +1066,21 @@
   function syncChips(ed) {
     var st = state[ed];
     if (!st) return;
+    /* ZH-MERGE-CONVERT-V1：领域按钮只显示当前版本真有新闻的领域（中文版目前没有科学源，就不摆「科学」，
+       免得点了以后一片空白） */
+    var panel = panelOf(ed);
+    var avail = {};
+    if (panel) {
+      panel.querySelectorAll(".ncard").forEach(function (c) {
+        if (c.getAttribute("data-noimg")) return;
+        avail[c.getAttribute("data-topic") || "tech"] = 1;
+      });
+    }
+    if (st.topic !== "all" && !avail[st.topic]) { st.topic = "all"; st.src = "all"; }
     topicChips.forEach(function (c) {
-      c.setAttribute("aria-pressed", String((c.getAttribute("data-topic-filter") || "all") === st.topic));
+      var tf = c.getAttribute("data-topic-filter") || "all";
+      if (tf !== "all") c.hidden = !avail[tf];
+      c.setAttribute("aria-pressed", String(tf === st.topic));
     });
     var srcRow = document.getElementById("news-sources");
     if (srcRow) srcRow.hidden = st.topic === "all";
@@ -1330,14 +1343,16 @@
       );
     }
     if (kind === "news") {
+      var ext = /^https?:/i.test(item.href || "");
       return (
-        '<a class="sr" role="option" href="' + esc(item.href) + '">' +
+        '<a class="sr" role="option" href="' + esc(item.href) + '"' +
+        (ext ? ' target="_blank" rel="noopener nofollow"' : "") + ">" +
         '<span class="sr-src"' + (item.tint ? ' style="--tint:' + esc(item.tint) + '"' : "") + ">" +
         esc(item.src.slice(0, 2)) + "</span>" +
         '<span class="sr-main"><span class="sr-t">' + hl(item.title, tokens) + "</span>" +
         '<span class="sr-sub">' + esc(item.src) + " · " + esc(item.langLabel) +
         (item.time ? " · " + esc(item.time) : "") + "</span></span>" +
-        '<span class="sr-go" aria-hidden="true">→</span></a>'
+        '<span class="sr-go" aria-hidden="true">' + (ext ? "↗" : "→") + "</span></a>"
       );
     }
     return (
@@ -1523,6 +1538,43 @@
   var ARCHIVE = null;
   var archiveTried = false;
 
+  /* ZH-MERGE-CONVERT-V1：中文新闻按当前所选语言统一文字（简体版全简体、繁體版全繁體）。
+     news.py 在构建时给每条中文新闻另存了一份另一种文字的 title_alt / summary_alt / excerpt_alt /
+     sourceName_alt（OpenCC 只转字、不改内容）；这里按 localStorage 里的 lang 决定显示哪一份。
+     非中文新闻、或界面选的是其它语种时不转，原样显示。 */
+  function uiLang() {
+    var saved = "";
+    try { saved = localStorage.getItem("lang") || ""; } catch (e) {}
+    if (saved === "zh") saved = "zh-hans";
+    return saved || "zh-hans";
+  }
+  function scriptOf(lang) {
+    var s = String(lang || "").toLowerCase();
+    if (s.indexOf("zh") !== 0) return "";
+    return s === "zh-hant" ? "hant" : "hans";
+  }
+  function wantScript() { return scriptOf(uiLang()); }
+  function loc(it, key) {
+    if (!it) return "";
+    var v = it[key] || "";
+    var w = wantScript(), s = scriptOf(it.lang);
+    if (!w || !s || w === s) return v;
+    return it[key + "_alt"] || v;
+  }
+  function locExcerpt(it) {
+    if (!it) return "";
+    var v = it.excerpt || it.summary || "";
+    var w = wantScript(), s = scriptOf(it.lang);
+    if (!w || !s || w === s) return v;
+    return it.excerpt_alt || it.summary_alt || v;
+  }
+  function langAttr(it) {
+    var w = wantScript(), s = scriptOf(it.lang);
+    if (s && w) return w === "hant" ? "zh-TW" : "zh-CN";
+    return (it && it.lang) || "zh";
+  }
+  function langGroup(lg) { return scriptOf(lg) ? "zh" : (lg || ""); }
+
   function dict() { return window.__i18n || {}; }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -1645,7 +1697,7 @@
     var other = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      if (!it || it.id === item.id || it.lang !== item.lang) continue;
+      if (!it || it.id === item.id || langGroup(it.lang) !== langGroup(item.lang)) continue;
       if (it.source === item.source) same.push(it); else other.push(it);
     }
     if (!same.length && !other.length) { relSec.hidden = true; return; }
@@ -1663,8 +1715,8 @@
           : "<span>" + esc(shortOf(it)) + "</span>") +
         (it.video ? '<span class="nvid" aria-hidden="true">▶</span>' : "") +
         "</figure>" +
-        '<h3 class="nd-rel-t" dir="auto">' + esc(it.title) + "</h3>" +
-        '<span class="nd-rel-m">' + esc(it.sourceName || "") + " · " + esc(fmtTime(it.ts)) + "</span></a>"
+        '<h3 class="nd-rel-t" dir="auto">' + esc(loc(it, "title")) + "</h3>" +
+        '<span class="nd-rel-m">' + esc(loc(it, "sourceName") || "") + " · " + esc(fmtTime(it.ts)) + "</span></a>"
       );
     }).join("");
     relSec.hidden = false;
@@ -1695,7 +1747,7 @@
     elVbox.innerHTML = "";
     elVid.hidden = true;
 
-    elSource.textContent = item.sourceName || item.source || "";
+    elSource.textContent = loc(item, "sourceName") || item.source || "";
     elDot.style.setProperty("--tint", tintOf(item));
     if (item.author) {
       elAuthor.hidden = false;
@@ -1706,13 +1758,13 @@
     }
     elTime.textContent = fmtTime(item.ts);
     elTime.setAttribute("datetime", new Date(item.ts * 1000).toISOString());
-    elTitle.textContent = item.title;
-    elTitle.setAttribute("lang", item.lang || "zh");
-    var exc = item.excerpt || item.summary || "";
+    elTitle.textContent = loc(item, "title");
+    elTitle.setAttribute("lang", langAttr(item));
+    var exc = locExcerpt(item);
     if (exc) {
       elExc.hidden = false;
       elExc.textContent = exc;
-      elExc.setAttribute("lang", item.lang || "zh");
+      elExc.setAttribute("lang", langAttr(item));
     } else {
       elExc.hidden = true;
       elExc.textContent = "";
@@ -1739,9 +1791,9 @@
 
   function updateDocTitle() {
     if (!current) return;
-    document.title = current.title + " · yukkof";
+    document.title = loc(current, "title") + " · yukkof";
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", (current.excerpt || current.summary || current.title).slice(0, 150));
+    if (md) md.setAttribute("content", locExcerpt(current).slice(0, 150) || loc(current, "title"));
   }
 
   function findItem(id) {
@@ -1813,9 +1865,21 @@
     showMissing();
   }
 
-  /* 切换界面语言时：补回被首页文案覆盖的标题，并把相关新闻标题换掉 */
+  /* 切换界面语言时：来源、标题、摘要、标签、相关新闻全部按新语言重刷，正文滚动位置不动 */
   window.__afterLang = function () {
     if (!current) return;
+    elSource.textContent = loc(current, "sourceName") || current.source || "";
+    elTitle.textContent = loc(current, "title");
+    elTitle.setAttribute("lang", langAttr(current));
+    var exc = locExcerpt(current);
+    if (exc) {
+      elExc.hidden = false;
+      elExc.textContent = exc;
+      elExc.setAttribute("lang", langAttr(current));
+    } else {
+      elExc.hidden = true;
+      elExc.textContent = "";
+    }
     updateDocTitle();
     renderRelated(current);
     var fac = elVbox.querySelector(".nd-vfacade");
