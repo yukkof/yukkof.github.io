@@ -2050,7 +2050,7 @@
         id = new URLSearchParams(location.search).get("id") || "";
       }
     } catch (e) {}
-    if (id) p = (p.charAt(0) === "/" ? "" : "/") + p.replace(/^\/+/, "") + "?id=" + encodeURIComponent(id);
+    if (id) p = p + "?id=" + encodeURIComponent(id);
     var ref = "_direct";
     try {
       if (document.referrer) {
