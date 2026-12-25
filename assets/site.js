@@ -720,6 +720,68 @@
         "topicCulture": "文化",
         "topicSociety": "社會"
   };
+  /* MORE-SRC-1226：新增领域（旅游/美食/时尚/猎奇/生活/文学/历史/艺术/设计/音乐/自然/萌宠）10 语种文案 + 已选计数 */
+  var TOPICS_I18N = {
+    zh: {
+      topicTravel: "旅游", topicFood: "美食", topicFashion: "时尚", topicCurious: "猎奇", topicLife: "生活",
+      topicBooks: "文学", topicHistory: "历史", topicArt: "艺术", topicDesign: "设计", topicMusic: "音乐",
+      topicNature: "自然", topicPets: "萌宠", topicsPicked: "已选 {n}/{m}"
+    },
+    "zh-hant": {
+      topicTravel: "旅遊", topicFood: "美食", topicFashion: "時尚", topicCurious: "獵奇", topicLife: "生活",
+      topicBooks: "文學", topicHistory: "歷史", topicArt: "藝術", topicDesign: "設計", topicMusic: "音樂",
+      topicNature: "自然", topicPets: "萌寵", topicsPicked: "已選 {n}/{m}"
+    },
+    en: {
+      topicTravel: "Travel", topicFood: "Food", topicFashion: "Fashion", topicCurious: "Curious", topicLife: "Life",
+      topicBooks: "Books", topicHistory: "History", topicArt: "Art", topicDesign: "Design", topicMusic: "Music",
+      topicNature: "Nature", topicPets: "Pets", topicsPicked: "{n} of {m} selected"
+    },
+    ja: {
+      topicTravel: "旅行", topicFood: "グルメ", topicFashion: "ファッション", topicCurious: "珍奇", topicLife: "ライフ",
+      topicBooks: "読書", topicHistory: "歴史", topicArt: "アート", topicDesign: "デザイン", topicMusic: "音楽",
+      topicNature: "自然", topicPets: "ペット", topicsPicked: "{m}件中{n}件を選択"
+    },
+    ko: {
+      topicTravel: "여행", topicFood: "미식", topicFashion: "패션", topicCurious: "별난 세상", topicLife: "생활",
+      topicBooks: "문학", topicHistory: "역사", topicArt: "예술", topicDesign: "디자인", topicMusic: "음악",
+      topicNature: "자연", topicPets: "반려동물", topicsPicked: "{m}개 중 {n}개 선택"
+    },
+    es: {
+      topicTravel: "Viajes", topicFood: "Gastronomía", topicFashion: "Moda", topicCurious: "Curiosidades", topicLife: "Vida",
+      topicBooks: "Libros", topicHistory: "Historia", topicArt: "Arte", topicDesign: "Diseño", topicMusic: "Música",
+      topicNature: "Naturaleza", topicPets: "Mascotas", topicsPicked: "{n} de {m} seleccionados"
+    },
+    fr: {
+      topicTravel: "Voyage", topicFood: "Cuisine", topicFashion: "Mode", topicCurious: "Insolite", topicLife: "Quotidien",
+      topicBooks: "Livres", topicHistory: "Histoire", topicArt: "Art", topicDesign: "Design", topicMusic: "Musique",
+      topicNature: "Nature", topicPets: "Animaux", topicsPicked: "{n} sur {m} sélectionnés"
+    },
+    de: {
+      topicTravel: "Reisen", topicFood: "Kulinarik", topicFashion: "Mode", topicCurious: "Kurioses", topicLife: "Leben",
+      topicBooks: "Bücher", topicHistory: "Geschichte", topicArt: "Kunst", topicDesign: "Design", topicMusic: "Musik",
+      topicNature: "Natur", topicPets: "Haustiere", topicsPicked: "{n} von {m} ausgewählt"
+    },
+    pt: {
+      topicTravel: "Viagens", topicFood: "Gastronomia", topicFashion: "Moda", topicCurious: "Curiosidades", topicLife: "Vida",
+      topicBooks: "Livros", topicHistory: "História", topicArt: "Arte", topicDesign: "Design", topicMusic: "Música",
+      topicNature: "Natureza", topicPets: "Pets", topicsPicked: "{n} de {m} selecionados"
+    },
+    ru: {
+      topicTravel: "Путешествия", topicFood: "Еда", topicFashion: "Мода", topicCurious: "Курьёзы", topicLife: "Жизнь",
+      topicBooks: "Книги", topicHistory: "История", topicArt: "Искусство", topicDesign: "Дизайн", topicMusic: "Музыка",
+      topicNature: "Природа", topicPets: "Питомцы", topicsPicked: "Выбрано {n} из {m}"
+    },
+    ar: {
+      topicTravel: "سفر", topicFood: "طعام", topicFashion: "أزياء", topicCurious: "غرائب", topicLife: "حياة",
+      topicBooks: "كتب", topicHistory: "تاريخ", topicArt: "فن", topicDesign: "تصميم", topicMusic: "موسيقى",
+      topicNature: "طبيعة", topicPets: "حيوانات أليفة", topicsPicked: "تم اختيار {n} من {m}"
+    }
+  };
+  Object.keys(TOPICS_I18N).forEach(function (c) {
+    if (!I18N[c]) return;
+    Object.keys(TOPICS_I18N[c]).forEach(function (k) { I18N[c][k] = TOPICS_I18N[c][k]; });
+  });
   /* TTS-1225：朗读按钮 / 播放器文案（各语种）；zh / zh-hans 已写在上面字典里 */
   var TTS_I18N = {
     "zh-hant": {
@@ -1104,8 +1166,36 @@
   var state = {};
   var active = "";
 
+  /* TOPIC-MULTI-1226：领域改多选 —— 默认全选，取消掉的领域记在 offTopics（存 localStorage，换语言/刷新都记得）。
+     新加的领域默认是勾上的；任何版本里一个勾上的领域都没有时，自动回到全选，绝不让页面空掉。 */
+  var OFF_KEY = "yukkofTopicsOff";
+  var offTopics = {};
+  try {
+    var savedOff = JSON.parse(localStorage.getItem(OFF_KEY) || "[]");
+    if (Object.prototype.toString.call(savedOff) === "[object Array]") {
+      savedOff.forEach(function (id) { if (id) offTopics[String(id)] = 1; });
+    }
+  } catch (e) { offTopics = {}; }
+  function saveOff() {
+    try {
+      var arr = Object.keys(offTopics).filter(function (k) { return offTopics[k] && k !== "all"; });
+      if (arr.length) localStorage.setItem(OFF_KEY, JSON.stringify(arr));
+      else localStorage.removeItem(OFF_KEY);
+    } catch (e) {}
+  }
+  function topicOn(tid) { return !offTopics[tid || "tech"]; }
+  function panelTopics(panel) {
+    var avail = {};
+    if (!panel) return avail;
+    Array.prototype.forEach.call(panel.querySelectorAll(".ncard"), function (c) {
+      if (c.getAttribute("data-noimg")) return;
+      avail[c.getAttribute("data-topic") || "tech"] = 1;
+    });
+    return avail;
+  }
+
   panels.forEach(function (p) {
-    state[p.getAttribute("data-ed")] = { topic: "all", src: "all", shown: PAGE };
+    state[p.getAttribute("data-ed")] = { src: "all", shown: PAGE };
   });
 
   var T = {
@@ -1177,7 +1267,7 @@
 
   function hitCard(c, st) {
     if (c.getAttribute("data-noimg")) return false;
-    if (st.topic !== "all" && (c.getAttribute("data-topic") || "tech") !== st.topic) return false;
+    if (!topicOn(c.getAttribute("data-topic"))) return false;
     return st.src === "all" || c.getAttribute("data-source") === st.src;
   }
 
@@ -1226,32 +1316,31 @@
   function syncChips(ed) {
     var st = state[ed];
     if (!st) return;
-    /* ZH-MERGE-CONVERT-V1：领域按钮只显示当前版本真有新闻的领域（中文版目前没有科学源，就不摆「科学」，
-       免得点了以后一片空白） */
+    /* 领域按钮只显示当前版本真有新闻的领域；「全部」= 一键全选，勾上状态只在所有可用领域都勾上时才是 true */
     var panel = panelOf(ed);
-    var avail = {};
-    if (panel) {
-      panel.querySelectorAll(".ncard").forEach(function (c) {
-        if (c.getAttribute("data-noimg")) return;
-        avail[c.getAttribute("data-topic") || "tech"] = 1;
-      });
-    }
-    if (st.topic !== "all" && !avail[st.topic]) { st.topic = "all"; st.src = "all"; }
+    var avail = panelTopics(panel);
+    var ids = Object.keys(avail);
+    if (ids.length && !ids.some(topicOn)) { offTopics = {}; saveOff(); }  /* 全被取消 → 回到全选 */
+    var onCount = ids.filter(topicOn).length;
     topicChips.forEach(function (c) {
       var tf = c.getAttribute("data-topic-filter") || "all";
-      if (tf !== "all") c.hidden = !avail[tf];
-      c.setAttribute("aria-pressed", String(tf === st.topic));
+      if (tf === "all") {
+        c.hidden = !ids.length;
+        c.setAttribute("aria-pressed", String(ids.length > 0 && onCount === ids.length));
+      } else {
+        c.hidden = !avail[tf];
+        c.setAttribute("aria-pressed", String(!!avail[tf] && topicOn(tf)));
+      }
     });
+    var cnt = document.getElementById("news-topics-count");
+    if (cnt) {
+      var d = window.__i18n || I18N[ed] || I18N.zh || {};
+      var tpl = d.topicsPicked || "{n}/{m}";
+      cnt.textContent = tpl.replace("{n}", onCount).replace("{m}", ids.length);
+    }
     var srcRow = document.getElementById("news-sources");
-    if (srcRow) srcRow.hidden = st.topic === "all";
-    srcChips.forEach(function (c) {
-      var isAll = c.classList.contains("chip-src-all");
-      var ce = c.getAttribute("data-ed");
-      var ct = c.getAttribute("data-topic");
-      var ok = st.topic === "all" ? isAll : (isAll || (ce === ed && ct === st.topic));
-      c.hidden = !ok;
-      c.setAttribute("aria-pressed", String(isAll ? (st.src === "all") : (c.getAttribute("data-source") === st.src)));
-    });
+    if (srcRow) srcRow.hidden = true;
+    srcChips.forEach(function (c) { c.hidden = true; });
   }
 
   function setEdition(ed) {
@@ -1259,8 +1348,7 @@
     if (!state[ed]) return;
     if (ed !== active && window.__ttsStop) window.__ttsStop();
     if (ed !== active) {
-      /* 换版本时回到「全部领域 + 全部来源 + 第一页」 */
-      state[ed].topic = "all";
+      /* 换版本时回到第一页（领域勾选是全局的，不跟着版本清空；这一版没内容时 syncChips 会自动恢复全选） */
       state[ed].src = "all";
       state[ed].shown = PAGE;
     }
@@ -1399,7 +1487,19 @@
       var ed = active;
       if (!state[ed]) return;
       if (window.__ttsStop) window.__ttsStop();
-      state[ed].topic = c.getAttribute("data-topic-filter") || "all";
+      var tf = c.getAttribute("data-topic-filter") || "all";
+      var ids = Object.keys(panelTopics(panelOf(ed)));
+      if (tf === "all") {
+        offTopics = {};                       /* 「全部」：一键全选 */
+      } else if (offTopics[tf]) {
+        delete offTopics[tf];                 /* 再点一下：重新勾上 */
+      } else {
+        /* 至少留一个领域勾着：取消后一个都不剩就不让取消 */
+        var left = ids.filter(function (t) { return t !== tf && topicOn(t); }).length;
+        if (!left) return;
+        offTopics[tf] = 1;
+      }
+      saveOff();
       state[ed].src = "all";
       state[ed].shown = PAGE;
       syncChips(ed);
@@ -1608,6 +1708,7 @@
     { key: "terms", href: "terms.html", kw: "服务条款 terms 协议 条款" },
     { key: "privacy", href: "privacy.html", kw: "隐私政策 privacy 隐私 数据" },
     { key: "sources", href: "sources.html", kw: "新闻来源 sources rss 版权 来源" },
+    { key: "contact", href: "contact.html", kw: "合作 联系 广告 招租 投放 商务 投稿 观点 专栏 版权 下架 支持 contact ads partnership" },
     { key: "navApps", href: "apps.html", kw: "我的软件 软件 apps 作品 产品 下载 买断 总览 全部软件" },
     { key: "navOne", href: "potato/index.html", kw: "一件清单 onetodo todo 待办 清单 任务 日历 记账" }
   ];

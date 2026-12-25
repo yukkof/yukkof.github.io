@@ -724,3 +724,58 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
     assets/site.css 末尾 TTS-MODE-1226 样式块（高亮描边、光晕、「朗读中」胶囊、手机下拉一行）。
   · 验证：桌面明暗与 390 宽截图检查；切换「自动下一条 / 只播这一条」即时生效并记住；
     停止后高亮清零；英文界面文案 Voice/Speed/Play、Auto next/This one only、Reading 均正确。
+
+
+【2026-12-26 第三十五次：内容大扩张 —— 来源 81 → 167 家，领域 9 → 21 个（MORE-SRC-1226）】
+  · 新聚合的领域（12 个，均不含军事 / 政治类来源）：
+      旅游 travel、美食 food、时尚 fashion、猎奇 curious、生活 life、文学 books、
+      历史 history、艺术 art、设计 design、音乐 music、自然 nature、萌宠 pets
+    （原有：科技 / 财经 / 科学 / 汽车 / 游戏 / 健康 / 体育 / 文化 / 社会，合计 21 个。）
+  · 新增 86 家媒体公开 RSS（每个都实测过能抓到带图条目）：
+      · 简体：理想生活实验室（时尚消费）、Let's Film 胶片摄影（艺术）、什么值得买·社区（生活）
+      · 繁体（台港）：Gotrip、輕旅行、微笑台灣、Fly Again、新假期（旅游）；換日線（生活）；
+        食力 foodNEXT（美食）；she.com（时尚）；泛科學、研之有物（科学）；閱讀最前線（文学）；
+        吹音樂（音乐）；Shopping Design（设计）；EVERYDAY OBJECT、明報副刊生活（生活）
+      · 英文：旅游（Condé Nast Traveler / Skift / The Points Guy / Nomadic Matt / Matador）；
+        猎奇（Atlas Obscura / Boing Boing / Mental Floss / Neatorama / Popular Mechanics）；
+        时尚（Vogue / GQ / Hypebeast / BoF / Fashionista / Dazed）；
+        美食（Bon Appétit / Epicurious / The Kitchn / Eater / Tasting Table）；
+        文学（Guardian Books / NYT Books / Lit Hub / The Millions / Paris Review / Reactor / Electric Literature / Book Riot）；
+        历史（Smithsonian / JSTOR Daily）；艺术（Colossal / Artsy / My Modern Met / ARTnews）；
+        设计（Dezeen / designboom / Creative Bloq）；音乐（Pitchfork / NME / Consequence / Stereogum）；
+        自然（Mongabay / Earth.com / Nautilus）；萌宠（iHeartDogs / Dogster / Catster）；
+        生活（One Green Planet）；科学（Science News）
+      · 日 / 韩 / 西 / 法 / 德 / 葡 / 俄 / 阿：WWD JAPAN、VOGUE JAPAN、GQ JAPAN、HuffPost Japan（日）；
+        ELLE Korea、여행신문（韩）；ELLE España、Trendencias、Directo al Paladar、Vitónica（西）；
+        Topito、Madmoizelle（法）；Rolling Stone Germany、Utopia.de（德）；Catraca Livre（葡）；
+        Моя Планета、BigPicture（俄）；سيدتي（阿）
+  · news.py：MAX_ITEMS 1000 → 1600（当前约 1340 条，163 家出条）。
+  · 中文版覆盖 17 个领域（历史 / 猎奇 / 自然 / 萌宠 暂无中文 RSS 来源，只在其它语种版出现；有源时自动显示）。
+
+
+【2026-12-26 第三十六次：领域筛选改「多选」—— 默认全部打勾，可去掉不看的（TOPIC-MULTI-1226）】
+  · 顶栏领域行每颗胶囊左边带一个小方框：勾上=浅底 + 实心打勾，取消=空心灰框 + 灰字；
+    最左「全部」是一键全选（细竖线和后面的领域隔开），最右显示「已选 n/m」（桌面端）。
+  · 默认全部勾上；点一下取消某个领域 → 信息流即时只聚合剩下勾上的领域（头条 / 副稿 / 更多列表 / 朗读列表全部联动）。
+  · 至少留一个：取消到只剩最后一个时，再点不让取消（防整页空掉）；换语言后若勾选的领域在该语种版一个都没有，自动回到全选。
+  · 勾选状态存 localStorage（yukkofTopicsOff），刷新 / 换语言 / 下次打开都记得；以后新加的领域默认是勾上的。
+  · 版式：桌面端自动换行（中文版 2 行，英文版 21 个领域 3 行）；手机端一行横向滑动，「全部」吸在左边并带渐隐遮罩。
+  · 10 语种文案：assets/site.js 新增 TOPICS_I18N（topicTravel…topicPets、topicsPicked），zh-hant 单独一份。
+  · 实现位置：build.py news_chips_html()（.chip-tick / .chip-all / #news-topics-count）；
+    assets/site.js（offTopics / topicOn / panelTopics / syncChips / 点击逻辑）；
+    assets/site.css 末尾 TOPIC-MULTI-1226 样式块。
+
+
+【2026-12-26 第三十七次：顶栏「联系」改成「合作与联系」页 —— 广告招租 / 商务合作 / 观点投稿（CONTACT-1226）】
+  · 新增 contact.html（模板 templates/contact.html，中英双语正文 + 10 语种顶栏 / 语言下拉），
+    顶栏「联系」由 mailto 改为指向这一页；搜索固定页、sitemap.xml 同步加入。
+  · 页面内容（照常见媒体「商务合作 / 投稿」页的写法）：
+      - 顶部大卡片：统一邮箱 495509885@qq.com + 2 个工作日回复 + 标题标签 [广告合作] [商务合作] [投稿] [观点合作] [版权] [软件支持]
+      - 1 商务合作 · 广告位招租：首页信息流推荐 / 侧栏长期展示 / 品牌内容评测专访 / 活动专题联动 / 软件分发 / 定制（6 张卡片）
+        两点原则：付费内容一律标「广告 / 推广」；不接博彩、借贷、医疗夸大、虚拟币等；发邮件要写清形式 / 预算 / 周期 / 素材
+      - 2 内容合作 · 观点与专栏投稿：原创首发、1200–3000 字、署名简介、编辑润色、按篇付酬或专栏合作、不收洗稿与未标注软广
+      - 3 新闻线索与更正；4 版权与下架（24 小时内处理，链到 sources.html）；5 软件用户支持（14 天无理由退款，链到 terms.html）
+      - 6 合作流程三步（来邮件 → 2 个工作日回复 → 确认排期上线）；7 其他联系方式（邮箱 / GitHub / 运营者）
+  · 样式：assets/doc.css 末尾 CONTACT-1226（.contact-mail 邮箱卡、.coop-grid 合作形式卡、.contact-steps 三步流程；手机单列）。
+  · build.py：doc_pages 列表加 contact；nav_links_html() 的「联系」改成 → contact.html；
+    data/apps.json 的 intro / introEn 补上新增领域。

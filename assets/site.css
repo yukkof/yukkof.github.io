@@ -6338,3 +6338,185 @@ body.home .ncard.is-reading {
     padding-bottom: 142px;
   }
 }
+
+
+/* ============================================================
+   TOPIC-MULTI-1226 · 领域筛选改多选（默认全部勾上，可逐项取消）
+   —— 每个领域是一颗带小方框的胶囊：勾上=浅底实心打勾，取消=空心灰框；
+      最左「全部」一键全选（细竖线和后面的领域隔开）；最右显示「已选 n/m」。
+      桌面端自动换行排两行；手机端改横向滑动，『全部』吸在左边，右侧淡出提示还能滑。
+   ============================================================ */
+body.home #news-topics {
+  flex-wrap: wrap;
+  overflow: visible;
+  align-items: center;
+  gap: 6px 5px;
+  padding: 3px 0 6px;
+}
+body.home #news-topics .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px 0 6px;
+  border: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--fg-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease),
+    color 0.16s var(--ease), transform 0.12s var(--ease);
+}
+body.home #news-topics .chip:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+body.home #news-topics .chip:active {
+  transform: scale(0.96);
+}
+body.home #news-topics .chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent) !important;
+}
+body.home #news-topics .chip[hidden] {
+  display: none !important;
+}
+body.home #news-topics .chip-tick {
+  position: relative;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+body.home #news-topics .chip-tick::after {
+  content: "";
+  position: absolute;
+  left: 2.9px;
+  top: 3.1px;
+  width: 6.2px;
+  height: 3.2px;
+  border-left: 1.9px solid var(--bg);
+  border-bottom: 1.9px solid var(--bg);
+  transform: rotate(-45deg) scale(0.3);
+  opacity: 0;
+  transition: transform 0.18s var(--ease), opacity 0.1s linear;
+}
+/* 勾上 */
+body.home #news-topics .chip[aria-pressed="true"] {
+  color: var(--fg);
+  background: var(--surface-2) !important;
+  border-color: var(--border-strong);
+  border-bottom-color: var(--border-strong);
+  font-weight: 640;
+}
+body.home #news-topics .chip[aria-pressed="true"] .chip-tick {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+body.home #news-topics .chip[aria-pressed="true"] .chip-tick::after {
+  opacity: 1;
+  transform: rotate(-45deg) scale(1);
+}
+/* 取消勾选 */
+body.home #news-topics .chip[aria-pressed="false"] {
+  color: var(--fg-3);
+  border-color: var(--border);
+}
+body.home #news-topics .chip[aria-pressed="false"]:hover {
+  color: var(--fg-2);
+  border-color: var(--border-strong);
+}
+/* 「全部」总开关 + 右侧细竖线 */
+body.home #news-topics .chip-all {
+  position: relative;
+  margin-right: 13px;
+  padding-right: 12px;
+}
+body.home #news-topics .chip-all::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: var(--border-strong);
+}
+/* 已选计数 */
+body.home #news-topics .chips-count {
+  margin-left: auto;
+  padding-left: 10px;
+  color: var(--fg-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  body.home #news-topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 4px 28px 6px 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+  }
+  body.home #news-topics::-webkit-scrollbar {
+    display: none;
+  }
+  body.home #news-topics .chips-count {
+    display: none;
+  }
+  body.home #news-topics .chip {
+    height: 28px;
+    padding: 0 10px 0 6px;
+    gap: 5px;
+    border-radius: 9px;
+    font-size: 12px;
+  }
+  body.home #news-topics .chip-tick {
+    flex-basis: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 4.5px;
+  }
+  body.home #news-topics .chip-tick::after {
+    left: 2.9px;
+    top: 3.1px;
+    width: 6.2px;
+    height: 3.2px;
+  }
+  /* 『全部』吸在左边，滚到哪都点得到；背后垫一块底色，滚过去的胶囊会被干净地挡住，不会跟它叠字 */
+  body.home #news-topics .chip-all {
+    position: -webkit-sticky;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+  body.home #news-topics .chip-all::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -8px;
+    bottom: -8px;
+    left: -6px;
+    right: -44px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--bg) 0, var(--bg) calc(100% - 30px), transparent 100%);
+  }
+  body.home #news-topics .chip-all::after {
+    display: none;
+  }
+}

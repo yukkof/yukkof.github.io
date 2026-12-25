@@ -1,5 +1,5 @@
 {
-  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，没有配图的条目不展示；全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。中文分简体与繁体两版：简体（zh-hans）收录大陆简体媒体；繁体（zh-hant）收录台湾与香港媒体。topic 是领域（科技/财经/科学/汽车/游戏/健康/体育/文化/社会）；想加/换来源、领域或语言版本，改这个文件后重新生成即可。",
+  "note": "只用各家媒体公开提供的 RSS 地址。页面只展示标题、作者、来源、时间、一句短摘要和配图地址，没有配图的条目不展示；全文和图片都指回原站（图片直接引用对方 CDN 的原地址，不下载、不转存）。中文分简体与繁体两版：简体（zh-hans）收录大陆简体媒体；繁体（zh-hant）收录台湾与香港媒体。topic 是领域（科技/财经/科学/汽车/游戏/健康/体育/文化/社会/旅游/美食/时尚/猎奇/生活/文学/历史/艺术/设计/音乐/自然/萌宠）；想加/换来源、领域或语言版本，改这个文件后重新生成即可。",
   "editions": [
     {
       "id": "zh-hans",
@@ -857,6 +857,866 @@
       "lang": "zh-hant",
       "topic": "society",
       "limit": 8
+    },
+    {
+      "id": "toodaylab",
+      "name": "理想生活实验室",
+      "short": "理想",
+      "tint": "#c2410c",
+      "feed": "https://www.toodaylab.com/feed",
+      "lang": "zh-hans",
+      "limit": 10,
+      "topic": "fashion"
+    },
+    {
+      "id": "letsfilm",
+      "name": "Let's Film 胶片摄影",
+      "short": "LF",
+      "tint": "#7c3aed",
+      "feed": "https://www.letsfilm.org/feed",
+      "lang": "zh-hans",
+      "limit": 8,
+      "topic": "art"
+    },
+    {
+      "id": "smzdm_post",
+      "name": "什么值得买·社区",
+      "short": "值",
+      "tint": "#e11d48",
+      "feed": "https://post.smzdm.com/feed/",
+      "lang": "zh-hans",
+      "limit": 10,
+      "topic": "life"
+    },
+    {
+      "id": "gotrip",
+      "name": "Gotrip 香港",
+      "short": "GT",
+      "tint": "#0ea5e9",
+      "feed": "https://www.gotrip.hk/feed/",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "travel"
+    },
+    {
+      "id": "travelyam",
+      "name": "輕旅行",
+      "short": "輕",
+      "tint": "#0891b2",
+      "feed": "https://travel.yam.com/rss",
+      "lang": "zh-hant",
+      "limit": 10,
+      "topic": "travel"
+    },
+    {
+      "id": "smiletaiwan",
+      "name": "微笑台灣",
+      "short": "微笑",
+      "tint": "#0d9488",
+      "feed": "https://smiletaiwan.cw.com.tw/rss",
+      "lang": "zh-hant",
+      "limit": 10,
+      "topic": "travel"
+    },
+    {
+      "id": "flyagain",
+      "name": "Fly Again 飛聞旅友",
+      "short": "FA",
+      "tint": "#0284c7",
+      "feed": "https://flyagain.la/feed",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "travel"
+    },
+    {
+      "id": "weekendhk",
+      "name": "新假期",
+      "short": "假期",
+      "tint": "#f97316",
+      "feed": "https://www.weekendhk.com/feed/",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "travel"
+    },
+    {
+      "id": "crossing",
+      "name": "換日線 Crossing",
+      "short": "換",
+      "tint": "#4f46e5",
+      "feed": "https://crossing.cw.com.tw/rss",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "life"
+    },
+    {
+      "id": "foodnext",
+      "name": "食力 foodNEXT",
+      "short": "食力",
+      "tint": "#65a30d",
+      "feed": "https://www.foodnext.net/rss",
+      "lang": "zh-hant",
+      "limit": 6,
+      "topic": "food"
+    },
+    {
+      "id": "she_hk",
+      "name": "she.com",
+      "short": "SHE",
+      "tint": "#db2777",
+      "feed": "https://www.she.com/feed",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "cntraveler",
+      "name": "Condé Nast Traveler",
+      "short": "CNT",
+      "tint": "#d97706",
+      "feed": "https://www.cntraveler.com/feed/rss",
+      "lang": "en",
+      "limit": 10,
+      "topic": "travel"
+    },
+    {
+      "id": "skift",
+      "name": "Skift",
+      "short": "SK",
+      "tint": "#0ea5e9",
+      "feed": "https://skift.com/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "travel"
+    },
+    {
+      "id": "thepointsguy",
+      "name": "The Points Guy",
+      "short": "TPG",
+      "tint": "#16a34a",
+      "feed": "https://thepointsguy.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "travel"
+    },
+    {
+      "id": "nomadicmatt",
+      "name": "Nomadic Matt",
+      "short": "NM",
+      "tint": "#f97316",
+      "feed": "https://www.nomadicmatt.com/travel-blog/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "travel"
+    },
+    {
+      "id": "matadornetwork",
+      "name": "Matador Network",
+      "short": "MTR",
+      "tint": "#dc2626",
+      "feed": "https://matadornetwork.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "travel"
+    },
+    {
+      "id": "atlasobscura",
+      "name": "Atlas Obscura",
+      "short": "AO",
+      "tint": "#b45309",
+      "feed": "https://www.atlasobscura.com/feeds/latest",
+      "lang": "en",
+      "limit": 12,
+      "topic": "curious"
+    },
+    {
+      "id": "boingboing",
+      "name": "Boing Boing",
+      "short": "BB",
+      "tint": "#9333ea",
+      "feed": "https://boingboing.net/feed",
+      "lang": "en",
+      "limit": 10,
+      "topic": "curious"
+    },
+    {
+      "id": "mentalfloss",
+      "name": "Mental Floss",
+      "short": "MF",
+      "tint": "#0d9488",
+      "feed": "https://www.mentalfloss.com/feed",
+      "lang": "en",
+      "limit": 10,
+      "topic": "curious"
+    },
+    {
+      "id": "neatorama",
+      "name": "Neatorama",
+      "short": "NEA",
+      "tint": "#f59e0b",
+      "feed": "https://www.neatorama.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "curious"
+    },
+    {
+      "id": "popularmech",
+      "name": "Popular Mechanics",
+      "short": "PM",
+      "tint": "#475569",
+      "feed": "https://www.popularmechanics.com/rss",
+      "lang": "en",
+      "limit": 8,
+      "topic": "curious"
+    },
+    {
+      "id": "vogue",
+      "name": "Vogue",
+      "short": "VOG",
+      "tint": "#e11d48",
+      "feed": "https://www.vogue.com/feed/rss",
+      "lang": "en",
+      "limit": 10,
+      "topic": "fashion"
+    },
+    {
+      "id": "gq",
+      "name": "GQ",
+      "short": "GQ",
+      "tint": "#1d4ed8",
+      "feed": "https://www.gq.com/feed/rss",
+      "lang": "en",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "hypebeast",
+      "name": "Hypebeast",
+      "short": "HB",
+      "tint": "#111827",
+      "feed": "https://hypebeast.com/feed",
+      "lang": "en",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "businessoffashion",
+      "name": "The Business of Fashion",
+      "short": "BoF",
+      "tint": "#334155",
+      "feed": "https://www.businessoffashion.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "fashionista",
+      "name": "Fashionista",
+      "short": "FS",
+      "tint": "#db2777",
+      "feed": "https://fashionista.com/feed",
+      "lang": "en",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "dazed",
+      "name": "Dazed",
+      "short": "DZD",
+      "tint": "#7c3aed",
+      "feed": "https://www.dazeddigital.com/rss",
+      "lang": "en",
+      "limit": 6,
+      "topic": "fashion"
+    },
+    {
+      "id": "bonappetit",
+      "name": "Bon Appétit",
+      "short": "BA",
+      "tint": "#ea580c",
+      "feed": "https://www.bonappetit.com/feed/rss",
+      "lang": "en",
+      "limit": 8,
+      "topic": "food"
+    },
+    {
+      "id": "epicurious",
+      "name": "Epicurious",
+      "short": "EPI",
+      "tint": "#65a30d",
+      "feed": "https://www.epicurious.com/feed/rss",
+      "lang": "en",
+      "limit": 6,
+      "topic": "food"
+    },
+    {
+      "id": "thekitchn",
+      "name": "The Kitchn",
+      "short": "TK",
+      "tint": "#ca8a04",
+      "feed": "https://www.thekitchn.com/main.rss",
+      "lang": "en",
+      "limit": 8,
+      "topic": "food"
+    },
+    {
+      "id": "eater",
+      "name": "Eater",
+      "short": "EAT",
+      "tint": "#b91c1c",
+      "feed": "https://www.eater.com/rss/index.xml",
+      "lang": "en",
+      "limit": 8,
+      "topic": "food"
+    },
+    {
+      "id": "tastingtable",
+      "name": "Tasting Table",
+      "short": "TT",
+      "tint": "#9a3412",
+      "feed": "https://www.tastingtable.com/rss",
+      "lang": "en",
+      "limit": 8,
+      "topic": "food"
+    },
+    {
+      "id": "guardian_books",
+      "name": "The Guardian Books",
+      "short": "GB",
+      "tint": "#166534",
+      "feed": "https://www.theguardian.com/books/rss",
+      "lang": "en",
+      "limit": 10,
+      "topic": "books"
+    },
+    {
+      "id": "nytimes_books",
+      "name": "NYT Books",
+      "short": "NYB",
+      "tint": "#52525b",
+      "feed": "https://rss.nytimes.com/services/xml/rss/nyt/Books.xml",
+      "lang": "en",
+      "limit": 8,
+      "topic": "books"
+    },
+    {
+      "id": "lithub",
+      "name": "Literary Hub",
+      "short": "LIT",
+      "tint": "#b45309",
+      "feed": "https://lithub.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "books"
+    },
+    {
+      "id": "themillions",
+      "name": "The Millions",
+      "short": "TM",
+      "tint": "#0891b2",
+      "feed": "https://themillions.com/feed",
+      "lang": "en",
+      "limit": 6,
+      "topic": "books"
+    },
+    {
+      "id": "parisreview",
+      "name": "The Paris Review",
+      "short": "PR",
+      "tint": "#be123c",
+      "feed": "https://www.theparisreview.org/blog/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "books"
+    },
+    {
+      "id": "reactormag",
+      "name": "Reactor",
+      "short": "RCT",
+      "tint": "#6d28d9",
+      "feed": "https://reactormag.com/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "books"
+    },
+    {
+      "id": "electricliterature",
+      "name": "Electric Literature",
+      "short": "EL",
+      "tint": "#0369a1",
+      "feed": "https://electricliterature.com/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "books"
+    },
+    {
+      "id": "bookriot",
+      "name": "Book Riot",
+      "short": "BR",
+      "tint": "#c2410c",
+      "feed": "https://bookriot.com/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "books"
+    },
+    {
+      "id": "smithsonian",
+      "name": "Smithsonian Magazine",
+      "short": "SM",
+      "tint": "#a16207",
+      "feed": "https://www.smithsonianmag.com/rss/latest_articles/",
+      "lang": "en",
+      "limit": 10,
+      "topic": "history"
+    },
+    {
+      "id": "jstor_daily",
+      "name": "JSTOR Daily",
+      "short": "JST",
+      "tint": "#4d7c0f",
+      "feed": "https://daily.jstor.org/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "history"
+    },
+    {
+      "id": "colossal",
+      "name": "Colossal",
+      "short": "COL",
+      "tint": "#be185d",
+      "feed": "https://www.thisiscolossal.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "art"
+    },
+    {
+      "id": "artsy",
+      "name": "Artsy",
+      "short": "ART",
+      "tint": "#e11d48",
+      "feed": "https://www.artsy.net/rss/news",
+      "lang": "en",
+      "limit": 8,
+      "topic": "art"
+    },
+    {
+      "id": "mymodernmet",
+      "name": "My Modern Met",
+      "short": "MMM",
+      "tint": "#0284c7",
+      "feed": "https://mymodernmet.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "art"
+    },
+    {
+      "id": "artnews",
+      "name": "ARTnews",
+      "short": "AN",
+      "tint": "#7c2d12",
+      "feed": "https://www.artnews.com/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "art"
+    },
+    {
+      "id": "dezeen",
+      "name": "Dezeen",
+      "short": "DEZ",
+      "tint": "#0f766e",
+      "feed": "https://www.dezeen.com/feed/",
+      "lang": "en",
+      "limit": 10,
+      "topic": "design"
+    },
+    {
+      "id": "designboom",
+      "name": "designboom",
+      "short": "DB",
+      "tint": "#b45309",
+      "feed": "https://www.designboom.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "design"
+    },
+    {
+      "id": "creativebloq",
+      "name": "Creative Bloq",
+      "short": "CB",
+      "tint": "#e11d48",
+      "feed": "https://www.creativebloq.com/feed",
+      "lang": "en",
+      "limit": 8,
+      "topic": "design"
+    },
+    {
+      "id": "pitchfork",
+      "name": "Pitchfork",
+      "short": "PF",
+      "tint": "#dc2626",
+      "feed": "https://pitchfork.com/rss/news/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "music"
+    },
+    {
+      "id": "nme",
+      "name": "NME",
+      "short": "NME",
+      "tint": "#e11d48",
+      "feed": "https://www.nme.com/feed",
+      "lang": "en",
+      "limit": 8,
+      "topic": "music"
+    },
+    {
+      "id": "consequence",
+      "name": "Consequence",
+      "short": "CQ",
+      "tint": "#7c3aed",
+      "feed": "https://consequence.net/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "music"
+    },
+    {
+      "id": "stereogum",
+      "name": "Stereogum",
+      "short": "SG",
+      "tint": "#0d9488",
+      "feed": "https://www.stereogum.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "music"
+    },
+    {
+      "id": "mongabay",
+      "name": "Mongabay",
+      "short": "MON",
+      "tint": "#15803d",
+      "feed": "https://news.mongabay.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "nature"
+    },
+    {
+      "id": "earthcom",
+      "name": "Earth.com",
+      "short": "EC",
+      "tint": "#047857",
+      "feed": "https://www.earth.com/rss",
+      "lang": "en",
+      "limit": 8,
+      "topic": "nature"
+    },
+    {
+      "id": "nautilus",
+      "name": "Nautilus",
+      "short": "NAU",
+      "tint": "#1d4ed8",
+      "feed": "https://nautil.us/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "nature"
+    },
+    {
+      "id": "iheartdogs",
+      "name": "iHeartDogs",
+      "short": "IHD",
+      "tint": "#f97316",
+      "feed": "https://iheartdogs.com/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "pets"
+    },
+    {
+      "id": "dogster",
+      "name": "Dogster",
+      "short": "DG",
+      "tint": "#92400e",
+      "feed": "https://www.dogster.com/feed",
+      "lang": "en",
+      "limit": 6,
+      "topic": "pets"
+    },
+    {
+      "id": "catster",
+      "name": "Catster",
+      "short": "CS",
+      "tint": "#6b21a8",
+      "feed": "https://www.catster.com/feed/",
+      "lang": "en",
+      "limit": 6,
+      "topic": "pets"
+    },
+    {
+      "id": "onegreen",
+      "name": "One Green Planet",
+      "short": "OGP",
+      "tint": "#65a30d",
+      "feed": "https://www.onegreenplanet.org/feed/",
+      "lang": "en",
+      "limit": 8,
+      "topic": "life"
+    },
+    {
+      "id": "sciencenews",
+      "name": "Science News",
+      "short": "SN",
+      "tint": "#1e40af",
+      "feed": "https://www.sciencenews.org/feed",
+      "lang": "en",
+      "limit": 8,
+      "topic": "science"
+    },
+    {
+      "id": "wwdjapan",
+      "name": "WWD JAPAN",
+      "short": "WWDJ",
+      "tint": "#111827",
+      "feed": "https://www.wwdjapan.com/feed",
+      "lang": "ja",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "vogue_jp",
+      "name": "VOGUE JAPAN",
+      "short": "VJ",
+      "tint": "#be123c",
+      "feed": "https://www.vogue.co.jp/feed/rss",
+      "lang": "ja",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "gq_jp",
+      "name": "GQ JAPAN",
+      "short": "GQJ",
+      "tint": "#374151",
+      "feed": "https://www.gqjapan.jp/feed",
+      "lang": "ja",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "huffpost_jp",
+      "name": "HuffPost Japan",
+      "short": "HPJ",
+      "tint": "#16a34a",
+      "feed": "https://www.huffingtonpost.jp/feeds/index.xml",
+      "lang": "ja",
+      "limit": 8,
+      "topic": "life"
+    },
+    {
+      "id": "elle_kr",
+      "name": "ELLE Korea",
+      "short": "EK",
+      "tint": "#db2777",
+      "feed": "https://www.elle.co.kr/rss",
+      "lang": "ko",
+      "limit": 6,
+      "topic": "fashion"
+    },
+    {
+      "id": "traveltimes",
+      "name": "여행신문 Travel Times",
+      "short": "TTI",
+      "tint": "#0891b2",
+      "feed": "https://www.traveltimes.co.kr/rss/allArticle.xml",
+      "lang": "ko",
+      "limit": 8,
+      "topic": "travel"
+    },
+    {
+      "id": "elle_es",
+      "name": "ELLE España",
+      "short": "EES",
+      "tint": "#e11d48",
+      "feed": "https://www.elle.com/es/rss/",
+      "lang": "es",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "trendencias",
+      "name": "Trendencias",
+      "short": "TRD",
+      "tint": "#c026d3",
+      "feed": "https://www.trendencias.com/index.xml",
+      "lang": "es",
+      "limit": 8,
+      "topic": "fashion"
+    },
+    {
+      "id": "directo_travel",
+      "name": "Directo al Paladar",
+      "short": "DAP",
+      "tint": "#ea580c",
+      "feed": "https://www.directoalpaladar.com/index.xml",
+      "lang": "es",
+      "limit": 8,
+      "topic": "food"
+    },
+    {
+      "id": "vitonica",
+      "name": "Vitónica",
+      "short": "VIT",
+      "tint": "#22c55e",
+      "feed": "https://www.vitonica.com/index.xml",
+      "lang": "es",
+      "limit": 6,
+      "topic": "health"
+    },
+    {
+      "id": "topito",
+      "name": "Topito",
+      "short": "TOP",
+      "tint": "#f59e0b",
+      "feed": "https://www.topito.com/feed",
+      "lang": "fr",
+      "limit": 8,
+      "topic": "curious"
+    },
+    {
+      "id": "madmoizelle",
+      "name": "Madmoizelle",
+      "short": "MZM",
+      "tint": "#ec4899",
+      "feed": "https://www.madmoizelle.com/feed",
+      "lang": "fr",
+      "limit": 8,
+      "topic": "life"
+    },
+    {
+      "id": "rollingstone_de",
+      "name": "Rolling Stone Germany",
+      "short": "RS",
+      "tint": "#dc2626",
+      "feed": "https://www.rollingstone.de/feed/",
+      "lang": "de",
+      "limit": 8,
+      "topic": "music"
+    },
+    {
+      "id": "utopia_de",
+      "name": "Utopia.de",
+      "short": "UTO",
+      "tint": "#16a34a",
+      "feed": "https://utopia.de/feed/",
+      "lang": "de",
+      "limit": 8,
+      "topic": "life"
+    },
+    {
+      "id": "catracalivre",
+      "name": "Catraca Livre",
+      "short": "CTL",
+      "tint": "#0891b2",
+      "feed": "https://catracalivre.com.br/feed/",
+      "lang": "pt",
+      "limit": 8,
+      "topic": "life"
+    },
+    {
+      "id": "moya_planeta",
+      "name": "Моя Планета",
+      "short": "МП",
+      "tint": "#0ea5e9",
+      "feed": "https://www.moya-planeta.ru/rss/news.xml",
+      "lang": "ru",
+      "limit": 6,
+      "topic": "travel"
+    },
+    {
+      "id": "bigpicture",
+      "name": "BigPicture",
+      "short": "BP",
+      "tint": "#7c3aed",
+      "feed": "https://bigpicture.ru/feed/",
+      "lang": "ru",
+      "limit": 8,
+      "topic": "curious"
+    },
+    {
+      "id": "sayidaty",
+      "name": "سيدتي",
+      "short": "SYD",
+      "tint": "#db2777",
+      "feed": "https://www.sayidaty.net/rss.xml",
+      "lang": "ar",
+      "limit": 6,
+      "topic": "fashion"
+    },
+    {
+      "id": "pansci",
+      "name": "泛科學 PanSci",
+      "short": "泛科",
+      "tint": "#16a34a",
+      "feed": "https://pansci.asia/feed",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "science"
+    },
+    {
+      "id": "research_sinica",
+      "name": "研之有物",
+      "short": "研之",
+      "tint": "#0d9488",
+      "feed": "https://research.sinica.edu.tw/feed/",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "science"
+    },
+    {
+      "id": "readmoo",
+      "name": "閱讀最前線",
+      "short": "讀墨",
+      "tint": "#b45309",
+      "feed": "https://news.readmoo.com/feed/",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "books"
+    },
+    {
+      "id": "blow",
+      "name": "吹音樂 Blow",
+      "short": "吹",
+      "tint": "#7c3aed",
+      "feed": "https://blow.streetvoice.com/feed/",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "music"
+    },
+    {
+      "id": "shoppingdesign",
+      "name": "Shopping Design",
+      "short": "SD",
+      "tint": "#db2777",
+      "feed": "https://www.shoppingdesign.com.tw/rss",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "design"
+    },
+    {
+      "id": "everydayobject",
+      "name": "EVERYDAY OBJECT",
+      "short": "EO",
+      "tint": "#0f766e",
+      "feed": "https://www.everydayobject.us/feed/",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "life"
+    },
+    {
+      "id": "mingpao_life",
+      "name": "明報 · 副刊生活",
+      "short": "明副",
+      "tint": "#334155",
+      "feed": "https://news.mingpao.com/rss/pns/s00005.xml",
+      "lang": "zh-hant",
+      "limit": 8,
+      "topic": "life"
     }
   ],
   "topics": [
@@ -895,6 +1755,54 @@
     {
       "id": "society",
       "label": "社会"
+    },
+    {
+      "id": "travel",
+      "label": "旅游"
+    },
+    {
+      "id": "food",
+      "label": "美食"
+    },
+    {
+      "id": "fashion",
+      "label": "时尚"
+    },
+    {
+      "id": "curious",
+      "label": "猎奇"
+    },
+    {
+      "id": "life",
+      "label": "生活"
+    },
+    {
+      "id": "books",
+      "label": "文学"
+    },
+    {
+      "id": "history",
+      "label": "历史"
+    },
+    {
+      "id": "art",
+      "label": "艺术"
+    },
+    {
+      "id": "design",
+      "label": "设计"
+    },
+    {
+      "id": "music",
+      "label": "音乐"
+    },
+    {
+      "id": "nature",
+      "label": "自然"
+    },
+    {
+      "id": "pets",
+      "label": "萌宠"
     }
   ]
 }

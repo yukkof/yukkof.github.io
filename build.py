@@ -808,16 +808,25 @@ TOPIC_I18N = {
     "tech": "topicTech", "biz": "topicBiz", "science": "topicSci", "auto": "topicAuto",
     "game": "topicGame", "health": "topicHealth", "sport": "topicSport",
     "culture": "topicCulture", "society": "topicSociety",
+    # MORE-SRC-1226：新聚合的领域（旅游/美食/时尚/猎奇/生活/文学/历史/艺术/设计/音乐/自然/萌宠）
+    "travel": "topicTravel", "food": "topicFood", "fashion": "topicFashion", "curious": "topicCurious",
+    "life": "topicLife", "books": "topicBooks", "history": "topicHistory", "art": "topicArt",
+    "design": "topicDesign", "music": "topicMusic", "nature": "topicNature", "pets": "topicPets",
 }
 
 
 def news_chips_html(sources, items, topics=None):
-    """领域筛选 chips（只保留第一行领域按钮，来源筛选行已去掉）。"""
+    """领域筛选 chips（多选：默认全部勾上，可以逐个取消；来源筛选行已去掉）。
+
+    TOPIC-MULTI-1226：每个领域按钮里带一个小方框（.chip-tick），勾上=深色实心打勾，
+    取消=空心灰框；最左的「全部」是一键全选；最右 .chips-count 显示「已选 n/m」。
+    """
     present = set(it.get("source") for it in items)
     topic_set = set((s.get("topic") or "tech") for s in sources if s["id"] in present)
     tchips = [
-        '<button class="chip chip-topic" type="button" data-topic-filter="all" aria-pressed="true" '
-        'data-i18n="all">全部</button>'
+        '<button class="chip chip-topic chip-all" type="button" data-topic-filter="all" aria-pressed="true">'
+        '<span class="chip-tick" aria-hidden="true"></span>'
+        '<span class="chip-k" data-i18n="all">全部</span></button>'
     ]
     for t in (topics or []):
         tid = t.get("id")
@@ -827,13 +836,16 @@ def news_chips_html(sources, items, topics=None):
         label = t.get("label") or tid
         attrs = ' data-i18n="%s"' % esc(key) if key else ""
         tchips.append(
-            '<button class="chip chip-topic" type="button" data-topic-filter="%s" aria-pressed="false"%s>%s</button>'
+            '<button class="chip chip-topic" type="button" data-topic-filter="%s" aria-pressed="true">'
+            '<span class="chip-tick" aria-hidden="true"></span>'
+            '<span class="chip-k"%s>%s</span></button>'
             % (esc(tid), attrs, esc(label))
         )
     count = sum(1 for s in sources if s["id"] in present)
     # NOSRC-CHIPS-1225: 只输出领域这一行；「全部来源 + 各媒体」那一行不再出现在页面
     html = (
-        '<div class="chips-row chips-topics" id="news-topics" role="group">%s</div>'
+        '<div class="chips-row chips-topics" id="news-topics" role="group" aria-label="领域筛选">%s'
+        '<span class="chips-count" id="news-topics-count" aria-live="polite"></span></div>'
         % ("".join(tchips),)
     )
     return html, count
@@ -881,9 +893,9 @@ def nav_links_html(home, assets, github, email):
     links = (
         '<a href="%s#news" data-i18n="navNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a>'
         '<a href="%sapps.html" data-i18n="navApps" data-zh="我的软件" data-en="Apps">我的软件</a>'
-    ) % (home, assets)
-    if email:
-        links += '<a href="mailto:%s" data-i18n="navContact" data-zh="联系" data-en="Contact">联系</a>' % esc(email)
+        # CONTACT-1226：顶栏「联系」改成独立的「合作与联系」页（广告招租 / 商务合作 / 观点投稿 / 版权 / 软件支持）
+        '<a href="%scontact.html" data-i18n="navContact" data-zh="联系" data-en="Contact">联系</a>'
+    ) % (home, assets, assets)
     return links
 
 
@@ -1111,7 +1123,7 @@ def main():
     # 条款 / 隐私 / 新闻来源（放在根目录，路径不带前缀）；定价页已删除（APPS-PAGE-1225）
     doc_pages = []
     sources_body = sources_body_html(editions, sources)
-    for name in ("terms", "privacy", "sources", "news"):
+    for name in ("terms", "privacy", "sources", "contact", "news"):
         tpl_path = os.path.join(TPL, name + ".html")
         if not os.path.exists(tpl_path):
             continue

@@ -50,7 +50,7 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
 )
-MAX_ITEMS = 1000      # 一共存多少条（硬上限，超出按来源轮流截断）
+MAX_ITEMS = 1600      # 一共存多少条（硬上限，超出按来源轮流截断）  /* MORE-SRC-1226: 源从 81 家扩到 160 家 */
 MAX_AGE_DAYS = 14     # 超过这么多天的旧闻自动清掉
 TITLE_LEN = 96        # 标题最多留多少字
 EXCERPT_LEN = {

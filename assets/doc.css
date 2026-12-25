@@ -860,3 +860,219 @@ html[lang="en"] .lang-en {
     -webkit-line-clamp: 4;
   }
 }
+
+
+/* ============================================================
+   CONTACT-1226 · 合作与联系页（contact.html）
+   商务合作 / 广告招租 / 观点投稿 / 版权下架 / 软件支持
+   ============================================================ */
+.wrap-contact {
+  max-width: 980px;
+}
+
+.contact-mail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 26px 0 14px;
+  padding: 22px 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 160% at 0% 0%, var(--accent-soft) 0%, transparent 58%),
+    var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-mail-main {
+  min-width: 0;
+}
+
+.contact-mail-k {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.contact-mail-a {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(19px, 2.8vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--fg);
+  text-decoration: none;
+  word-break: break-all;
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.contact-mail-a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.contact-mail-note {
+  margin: 10px 0 0;
+  max-width: 600px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--fg-2);
+}
+
+.contact-mail-note code {
+  display: inline-block;
+  margin: 2px 3px 0 0;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.contact-mail-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 680;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.14s var(--ease), opacity 0.14s var(--ease);
+}
+
+.contact-mail-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+/* 合作形式卡片 */
+.coop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 18px;
+}
+
+.coop-card {
+  padding: 16px 17px 15px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: border-color 0.18s var(--ease), transform 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+
+.coop-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.coop-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 680;
+  letter-spacing: 0.02em;
+}
+
+.coop-card h3 {
+  margin: 9px 0 6px;
+  font-size: 14.5px;
+  font-weight: 660;
+  color: var(--fg);
+}
+
+.coop-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--fg-2);
+}
+
+/* 合作流程三步 */
+.doc-body .contact-steps {
+  counter-reset: cstep;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-body .contact-steps li {
+  counter-increment: cstep;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 15px 16px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--fg-2);
+}
+
+.doc-body .contact-steps li::before {
+  content: "0" counter(cstep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.doc-body .contact-steps strong {
+  font-size: 13.8px;
+  font-weight: 660;
+  color: var(--fg);
+}
+
+/* 章节锚点间距（顶栏固定） */
+.contact-page .doc-body section {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 760px) {
+  .contact-mail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 17px;
+    border-radius: 18px;
+  }
+  .contact-mail-btn {
+    height: 40px;
+    padding: 0 18px;
+  }
+  .coop-grid,
+  .doc-body .contact-steps {
+    grid-template-columns: 1fr;
+  }
+  .contact-page .doc-hero {
+    padding-top: 100px;
+  }
+}
