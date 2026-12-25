@@ -384,3 +384,22 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   · 所有新源都在 data/news_sources.json 里，带 topic 字段（tech/biz/science/auto/game/health/sport/culture/society）；
     某天某个源失效会自动沿用缓存或跳过，不影响其它源。
   · 首页标题从「科技新鲜事」改成「今日新鲜事」，顶栏「科技新闻」改成「新闻」（因为内容不再只有科技）。
+
+十六、归档容量守护 script：archive_prune.py（2026-12-25）
+  · 用法：`python archive_prune.py --status` 看当前占用；
+          `python archive_prune.py` 执行清理（没超上限什么都不做）；
+          `python archive_prune.py --cap 180 --low 120 --dry-run` 预览；
+          `--cap` 上限 MB（默认 180），`--low` 删到多少 MB 停手（默认 120），
+          `--keep-months` 至少保留最近几个月（默认 2），`--keep-items` 单月兜底至少留几条（默认 30）。
+  · 规则：
+      1) data/archive 总大小 <= 上限：不删任何东西。
+      2) 超过上限：从最老的月份分片开始删，删到 <= 低水位（120MB）立刻停，一次不会删光；
+         同时从 data/archive/index.json 去掉已删月份的映射。
+      3) 无论多大，最近 2 个月永不整月删除。
+      4) 兜底：如果只剩受保护月份仍超上限，从最老那个月的分片里按时间删最早的条目，
+         每个月至少留 30 条，同步更新 index.json。
+      5) 顺手清掉遗留的 *.tmp。
+  · 已接入 news.py 的 refresh()：每次自动更新（每 3 小时）抓完新闻写完归档后自动守一遍，
+    Actions 不需要额外改；日志会打印「归档容量 xx KB，未超过上限 180 MB」或删除记录。
+  · 注意：这只控制网站当前文件体积。GitHub 仓库的 git 历史体积不会因删文件自动变小
+    （Actions 检出默认就是浅克隆 fetch-depth=1，不影响构建速度）；仓库页面显示很大时再考虑压历史。

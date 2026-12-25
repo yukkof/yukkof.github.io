@@ -876,6 +876,14 @@ def refresh(verbose=True):
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, NEWS_PATH)
     n_months, arch_kb = write_archive(arch)
+    # 归档容量守护：超过上限就从最老的月份开始删，删到低水位停（ARCHIVE-CAP-V1）
+    pruned = None
+    try:
+        import archive_prune
+        pruned = archive_prune.prune(verbose=verbose)
+    except Exception as e:
+        if verbose:
+            print("  [警告] 归档容量检查失败：%s" % e)
     if verbose:
         try:
             kb = os.path.getsize(NEWS_PATH) / 1024.0
