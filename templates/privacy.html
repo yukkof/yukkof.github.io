@@ -38,8 +38,8 @@
     <p class="lede lang-zh">一句话概括：你的数据默认只存在你自己的浏览器里，我们没有服务器去收集它。</p>
     <p class="lede lang-en">In one sentence: your data stays in your own browser by default — we have no server collecting it.</p>
     <div class="doc-meta">
-      <span class="lang-zh">最后更新：2026 年 11 月 21 日</span>
-      <span class="lang-en">Last updated: 21 November 2026</span>
+      <span class="lang-zh">最后更新：2026 年 12 月 25 日</span>
+      <span class="lang-en">Last updated: 25 December 2026</span>
       <span class="lang-zh">无追踪 · 无广告 · 无第三方分析</span>
       <span class="lang-en">No tracking · No ads · No analytics</span>
     </div>
@@ -60,10 +60,10 @@
         <div class="callout">
           <p><strong>默认情况下，我们不收集任何个人数据。</strong>软件的账号、任务、账目、设置全部保存在你浏览器的本地存储（localStorage / IndexedDB）中，不会发送到我们的服务器。</p>
         </div>
-        <p>我们运行的是纯静态网站，没有后端接口，因此：</p>
+        <p>网站本身是纯静态的，软件的账号与数据也不经过我们的服务器；唯一会发到我们服务器的，只有站点自己的匿名访问计数（见第 7 节）。因此：</p>
         <ul>
           <li>没有注册服务器，不收邮箱到我们这里；</li>
-          <li>没有埋点、没有统计脚本、没有热力图、没有 A/B 测试；</li>
+          <li>没有第三方统计、没有广告追踪脚本、没有热力图、没有 A/B 测试；</li>
           <li>没有广告网络、没有像素追踪、没有跨站追踪 Cookie。</li>
         </ul>
       </section>
@@ -105,7 +105,8 @@
       <section>
         <h2>7. 托管与日志</h2>
         <p>网站托管在 GitHub Pages（GitHub, Inc.，美国）。与所有网站一样，托管方会自动记录访问日志（IP 地址、时间、请求路径、浏览器标识），用于安全与滥用防护。我们无法访问这些原始日志，也不会将其与其他信息关联。</p>
-        <p>若未来启用自有服务器（例如用于账号同步），我们会在启用前更新本政策，明确说明存储地点、保存期限与访问方式。</p>
+        <p>为了知道哪些内容有人看，主站页面加载时会向我们自己的服务器发一个匿名计数：不设 Cookie、不存 IP 地址、不存浏览器标识，不识别个人；服务器只保留按天汇总的数字（日期、页面路径、来源域名、页面语言、次数，以及一个只在当天有效、第二天就对不上的访客去重号）。这些数字只用于了解内容受欢迎程度，不与任何账号关联，也不提供给第三方。开启浏览器「请勿追踪（DNT）」时不会发送。</p>
+        <p>若将来把自有服务器用于其它用途（例如账号同步），我们会在启用前更新本政策，明确说明存储地点、保存期限与访问方式。</p>
       </section>
 
       <section>
@@ -170,10 +171,10 @@
         <div class="callout">
           <p><strong>By default, we collect no personal data.</strong> Accounts, tasks, transactions, and settings live in your browser's local storage (localStorage / IndexedDB) and are never sent to our servers.</p>
         </div>
-        <p>This is a static website with no backend API, which means:</p>
+        <p>The site itself is static and the software keeps your data on your device; the only thing sent to our servers is the site's own anonymous page-view count (see section 7). That means:</p>
         <ul>
           <li>no registration server — your email never reaches us;</li>
-          <li>no analytics, no tracking scripts, no heatmaps, no A/B tests;</li>
+          <li>no third-party analytics, no ad tracking scripts, no heatmaps, no A/B tests;</li>
           <li>no ad networks, no tracking pixels, no cross-site cookies.</li>
         </ul>
       </section>
@@ -215,7 +216,8 @@
       <section>
         <h2>7. Hosting and logs</h2>
         <p>The website is hosted on GitHub Pages (GitHub, Inc., USA). Like any website, the host automatically records access logs (IP address, time, request path, user agent) for security and abuse prevention. We cannot access those raw logs and do not link them to other information.</p>
-        <p>If we later run our own server (for example for account sync), we will update this policy beforehand, stating where data is stored, for how long, and who can access it.</p>
+        <p>To understand which content is read, pages on the main site send an anonymous view count to our own server when they load: no cookies, no stored IP address, no stored user agent, no identification of individuals. The server keeps only daily aggregate numbers (date, page path, referring domain, page language, count, plus a per-day deduplication key that no longer matches the next day). These numbers are used only to see what content is popular, are never linked to any account, and are not shared with third parties. Nothing is sent when your browser's Do Not Track (DNT) setting is on.</p>
+        <p>If we later use our own server for other purposes (for example account sync), we will update this policy beforehand, stating where data is stored, for how long, and who can access it.</p>
       </section>
 
       <section>

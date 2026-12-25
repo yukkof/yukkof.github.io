@@ -2031,3 +2031,47 @@
     window.__userSync();
   };
 })();
+
+/* SITE-TRACK-V1（2026-12-25）：主站匿名访问计数（给监控台「yukkof 主站」看 PV / UV / 热门页面 / 来源）。
+   · 只在正式域名 yukkof.com 下发；本地预览、自动化测试不发
+   · 不设 Cookie、不存 IP、不存浏览器标识（服务端只留按天汇总的数字 + 当天有效的去重号）
+   · sendBeacon + text/plain，不触发跨域预检；用户开了 Do Not Track 就不发 */
+(function () {
+  try {
+    if (navigator.webdriver) return;
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    var host = (location.hostname || "").toLowerCase();
+    if (!/(^|\.)yukkof\.com$/.test(host)) return;
+    var p = location.pathname || "/";
+    if (p === "/index.html") p = "/";
+    var id = "";
+    try {
+      if (/\/news\.html$/i.test(p)) {
+        id = new URLSearchParams(location.search).get("id") || "";
+      }
+    } catch (e) {}
+    if (id) p = (p.charAt(0) === "/" ? "" : "/") + p.replace(/^\/+/, "") + "?id=" + encodeURIComponent(id);
+    var ref = "_direct";
+    try {
+      if (document.referrer) {
+        var rh = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
+        var self = host.replace(/^www\./, "");
+        ref = (!rh || rh === self) ? "_internal" : rh;
+      }
+    } catch (e) {}
+    var lang = "";
+    try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
+    if (!lang) {
+      var dl = (document.documentElement.getAttribute("lang") || "").slice(0, 2).toLowerCase();
+      if (dl) lang = dl;
+    }
+    var body = JSON.stringify({ p: p, r: ref, l: lang });
+    var url = "https://todo.yukkof.com/api/track";
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+    } else {
+      fetch(url, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: body }).catch(function () {});
+    }
+  } catch (e) {}
+})();
