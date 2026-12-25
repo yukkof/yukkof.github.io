@@ -145,12 +145,19 @@ def store_kind(name):
     return "generic"
 
 
-def store_btn(name, url):
+def store_btn(name, url, soon=False):
     kind = store_kind(name)
     small, big = STORE_META[kind]
     label = name if kind == "generic" else big
     if kind == "generic":
         small = "前往"
+    if soon:
+        return (
+            '<span class="btn-store soon" aria-disabled="true">'
+            '<span class="si">%s</span>'
+            '<span class="txt"><span class="small">Coming soon</span><span class="big">%s</span></span>'
+            "</span>"
+        ) % (STORE_ICONS[kind], esc(label))
     return (
         '<a class="btn-store" href="%s" target="_blank" rel="noopener">'
         '<span class="si">%s</span>'
@@ -187,7 +194,7 @@ def download_html(app):
             )
         stores = dl.get("stores") or []
         for s in stores:
-            btns.append(store_btn(s.get("name", ""), s.get("url", "#")))
+            btns.append(store_btn(s.get("name", ""), s.get("url", "#"), s.get("soon")))
         if not note:
             note = "在应用市场安装，更新由市场自动推送。"
             note_en = "Install from the store — updates are pushed automatically."
@@ -240,7 +247,38 @@ def spec_rows(app):
     )
 
 
+LANDING_ICONS = {
+    "web": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.8 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.8-3.9-9.2s1.3-6.6 3.9-9.2z"/></svg>',
+    "google": STORE_ICONS["google"],
+    "apple": STORE_ICONS["apple"],
+    "microsoft": STORE_ICONS["microsoft"],
+}
+
+
+def _dx(s):
+    """拆成 (中文, 英文) 对，方便 data-zh / data-en 切换语言。"""
+    return s, s
+
+
 def features_html(app):
+    lp = app.get("landing") or {}
+    cards = lp.get("cards") or []
+    if cards:
+        items = []
+        for c in cards:
+            t, te = c.get("title", ""), c.get("titleEn") or c.get("title", "")
+            b, be = c.get("body", ""), c.get("bodyEn") or c.get("body", "")
+            items.append(
+                '<div class="lp-card">'
+                '<div class="lp-ico" aria-hidden="true">%s</div>'
+                '<h3 data-zh="%s" data-en="%s">%s</h3>'
+                '<p data-zh="%s" data-en="%s">%s</p>'
+                "</div>" % (c.get("icon", "◆"), esc(t), esc(te), esc(t), esc(b), esc(be), esc(b))
+            )
+        return (
+            '<section><h2 class="sec" data-zh="功能一览" data-en="What it does">功能一览</h2>'
+            '<div class="lp-cards">%s</div></section>' % "".join(items)
+        )
     feats = app.get("features") or []
     if not feats:
         return ""
@@ -259,14 +297,140 @@ def shots_html(app):
     shots = app.get("screenshots") or []
     if not shots:
         return ""
-    inner = "".join(
-        '<img src="{{ASSETS}}%s" alt="%s 截图" loading="lazy">' % (esc(s), esc(app.get("name", "")))
-        for s in shots
-    )
+    cells = []
+    for s in shots:
+        if isinstance(s, dict):
+            img = s.get("img", "")
+            c, ce = s.get("title", ""), s.get("titleEn") or s.get("title", "")
+            cells.append(
+                '<figure class="lp-shot"><img src="{{ASSETS}}%s" alt="%s" loading="lazy">'
+                '<figcaption data-zh="%s" data-en="%s">%s</figcaption></figure>'
+                % (esc(img), esc(app.get("name", "") + " " + c), esc(c), esc(ce), esc(c))
+            )
+        else:
+            cells.append('<img src="{{ASSETS}}%s" alt="%s" loading="lazy">' % (esc(s), esc(app.get("name", ""))))
     return (
-        '<section><h2 class="sec" data-i18n="shots">截图</h2><div class="shots">%s</div></section>'
-        % inner
+        '<section><h2 class="sec" data-zh="界面截图" data-en="Screenshots">界面截图</h2>'
+        '<div class="shots lp-shots">%s</div></section>' % "".join(cells)
     )
+
+
+def head_actions_html(app):
+    """详情页头部的一排主操作：主按钮 + 商店徽章 + 即将上架的灰色占位。"""
+    acts = (app.get("landing") or {}).get("actions") or []
+    if not acts:
+        return ""
+    out = []
+    for a in acts:
+        k = a.get("kind")
+        if k == "primary":
+            lb, lbe = a.get("label", ""), a.get("labelEn") or a.get("label", "")
+            out.append(
+                '<a class="btn btn-primary" href="%s" target="_blank" rel="noopener">'
+                '<span data-zh="%s" data-en="%s">%s</span>%s</a>'
+                % (esc(a.get("url", "#")), esc(lb), esc(lbe), esc(lb), ARROW_ICON)
+            )
+        elif k == "store":
+            out.append(store_btn(a.get("name", ""), a.get("url", "#")))
+        elif k == "soon":
+            out.append(store_btn(a.get("name", ""), "#", True))
+    return '<div class="lp-actions">%s</div>' % "".join(out)
+
+
+def platforms_html(app):
+    plats = (app.get("landing") or {}).get("platforms") or []
+    if not plats:
+        return ""
+    cells = []
+    for pl in plats:
+        key = pl.get("key", "generic")
+        icon = LANDING_ICONS.get(key, STORE_ICONS["generic"])
+        n, ne = pl.get("name", ""), pl.get("nameEn") or pl.get("name", "")
+        d, de = pl.get("desc", ""), pl.get("descEn") or pl.get("desc", "")
+        soon = (pl.get("status") or "ready") != "ready" or not pl.get("url")
+        if soon:
+            badge = '<span class="lp-badge soon" data-zh="即将上架" data-en="Coming soon">即将上架</span>'
+            cta = '<span class="lp-cta soon" aria-disabled="true"><span data-zh="%s" data-en="%s">%s</span></span>' % (
+                esc(pl.get("cta") or "即将上架"), esc(pl.get("ctaEn") or "Coming soon"), esc(pl.get("cta") or "即将上架"))
+            cls = "lp-plat soon"
+        else:
+            badge = '<span class="lp-badge" data-zh="已上架" data-en="Available">已上架</span>'
+            cta = '<a class="lp-cta" href="%s" target="_blank" rel="noopener"><span data-zh="%s" data-en="%s">%s</span>%s</a>' % (
+                esc(pl["url"]), esc(pl.get("cta") or "前往"), esc(pl.get("ctaEn") or pl.get("cta") or "Open"),
+                esc(pl.get("cta") or "前往"), ARROW_ICON)
+            cls = "lp-plat"
+        cells.append(
+            '<div class="%s"><div class="lp-plat-head"><span class="lp-plat-ico">%s</span>'
+            '<h3 data-zh="%s" data-en="%s">%s</h3>%s</div>'
+            '<p data-zh="%s" data-en="%s">%s</p>%s</div>'
+            % (cls, icon, esc(n), esc(ne), esc(n), badge, esc(d), esc(de), esc(d), cta)
+        )
+    return (
+        '<section id="download"><h2 class="sec" data-zh="下载与平台" data-en="Download &amp; platforms">下载与平台</h2>'
+        '<div class="lp-plats">%s</div></section>' % "".join(cells)
+    )
+
+
+def plans_html(app):
+    plans = (app.get("landing") or {}).get("plans") or []
+    if not plans:
+        return ""
+    cells = []
+    for pl in plans:
+        n, ne = pl.get("name", ""), pl.get("nameEn") or pl.get("name", "")
+        price, price_en = pl.get("price", ""), pl.get("priceEn") or pl.get("price", "")
+        pts, pts_en = pl.get("points") or [], pl.get("pointsEn") or pl.get("points") or []
+        lis = []
+        for i, pt in enumerate(pts):
+            pe = pts_en[i] if i < len(pts_en) else pt
+            lis.append('<li data-zh="%s" data-en="%s">%s</li>' % (esc(pt), esc(pe), esc(pt)))
+        cls = "lp-plan pro" if pl.get("highlight") else "lp-plan"
+        cells.append(
+            '<div class="%s"><div class="lp-plan-head"><h3 data-zh="%s" data-en="%s">%s</h3>'
+            '<span class="lp-price" data-zh="%s" data-en="%s">%s</span></div>'
+            '<ul>%s</ul></div>' % (cls, esc(n), esc(ne), esc(n), esc(price), esc(price_en), esc(price), "".join(lis))
+        )
+    foot = ""
+    if (app.get("landing") or {}).get("plansNote"):
+        note = app["landing"]["plansNote"]
+        note_en = app["landing"].get("plansNoteEn") or note
+        foot = '<p class="lp-plans-note" data-zh="%s" data-en="%s">%s</p>' % (esc(note), esc(note_en), esc(note))
+    return (
+        '<section><h2 class="sec" data-zh="免费与进阶" data-en="Free &amp; Pro">免费与进阶</h2>'
+        '<div class="lp-plans">%s</div>%s</section>' % ("".join(cells), foot)
+    )
+
+
+def faq_html(app):
+    faqs = (app.get("landing") or {}).get("faq") or []
+    if not faqs:
+        return ""
+    rows = []
+    for f in faqs:
+        q, qe = f.get("q", ""), f.get("qEn") or f.get("q", "")
+        a, ae = f.get("a", ""), f.get("aEn") or f.get("a", "")
+        rows.append(
+            '<details class="lp-faq"><summary data-zh="%s" data-en="%s">%s</summary>'
+            '<p data-zh="%s" data-en="%s">%s</p></details>'
+            % (esc(q), esc(qe), esc(q), esc(a), esc(ae), esc(a))
+        )
+    return (
+        '<section><h2 class="sec" data-zh="常见问题" data-en="FAQ">常见问题</h2>'
+        '<div class="lp-faqs">%s</div></section>' % "".join(rows)
+    )
+
+
+def description_html(app):
+    zh = app.get("description", "")
+    en = app.get("descriptionEn") or zh
+    zps = [x.strip() for x in zh.split("\n") if x.strip()]
+    eps = [x.strip() for x in en.split("\n") if x.strip()]
+    if len(zps) == len(eps) and len(zps) > 1:
+        return "".join(
+            '<p class="prose" data-zh="%s" data-en="%s">%s</p>' % (esc(a), esc(b), esc(a))
+            for a, b in zip(zps, eps)
+        )
+    return '<p class="prose" data-zh="%s" data-en="%s">%s</p>' % (esc(zh), esc(en), esc(zh))
 
 
 def changelog_html(app):
@@ -743,8 +907,13 @@ def main():
                 PILLS=pills_html(a),
                 DESCRIPTION=esc(a.get("description", "")),
                 DESCRIPTION_EN=esc(a.get("descriptionEn", "") or a.get("description", "")),
+                DESC=description_html(a),
+                HEAD_ACTIONS=head_actions_html(a),
                 FEATURES=features_html(a),
                 SHOTS=shots_html(a),
+                PLATFORMS=platforms_html(a),
+                PLANS=plans_html(a),
+                FAQ=faq_html(a),
                 SPEC=spec_rows(a),
                 DL=download_html(a),
                 CHANGELOG=changelog_html(a),

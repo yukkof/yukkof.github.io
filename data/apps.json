@@ -316,21 +316,43 @@
       "nameEn": "One Todo",
       "tagline": "在线待办清单：任务、日历、记账三合一",
       "taglineEn": "To-do list with tasks, calendar and expenses in one place",
-      "platforms": ["Web", "Android", "Windows"],
+      "platforms": [
+        "Web",
+        "Android",
+        "Windows"
+      ],
       "status": "released",
       "version": "2.5.241",
       "updated": "2026-12-25",
       "size": "安卓 25 MB · Windows 143 MB",
       "icon": "assets/img/onetodo-icon.png",
       "hidden": true,
-      "description": "一件清单（One Todo）是一个不啰嗦的在线待办清单：任务、日历、记账放在同一个地方，手机、平板和电脑自动同步。网页版打开浏览器就能用；安卓版在 Google Play，Windows 版在 Microsoft Store。免费版永久可用——任务、清单、甘特工程、笔记、记账都不限条数；月历有 14 天试用，附件、导出和更大的云空间在付费套餐里。没有广告，数据可以随时导出带走。",
-      "descriptionEn": "One Todo is a straightforward to-do app: tasks, calendar and expense tracking in one place, synced across phone, tablet and computer. Use it in the browser, on Android via Google Play, or on Windows via the Microsoft Store. The free plan stays free — unlimited tasks, lists, Gantt projects, notes and ledger entries; the calendar comes with a 14-day trial, while attachments, export and more cloud storage are part of the paid plans. No ads, and you can export all your data anytime.",
-      "features": ["任务、子任务、优先级、截止日期与重复规则", "日历视图与四象限视图，拖一下就能改期", "甘特工程视图，项目进度一目了然", "笔记与手写画布，支持图片和附件", "收支记账与统计，按分类和账户汇总", "多端云同步，断网照常记录、联网自动同步", "AI 助手：记事、改期、查进度、记账", "免费版不限条数，数据随时导出"],
-      "featuresEn": ["Tasks, subtasks, priority, due dates and repeat rules", "Calendar view and four-quadrant view — drag to reschedule", "Gantt project view to see progress at a glance", "Notes with a handwriting canvas, images and attachments", "Expense tracking and stats by category and account", "Cloud sync across devices; works offline and syncs back", "AI assistant: capture, reschedule, check progress, log expenses", "Free plan with no limits on item counts; export your data anytime"],
+      "description": "一件清单（One Todo）是一个不啰嗦的在线待办清单：任务、日历、记账、笔记、习惯和甘特工程收在同一个地方，手机、平板和电脑自动同步。网页版打开浏览器就能用，安卓版在 Google Play，Windows 版在 Microsoft Store，iPhone / iPad 版即将上架。\n免费版永久可用——任务、清单、甘特工程、笔记、记账都不限条数；月历有 14 天试用，附件、导出和更大的云空间在付费套餐里。没有广告，数据可以随时导出带走。",
+      "descriptionEn": "One Todo keeps your tasks, calendar, expenses, notes, habits and Gantt projects in one place, synced across phone, tablet and computer. Use it in the browser, get it on Google Play for Android or the Microsoft Store for Windows — and the iPhone / iPad version is coming soon to the App Store.\nThe free plan stays free: unlimited tasks, lists, Gantt projects, notes and ledger entries. The calendar comes with a 14-day trial; attachments, export and more cloud storage are part of the paid plans. No ads, and you can export all your data anytime.",
+      "features": [
+        "任务、子任务、优先级、截止日期与重复规则",
+        "日历视图与四象限视图，拖一下就能改期",
+        "甘特工程视图，项目进度一目了然",
+        "笔记与手写画布，支持图片和附件",
+        "收支记账与统计，按分类和账户汇总",
+        "多端云同步，断网照常记录、联网自动同步",
+        "AI 助手：记事、改期、查进度、记账",
+        "免费版不限条数，数据随时导出"
+      ],
+      "featuresEn": [
+        "Tasks, subtasks, priority, due dates and repeat rules",
+        "Calendar view and four-quadrant view — drag to reschedule",
+        "Gantt project view to see progress at a glance",
+        "Notes with a handwriting canvas, images and attachments",
+        "Expense tracking and stats by category and account",
+        "Cloud sync across devices; works offline and syncs back",
+        "AI assistant: capture, reschedule, check progress, log expenses",
+        "Free plan with no limits on item counts; export your data anytime"
+      ],
       "download": {
         "type": "store",
-        "note": "网页版打开浏览器就能用，不用安装；安卓版在 Google Play，Windows 版在 Microsoft Store。免费使用，无广告。",
-        "noteEn": "Use the web version right in your browser; Android on Google Play, Windows on the Microsoft Store. Free to use, no ads.",
+        "note": "网页版打开浏览器就能用，不用安装；安卓版在 Google Play，Windows 版在 Microsoft Store，iOS 版即将上架。免费使用，无广告。",
+        "noteEn": "Use the web version right in your browser; Android on Google Play, Windows on the Microsoft Store — iOS coming soon to the App Store. Free to use, no ads.",
         "web": {
           "url": "https://todo.yukkof.com/",
           "label": "打开网页版",
@@ -344,6 +366,243 @@
           {
             "name": "Microsoft Store",
             "url": "https://apps.microsoft.com/detail/9NFKDZSM29DQ"
+          },
+          {
+            "name": "App Store",
+            "soon": true
+          }
+        ]
+      },
+      "screenshots": [
+        {
+          "img": "assets/img/onetodo/shot-list.jpg",
+          "title": "任务清单：文件夹、清单、标签和进度一目了然",
+          "titleEn": "Task list — folders, lists, tags and progress at a glance"
+        },
+        {
+          "img": "assets/img/onetodo/shot-cal.jpg",
+          "title": "日历：拖一下就改期，还有农历和节气",
+          "titleEn": "Calendar — drag to reschedule, with lunar dates and solar terms"
+        },
+        {
+          "img": "assets/img/onetodo/shot-gantt.jpg",
+          "title": "甘特工程：起止日期、进度和今天线",
+          "titleEn": "Gantt projects — dates, progress and today line"
+        },
+        {
+          "img": "assets/img/onetodo/shot-notes.jpg",
+          "title": "笔记：无限画布，文字和手写都行",
+          "titleEn": "Notes — an infinite canvas for text and handwriting"
+        },
+        {
+          "img": "assets/img/onetodo/shot-ledger.jpg",
+          "title": "记账：多账本、分类和支付方式",
+          "titleEn": "Expenses — multiple books, categories and payment methods"
+        },
+        {
+          "img": "assets/img/onetodo/shot-habit.jpg",
+          "title": "习惯：每天打卡，连续天数自动统计",
+          "titleEn": "Habits — daily check-ins with streaks"
+        }
+      ],
+      "landing": {
+        "actions": [
+          {
+            "kind": "primary",
+            "label": "打开网页版",
+            "labelEn": "Open web app",
+            "url": "https://todo.yukkof.com/"
+          },
+          {
+            "kind": "store",
+            "name": "Google Play",
+            "url": "https://play.google.com/store/apps/details?id=com.yukkof.onetodo"
+          },
+          {
+            "kind": "store",
+            "name": "Microsoft Store",
+            "url": "https://apps.microsoft.com/detail/9NFKDZSM29DQ"
+          },
+          {
+            "kind": "soon",
+            "name": "App Store"
+          }
+        ],
+        "cards": [
+          {
+            "icon": "✅",
+            "title": "任务与清单",
+            "titleEn": "Tasks & lists",
+            "body": "任务、子任务、优先级、标签、重复规则和截止日期；多级文件夹分组，长按圆形进度条就能改进度。",
+            "bodyEn": "Tasks, subtasks, priority, tags, repeat rules and due dates; group them in nested folders and long-press the ring to set progress."
+          },
+          {
+            "icon": "📅",
+            "title": "日历与四象限",
+            "titleEn": "Calendar & quadrants",
+            "body": "月历视图配农历、节气，任务拖到哪天就排到哪天；四象限分清轻重缓急，今天、最近 7 天一键筛。",
+            "bodyEn": "Monthly calendar with lunar dates and solar terms — drag a task to any day to reschedule. Four quadrants keep priorities clear."
+          },
+          {
+            "icon": "📊",
+            "title": "甘特工程",
+            "titleEn": "Gantt projects",
+            "body": "把项目排成甘特图，起止日期、进度、阶段和「今天」线一眼看清，还能导出给客户看的计划。",
+            "bodyEn": "Lay projects out on a Gantt chart with dates, progress, phases and a today line — export a plan you can send to clients."
+          },
+          {
+            "icon": "📝",
+            "title": "笔记与手写",
+            "titleEn": "Notes & handwriting",
+            "body": "无限画布笔记，文字块、手写笔迹和图片附件都能拖来拖去，随想随记。",
+            "bodyEn": "Infinite-canvas notes with movable text blocks, handwriting strokes and image attachments."
+          },
+          {
+            "icon": "💰",
+            "title": "收支记账",
+            "titleEn": "Expenses & income",
+            "body": "多账本、分类、账户和支付方式，支出收入统计一眼看清；支持多币种和账单图片。",
+            "bodyEn": "Multiple books, categories, accounts and payment methods, with clear income/expense stats and multi-currency support."
+          },
+          {
+            "icon": "🔁",
+            "title": "习惯打卡",
+            "titleEn": "Habit tracker",
+            "body": "每天点一下打卡，连续天数、周视图和月视图自动统计；还有「省钱」模式记录攒下的每一笔。",
+            "bodyEn": "One tap a day to check in; streaks and weekly/monthly views update automatically, plus a savings mode."
+          },
+          {
+            "icon": "🤖",
+            "title": "AI 助手",
+            "titleEn": "AI assistant",
+            "body": "说一句话就能建任务、改期、查进度、记账。写操作先出确认卡片，你点确认才执行。",
+            "bodyEn": "Say it in a sentence — create tasks, reschedule, check progress, log expenses. Every write asks for your confirmation first."
+          },
+          {
+            "icon": "☁️",
+            "title": "多端云同步",
+            "titleEn": "Cloud sync everywhere",
+            "body": "网页、安卓、Windows 自动同步；断网照样记录，联网自动合并，数据随时可以导出。",
+            "bodyEn": "Sync across web, Android and Windows. Works offline and merges back when online; export your data anytime."
+          }
+        ],
+        "platforms": [
+          {
+            "key": "web",
+            "name": "网页版",
+            "nameEn": "Web app",
+            "status": "ready",
+            "url": "https://todo.yukkof.com/",
+            "cta": "打开网页版",
+            "ctaEn": "Open web app",
+            "desc": "浏览器打开就能用，手机、平板、电脑都行，不用安装。",
+            "descEn": "Works in any modern browser on phone, tablet or computer — nothing to install."
+          },
+          {
+            "key": "google",
+            "name": "Google Play（安卓）",
+            "nameEn": "Google Play (Android)",
+            "status": "ready",
+            "url": "https://play.google.com/store/apps/details?id=com.yukkof.onetodo",
+            "cta": "前往 Google Play",
+            "ctaEn": "Get it on Google Play",
+            "desc": "安卓 6.0 及以上，从 Google Play 安装，更新自动推送。",
+            "descEn": "Android 6.0 and up, installed from Google Play with automatic updates."
+          },
+          {
+            "key": "microsoft",
+            "name": "Microsoft Store（Windows）",
+            "nameEn": "Microsoft Store (Windows)",
+            "status": "ready",
+            "url": "https://apps.microsoft.com/detail/9NFKDZSM29DQ",
+            "cta": "前往 Microsoft Store",
+            "ctaEn": "Get it from Microsoft Store",
+            "desc": "Windows 10 / 11 桌面版，关窗后缩到系统托盘，到点提醒不耽误。",
+            "descEn": "Desktop app for Windows 10 / 11 that keeps running in the system tray for reminders."
+          },
+          {
+            "key": "apple",
+            "name": "App Store（iPhone / iPad）",
+            "nameEn": "App Store (iPhone / iPad)",
+            "status": "soon",
+            "url": "",
+            "cta": "即将上架",
+            "ctaEn": "Coming soon",
+            "desc": "iPhone / iPad 版正在准备上架，很快就能在 App Store 下载，敬请期待。",
+            "descEn": "The iPhone / iPad version is being prepared for the App Store and is coming soon."
+          }
+        ],
+        "plans": [
+          {
+            "name": "免费版",
+            "nameEn": "Free",
+            "price": "永久免费",
+            "priceEn": "Free forever",
+            "points": [
+              "任务、清单、甘特工程、笔记、记账不限条数",
+              "多端云同步与离线使用",
+              "月历 14 天试用",
+              "没有广告"
+            ],
+            "pointsEn": [
+              "Unlimited tasks, lists, Gantt projects, notes and ledger entries",
+              "Cloud sync across devices and offline use",
+              "14-day calendar trial",
+              "No ads"
+            ]
+          },
+          {
+            "name": "进阶版",
+            "nameEn": "Pro",
+            "price": "按月 / 按年订阅",
+            "priceEn": "Monthly / yearly",
+            "highlight": true,
+            "points": [
+              "月历长期使用（农历、节气、手绘）",
+              "附件与数据导出",
+              "更大的云空间",
+              "AI 助手（进阶版及以上）"
+            ],
+            "pointsEn": [
+              "Full calendar (lunar dates, solar terms, handwriting)",
+              "Attachments and data export",
+              "More cloud storage",
+              "AI assistant (Pro and above)"
+            ]
+          }
+        ],
+        "plansNote": "具体价格与各套餐额度以定价页为准；同一账号在网页版、安卓、Windows 上通用。",
+        "plansNoteEn": "See the pricing page for current prices and quotas. One account works across web, Android and Windows.",
+        "faq": [
+          {
+            "q": "一件清单一共多少钱？",
+            "qEn": "How much does One Todo cost?",
+            "a": "免费版永久可用：任务、清单、甘特工程、笔记、记账都不限条数。附件、导出、更大的云空间和 AI 助手在付费套餐里，具体见定价页。",
+            "aEn": "The free plan stays free: unlimited tasks, lists, Gantt projects, notes and ledger entries. Attachments, export, more storage and the AI assistant are part of the paid plans — see the pricing page."
+          },
+          {
+            "q": "数据会不会丢？",
+            "qEn": "Will I lose my data?",
+            "a": "记录会同步到云端，断网时先存在本机、联网后自动合并；也可以随时导出全部数据带走。",
+            "aEn": "Your data syncs to the cloud; offline changes stay on the device and merge back when you’re online. You can export everything at any time."
+          },
+          {
+            "q": "支持哪些设备？",
+            "qEn": "Which devices are supported?",
+            "a": "网页版任何现代浏览器都能打开；安卓从 Google Play 下载；Windows 从 Microsoft Store 下载；iPhone / iPad 版即将在 App Store 上架。",
+            "aEn": "The web version runs in any modern browser; Android is on Google Play; Windows is on the Microsoft Store; the iPhone / iPad version is coming soon to the App Store."
+          },
+          {
+            "q": "有广告吗？",
+            "qEn": "Are there ads?",
+            "a": "没有广告，也不会弹窗推销或出售你的数据。",
+            "aEn": "No ads, no pop-up upsells, and your data is never sold."
+          },
+          {
+            "q": "能同时在多台设备上登录吗？",
+            "qEn": "Can I use it on several devices at once?",
+            "a": "可以。同一个账号在手机、平板、电脑上同时使用，改动会自动同步。",
+            "aEn": "Yes. Sign in with the same account on phone, tablet and computer — changes sync automatically."
           }
         ]
       }
@@ -354,7 +613,9 @@
       "nameEn": "One Todo",
       "tagline": "在线待办清单：任务、日历、记账三合一",
       "taglineEn": "Free online to-do list with calendar and expenses",
-      "platforms": ["Web"],
+      "platforms": [
+        "Web"
+      ],
       "status": "released",
       "icon": "assets/img/onetodo-icon.png",
       "direct": true,
@@ -367,7 +628,9 @@
       "nameEn": "Curvora Web",
       "tagline": "书签 · 收藏 · 多端同步，点开直接用",
       "taglineEn": "Bookmarks and collections, synced across devices",
-      "platforms": ["Web"],
+      "platforms": [
+        "Web"
+      ],
       "status": "released",
       "icon": "assets/img/curvora-icon.jpg",
       "direct": true,
@@ -380,7 +643,9 @@
       "nameEn": "Arcuva Web",
       "tagline": "远程控制 · 屏幕分享 · 虚拟副屏，点开直接用",
       "taglineEn": "Remote control, screen sharing and virtual displays",
-      "platforms": ["Web"],
+      "platforms": [
+        "Web"
+      ],
       "status": "released",
       "icon": "assets/img/arcuva-icon.jpg",
       "direct": true,

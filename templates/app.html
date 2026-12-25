@@ -45,6 +45,7 @@
       <h1 data-zh="{{NAME}}" data-en="{{NAME_EN}}">{{NAME}}</h1>
       <p class="detail-tagline" data-zh="{{APP_TAGLINE}}" data-en="{{APP_TAGLINE_EN}}">{{APP_TAGLINE}}</p>
       <div class="pills">{{PILLS}}</div>
+      {{HEAD_ACTIONS}}
     </div>
   </header>
 
@@ -52,10 +53,13 @@
     <div class="main-col">
       <section>
         <h2 class="sec" data-i18n="about">介绍</h2>
-        <p class="prose" data-zh="{{DESCRIPTION}}" data-en="{{DESCRIPTION_EN}}">{{DESCRIPTION}}</p>
+        {{DESC}}
       </section>
       {{FEATURES}}
+      {{PLATFORMS}}
       {{SHOTS}}
+      {{PLANS}}
+      {{FAQ}}
       {{CHANGELOG}}
     </div>
 
