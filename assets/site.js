@@ -840,6 +840,17 @@
     Object.keys(TTS_I18N[c]).forEach(function (k) { I18N[c][k] = TTS_I18N[c][k]; });
   });
 
+  /* TTS-EDGE-1226：所有语音都试过还不出声时的播放条提示（10 语种 + 繁中） */
+  var TTS_FAIL_I18N = {
+    zh: "朗读失败，点重试", "zh-hant": "朗讀失敗，點重試", en: "Couldn't play audio — tap to retry",
+    ja: "読み上げできません・再試行", ko: "읽어주기 실패 · 다시 시도", es: "No se pudo reproducir · reintentar",
+    fr: "Lecture impossible · réessayer", de: "Wiedergabe fehlgeschlagen · erneut", pt: "Não foi possível · tentar de novo",
+    ru: "Не удалось озвучить · повтор", ar: "تعذّر التشغيل · إعادة المحاولة"
+  };
+  Object.keys(TTS_FAIL_I18N).forEach(function (c) {
+    if (!I18N[c]) return;
+    I18N[c].ttsFail = TTS_FAIL_I18N[c];
+  });
   window.__I18N = I18N;
   /* APPS-OVERVIEW-1225（2026-12-25 晚）：「我的软件」总览页 apps.html 的 10 语种文案 */
   var APPS_PAGE_I18N = {
@@ -2908,7 +2919,9 @@
     if (barEl) fillVoiceSel(active ? active.bcp : "zh-CN", true);
   }
 
-  /* 在线语音排前面（localService === false 就是云端合成），本地语音兜底 */
+  /* TTS-EDGE-1226：语音排序改成「本地（离线）优先，在线兜底」——
+     Edge / Chrome 的「在线 Natural」语音在部分网络（公司代理、断外网）下点了不出声，
+     本地系统语音永远能读；想要在线音色仍可在播放条「声音」下拉里手动选（选了会排第一）。 */
   function voiceBase(v) {
     return String((v && v.lang) || "").replace("_", "-").toLowerCase();
   }
@@ -2923,19 +2936,33 @@
         if (v.voiceURI === prefVoice && voiceBase(v).split("-")[0] === base) return v;
       }
     }
-    var exactOn = null, exactLocal = null, sameOn = null, sameLocal = null;
-    for (i = 0; i < voices.length; i++) {
-      v = voices[i];
-      vl = voiceBase(v);
-      if (vl === want) {
-        if (voiceOnline(v)) { if (!exactOn) exactOn = v; }
-        else if (!exactLocal) exactLocal = v;
-      } else if (vl.split("-")[0] === base) {
-        if (voiceOnline(v)) { if (!sameOn) sameOn = v; }
-        else if (!sameLocal) sameLocal = v;
+    return voiceChoices(bcp)[0] || null;
+  }
+
+  /* TTS-EDGE-1226：这个语种能用的语音顺序（去重）：
+     用户选定的 → 本地精确 → 本地同语族 → 在线精确 → 在线同语族 → 其它任何语音 → null（系统默认）。
+     前一个不出声（onerror / 3 秒还没开口）就自动换下一个，保证点了喇叭一定读得出来。 */
+  function voiceChoices(bcp) {
+    if (!voices.length) loadVoices();
+    var want = String(bcp || "zh-CN").toLowerCase(), base = want.split("-")[0];
+    var out = [];
+    function push(v) { if (v && out.indexOf(v) < 0) out.push(v); }
+    var i, v, vl;
+    if (prefVoice) {
+      for (i = 0; i < voices.length; i++) {
+        v = voices[i];
+        if (v.voiceURI === prefVoice && voiceBase(v).split("-")[0] === base) { push(v); break; }
       }
     }
-    return exactOn || exactLocal || sameOn || sameLocal || null;
+    for (i = 0; i < voices.length; i++) { v = voices[i]; if (voiceBase(v) === want && !voiceOnline(v)) push(v); }
+    for (i = 0; i < voices.length; i++) { v = voices[i]; vl = voiceBase(v); if (vl !== want && vl.split("-")[0] === base && !voiceOnline(v)) push(v); }
+    for (i = 0; i < voices.length; i++) { v = voices[i]; if (voiceBase(v) === want && voiceOnline(v)) push(v); }
+    for (i = 0; i < voices.length; i++) { v = voices[i]; vl = voiceBase(v); if (vl !== want && vl.split("-")[0] === base && voiceOnline(v)) push(v); }
+    if (!out.length) {
+      for (i = 0; i < voices.length; i++) push(voices[i]);
+    }
+    out.push(null);
+    return out;
   }
 
   function voiceList(bcp) {
@@ -2945,10 +2972,10 @@
     var base = want.split("-")[0];
     var same = [], other = [];
     var arr = voices.slice().sort(function (a, b) {
-      /* 同语种精确匹配排最前 → 在线语音 → 本地语音 → 名字 */
+      /* TTS-EDGE-1226：同语种精确匹配排最前 → 本地语音 → 在线语音 → 名字 */
       var ae = voiceBase(a) === want ? 0 : 1, be = voiceBase(b) === want ? 0 : 1;
       if (ae !== be) return ae - be;
-      var ao = voiceOnline(a) ? 0 : 1, bo = voiceOnline(b) ? 0 : 1;
+      var ao = voiceOnline(a) ? 1 : 0, bo = voiceOnline(b) ? 1 : 0;
       if (ao !== bo) return ao - bo;
       return String(a.name || "").localeCompare(String(b.name || ""));
     });
@@ -3053,6 +3080,7 @@
   var playing = false;
   var paused = false;
   var ended = false;       /* 单条模式读完这一条：停住但留着播放条，可点上一条 / 下一条 / 重听 */
+  var failed = false;      /* TTS-EDGE-1226：所有语音都试过还是不出声 → 播放条留着，显示「朗读失败」，可点重试 */
   var dragging = false;
   var barEl = null;
   var els = {};
@@ -3212,11 +3240,16 @@
       if (els.title) els.title.textContent = active.title || "";
       if (els.count) els.count.textContent = (active.index + 1) + " / " + active.playlist.length;
       if (els.status) {
-        els.status.textContent = ended ? t("ttsDone", "已读完") : paused ? t("ttsPaused", "已暂停") : t("ttsReading", "朗读中");
+        els.status.textContent = failed ? t("ttsFail", "朗读失败，点重试") : ended ? t("ttsDone", "已读完") : paused ? t("ttsPaused", "已暂停") : t("ttsReading", "朗读中");
       }
       barEl.classList.toggle("is-playing", isPlaying);
+      /* 朗读失败时先把卡片上的「朗读中」小标摘掉（重试成功再挂回去） */
+      if (active.card) {
+        if (failed) active.card.removeAttribute("data-tts-badge");
+        else active.card.setAttribute("data-tts-badge", t("ttsReading", "朗读中"));
+      }
       if (els.toggle) {
-        var tl = ended ? t("ttsReplay", "重听") : paused ? t("ttsPlay", "继续") : t("ttsPause", "暂停");
+        var tl = (failed || ended) ? t("ttsReplay", "重听") : paused ? t("ttsPlay", "继续") : t("ttsPause", "暂停");
         els.toggle.setAttribute("aria-label", tl);
         els.toggle.setAttribute("title", tl);
       }
@@ -3291,32 +3324,64 @@
     }
   }
 
-  function speakChunk(delay) {
+  /* TTS-EDGE-1226：所有候选语音都试过仍不出声 → 不静悄悄关掉播放条，留着显示「朗读失败」
+     （再点播放键 = 重试；关掉 = 停止）。 */
+  function ttsFail() {
+    cancelCurrent();
+    paused = false;
+    ended = false;
+    failed = true;
+    updateUi();
+  }
+
+  /* 读当前这一句：语音按 voiceChoices 顺序一个个试，前一个没出声（onerror / 看门狗超时）自动换下一个 */
+  function speakAttempt(delay) {
     if (!active) return;
-    if (active.chunkIndex >= active.chunks.length) {
-      if (active.mode === "one") finishSingle();
-      else nextStory();
-      return;
-    }
     var myToken = token;
     var chunk = active.chunks[active.chunkIndex];
+    var cands = voiceChoices(active.bcp);
+    var idx = Math.min(active.voiceTry || 0, cands.length - 1);
+    var v = cands[idx];
     var u = new Utter(chunk);
     u.lang = active.bcp;
-    var v = pickVoice(active.bcp);
     if (v) u.voice = v;
     u.rate = prefRate || 1;
     u.pitch = 1;
     u.volume = 1;
     setProgress(active.cum[active.chunkIndex] / active.total);
+    var started = false, done = false, watch = 0;
+    function clearWatch() { if (watch) { clearTimeout(watch); watch = 0; } }
+    function retryNext() {
+      if (done || myToken !== token || !active) return;
+      done = true;
+      clearWatch();
+      u.onstart = u.onend = u.onerror = u.onboundary = null;
+      if (utter === u) utter = null;
+      try { synth.cancel(); } catch (e) {}
+      if (idx + 1 < cands.length) {
+        active.voiceTry = idx + 1;
+        /* 给引擎一点时间清场再开口（Edge 连续 cancel→speak 太快会吞掉第一句） */
+        setTimeout(function () { if (myToken === token && active) speakAttempt(40); }, 90);
+      } else {
+        ttsFail();
+      }
+    }
+    u.onstart = function () {
+      if (myToken !== token || done) return;
+      started = true;
+      clearWatch();
+    };
     u.onboundary = function (e) {
-      if (myToken !== token || !active) return;
+      if (myToken !== token || !active || done) return;
       if (typeof e.charIndex === "number" && e.charIndex >= 0) {
         var frac = (active.cum[active.chunkIndex] + Math.min(e.charIndex, chunk.length)) / active.total;
         setProgress(frac);
       }
     };
     u.onend = function () {
-      if (myToken !== token || !active) return;
+      if (myToken !== token || !active || done) return;
+      done = true;
+      clearWatch();
       utter = null;
       active.chunkIndex++;
       if (active.chunkIndex >= active.chunks.length) {
@@ -3330,21 +3395,39 @@
       }
     };
     u.onerror = function (e) {
-      if (myToken !== token) return;
+      if (myToken !== token || done) return;
       var err = e && e.error ? e.error : "";
-      if (err === "interrupted" || err === "canceled") return;
-      stopPlayback();
+      if (err === "interrupted" || err === "canceled") return;  /* 我们自己 cancel 的，不算失败 */
+      retryNext();
     };
     utter = u;
     playing = true;
     paused = false;
+    failed = false;
     updateUi();
     var go = function () {
-      if (myToken !== token) return;
-      try { synth.speak(u); } catch (e) { stopPlayback(); }
+      if (myToken !== token || done) return;
+      try { synth.speak(u); } catch (e) { retryNext(); return; }
+      /* 看门狗：等太久还没开口（在线语音断网 / 引擎卡住）→ 当这个语音不出声，换下一个 */
+      clearWatch();
+      watch = setTimeout(function () {
+        if (myToken !== token || done || started) return;
+        retryNext();
+      }, voiceOnline(v) ? 6000 : 3400);
     };
     if (delay) setTimeout(go, delay);
     else go();
+  }
+
+  function speakChunk(delay) {
+    if (!active) return;
+    if (active.chunkIndex >= active.chunks.length) {
+      if (active.mode === "one") finishSingle();
+      else nextStory();
+      return;
+    }
+    active.voiceTry = 0;   /* 新的一句：从头按候选顺序试 */
+    speakAttempt(delay || 0);
   }
 
   function loadStory(idx, startChunk, delay) {
@@ -3373,13 +3456,23 @@
     active.cum = st.cum;
     active.total = st.total;
     active.chunkIndex = Math.max(0, Math.min(startChunk || 0, st.chunks.length - 1));
+    failed = false;
     markReading(card);
     showBar();
     setProgress(active.cum[active.chunkIndex] / active.total);
+    /* TTS-EDGE-1226：卡片本来就在视野里（点了它自己的小喇叭）就别滚屏，免得像「跳去打开文章」；
+       只有读的卡片在屏幕外（自动下一条）才滚到中间 */
+    var inView = false;
     try {
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
-    } catch (e) {
-      try { card.scrollIntoView(); } catch (e2) {}
+      var rc = card.getBoundingClientRect();
+      inView = rc.top >= 84 && rc.bottom <= window.innerHeight - 110;
+    } catch (e) {}
+    if (!inView) {
+      try {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (e2) {
+        try { card.scrollIntoView(); } catch (e3) {}
+      }
     }
     speakChunk(delay || 0);
   }
@@ -3392,6 +3485,7 @@
     cancelCurrent();
     paused = false;
     ended = false;
+    failed = false;
     var useMode = mode === "all" || mode === "one" ? mode : prefMode;
     prefMode = useMode;
     savePref("ttsMode", prefMode);
@@ -3421,6 +3515,7 @@
       cancelCurrent();
       paused = false;
       ended = false;
+      failed = false;
       loadStory(active.index + 1, 0, 40);
     } else {
       stopPlayback();
@@ -3432,6 +3527,7 @@
     cancelCurrent();
     paused = false;
     ended = false;
+    failed = false;
     if (active.index > 0) loadStory(active.index - 1, 0, 40);
     else loadStory(0, 0, 40);
   }
@@ -3448,6 +3544,7 @@
     var wasPaused = paused;
     cancelCurrent();
     ended = false;
+    failed = false;
     active.chunkIndex = idx;
     setProgress(active.cum[idx] / active.total);
     if (wasPaused) {
@@ -3462,12 +3559,13 @@
 
   function togglePause() {
     if (!active) return;
-    if (ended) {
-      /* 读完这一条后按「重听」：本条从头再读 */
+    if (ended || failed) {
+      /* 读完这一条后按「重听」：本条从头再读；朗读失败后按「重试」：从这一句再试 */
+      if (ended) { active.chunkIndex = 0; setProgress(0); }
       ended = false;
+      failed = false;
       paused = false;
-      active.chunkIndex = 0;
-      setProgress(0);
+      active.voiceTry = 0;
       speakChunk(60);
       return;
     }
@@ -3488,6 +3586,7 @@
     paused = false;
     playing = false;
     ended = false;
+    failed = false;
     Array.prototype.forEach.call(sec.querySelectorAll(".ncard.is-reading"), function (c) {
       c.classList.remove("is-reading");
       c.removeAttribute("data-tts-badge");
@@ -3536,9 +3635,28 @@
     startPlaylist(list, 0, "all");
   });
 
-  /* 单条按钮（事件委托，卡片都是链接，必须拦住默认跳转） */
+  /* 单条按钮（事件委托，卡片都是链接，必须拦住默认跳转）
+     TTS-EDGE-1226：小喇叭是圆角圆点，点在圆点边角 / 旁边几像素在 Edge 里会漏到外层 <a> 上直接打开文章
+     → 这里把「鼠标点在喇叭图标外圈 8px 以内」也算点喇叭，一律拦住不跳转、直接朗读。 */
+  function speakTarget(e) {
+    var t = e.target;
+    var b = t && t.closest ? t.closest(".nspk") : null;
+    if (b) return b;
+    if (e.type !== "click") return null;
+    if (typeof e.clientX !== "number" || typeof e.clientY !== "number") return null;
+    var card = t && t.closest ? t.closest(".ncard") : null;
+    if (!card) return null;
+    var s = card.querySelector(".nspk");
+    if (!s) return null;
+    var r = s.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    /* 左边是「时间」文字（隔 5px），左边只放宽 3px，其余方向放宽 8px */
+    if (e.clientX >= r.left - 3 && e.clientX <= r.right + 8 &&
+        e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8) return s;
+    return null;
+  }
   function onSpeakActivate(e) {
-    var b = e.target && e.target.closest ? e.target.closest(".nspk") : null;
+    var b = e.type === "keydown" ? (e.target && e.target.closest ? e.target.closest(".nspk") : null) : speakTarget(e);
     if (!b) return;
     if (e.type === "keydown" && !(e.key === "Enter" || e.key === " " || e.key === "Spacebar")) return;
     e.preventDefault();

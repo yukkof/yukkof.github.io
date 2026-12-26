@@ -5515,6 +5515,7 @@ body.home .ncard-lead .ntag { font-size: 12.5px; }
 
 /* 卡片「来源 · 时间」右手边的单独朗读小喇叭（12-25 晚从缩略图上挪到元信息行） */
 .nspk {
+  position: relative;   /* TTS-EDGE-1226：给 ::before 放热区 */
   flex: none;
   width: 22px;
   height: 22px;
@@ -5539,6 +5540,16 @@ body.home .ncard-lead .ntag { font-size: 12.5px; }
 
 .nspk:focus-visible {
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+}
+
+/* TTS-EDGE-1226：圆形喇叭的热区放大成方块（含圆角死角 + 外圈）——
+   点在圆点边上 / 边角也算点喇叭，不会漏到外层卡片链接上把文章打开。
+   左边只扩 2px（左边 5px 外是「时间」文字，不能抢它的点击），上 / 下 / 右各扩 6px */
+.nspk::before {
+  content: "";
+  position: absolute;
+  inset: -6px -6px -6px -2px;
+  border-radius: 8px;
 }
 
 .nspk svg {

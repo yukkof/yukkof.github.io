@@ -821,3 +821,20 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   · 页脚小字标 .footer-brand 同款渐变墨色 + 迷你渐变光标（::after，0.82em 高）；宽度 fit-content。
   · 手机 / 380px 以下沿用原来的字号覆写；prefers-reduced-motion 下光标动画和字标过渡全停。
   · 改的文件：assets/site.css（替换原「第七轮 新品牌」字标段）；模板 / build.py 不用动，全站 9 个页面自动生效。
+
+
+【2026-12-26 第四十一次：Edge 点小喇叭变成打开文章 / 朗读不出声（TTS-EDGE-1226）】
+  · 原因与修法：
+      1) 小喇叭 .nspk 是 22px 圆点、圆角死角 + 边缘在 Edge 里点下去会漏到外层 <a class="ncard"> 上直接打开文章：
+         ① CSS 给 .nspk 加 position:relative + ::before 热区，上/下/右扩 6px、左扩 2px（左边 5px 外是「时间」文字，不抢它）；
+         ② JS speakTarget()：click 坐标落在喇叭外圈（左 3px、其余 8px）以内，就算没点中图标也当点喇叭——preventDefault + 朗读，不跳文章。
+         实测：点圆点左上角圆角死角 1px → 不弹文章、正常朗读；点「时间」文字仍正常打开文章。
+      2) 默认语音改成「本地优先、在线兜底」：Edge 的在线 Natural 语音在部分网络下点了不出声 →
+         voiceChoices()（用户选定 → 本地精确 → 本地同语族 → 在线精确 → 在线同语族 → 系统默认）逐个试；
+         onerror（非 interrupted/canceled）或看门狗超时（本地 3.4s / 在线 6s 还没开口）自动换下一个候选。
+      3) 所有候选都不出声：不静悄悄关掉播放条，显示「朗读失败，点重试」，点播放键重试当前句；卡片「朗读中」小标同时摘掉。
+      4) 语音下拉列表同样本地排前；自动重试不换用户手动选的语音（选中项仍排第一）。
+      5) 滚屏：只有读到不在视野里的卡片才 scrollIntoView（自动下一条），点卡片自己的喇叭不再滚屏，避免像「跳去打开文章」。
+  · 其它：TTS_FAIL_I18N 补 10 语种 + 繁中「朗读失败」文案；togglePause() 支持 ended/failed 都从当前句重读；
+    startPlaylist / loadStory / nextStory / prevStory / seekTo / stopPlayback 都重置 failed。
+  · 改的文件：assets/site.js（语音选择 + speakAttempt + ttsFail + speakTarget + 滚屏）、assets/site.css（.nspk::before 热区）。
