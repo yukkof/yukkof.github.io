@@ -1119,8 +1119,13 @@
     });
     menu.querySelectorAll(".lang-opt").forEach(function (o) {
       o.addEventListener("click", function () {
-        onChange(o.getAttribute("data-lang") || "zh");
+        /* LANG-POP-1226：先关菜单再换语言——就算换语言时哪段脚本报错，菜单也不会留在页面上 */
         setOpen(false);
+        try {
+          onChange(o.getAttribute("data-lang") || "zh-hans");
+        } catch (err) {
+          setTimeout(function () { throw err; }, 0);
+        }
       });
     });
   }
@@ -1142,23 +1147,24 @@
     }
     /* 带语言下拉的内页（新闻详情页）：和首页同一套 10 语种界面 */
     if (document.getElementById("lang-pick")) {
-      applyHomeLang(pickLang());
+      /* LANG-POP-1226：先把下拉接好（初始一定关着），再套语言，避免开头出错时菜单一直挂着 */
       wireLangPick(function (code) {
         localStorage.setItem("lang", code);
         applyDocLang(code === "en" ? "en" : "zh");
         applyHomeLang(code);
       });
+      try { applyHomeLang(pickLang()); } catch (e1) {}
     }
   } else {
     var homeLang = pickLang();
-    applyHomeLang(homeLang);
-
+    /* LANG-POP-1226：先接好下拉（初始一定关着），再套语言，避免开头出错时菜单一直挂着 */
     wireLangPick(function (code) {
       homeLang = code;
       localStorage.setItem("lang", code);
       applyHomeLang(homeLang);
       if (window.__newsSetEdition) window.__newsSetEdition(homeLang);
     });
+    try { applyHomeLang(homeLang); } catch (e2) {}
   }
 })();
 

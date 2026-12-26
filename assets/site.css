@@ -2088,13 +2088,15 @@ body.home .nav {
   transform: rotate(180deg);
 }
 
+/* LANG-POP-1226：菜单默认就是隐藏的，只有 .lang-pick.open 才显示——
+   页面刚打开 / 脚本还没跑完（或脚本出错）时，下拉菜单绝不会先弹出来盖住页面 */
 .lang-pick-menu {
   position: absolute;
   right: 0;
   top: calc(100% + 8px);
   min-width: 172px;
   padding: 6px;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 1px;
   border: 1px solid var(--border);
@@ -2102,6 +2104,10 @@ body.home .nav {
   background: var(--bg);
   box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.45);
   z-index: 95;
+}
+
+.lang-pick.open .lang-pick-menu {
+  display: flex;
 }
 
 [data-theme="light"] .lang-pick-menu {

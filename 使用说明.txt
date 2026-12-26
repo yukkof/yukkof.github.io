@@ -838,3 +838,13 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   · 其它：TTS_FAIL_I18N 补 10 语种 + 繁中「朗读失败」文案；togglePause() 支持 ended/failed 都从当前句重读；
     startPlaylist / loadStory / nextStory / prevStory / seekTo / stopPlayback 都重置 failed。
   · 改的文件：assets/site.js（语音选择 + speakAttempt + ttsFail + speakTarget + 滚屏）、assets/site.css（.nspk::before 热区）。
+
+【第四十二次修改 · 2026-12-26 晚 · 语言下拉不再自己弹出来（LANG-POP-1226）】
+  · 问题：打开页面时，右上角「语言选择」的下拉菜单会先整块摊开盖在页面上（脚本跑完才收）。
+  · 根因：4 个模板的 #lang-pick-menu 没写 hidden，CSS 默认又是 display:flex，只有等 site.js 的 wireLangPick() 执行才收起；
+    脚本还没下完 / 下慢了 / 执行前出错时，菜单就一直开着。
+  · 修复：
+    1) templates/index.html、apps.html、contact.html、news.html：<div class="lang-pick-menu" ... hidden>。
+    2) assets/site.css：.lang-pick-menu 默认 display:none，只有 .lang-pick.open .lang-pick-menu 才 display:flex（双保险，脚本没跑也不显示）。
+    3) assets/site.js：wireLangPick 选语言时「先关菜单再换语言」（try/catch 里再 onChange）；首页 / 内页都改成先接下拉、再套语言。
+  · 改的文件：上面的 4 个模板 + assets/site.css + assets/site.js（重新 build 后 24 个 html 的 css/js 版本号跟着更新）。
