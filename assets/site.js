@@ -1,8 +1,32 @@
+/* STORAGE-SAFE-1226（12-26 晚）：Edge / Chrome 设了「阻止所有 Cookie（和网站数据）」或禁用站点数据时，
+   访问 localStorage 会直接抛 SecurityError（Access is denied for this document）。
+   以前 site.js 第 5 行就读 localStorage("theme")，一报错整份 site.js 当场停摆——
+   表现为：Edge 里点新闻小喇叭没声、直接打开文章（点击拦截没绑上），领域筛选 / 切语言 / 主题也都不动。
+   这里统一包一层永不抛错的存储壳：能用就照常用，不能用就当「没有记忆」，其它功能全部照常跑。 */
+var __ykStore = (function () {
+  try {
+    var s = window.localStorage;
+    var k = "__yk_probe__";
+    s.setItem(k, "1");
+    s.removeItem(k);
+    return {
+      get: function (key) { try { return s.getItem(key); } catch (e) { return null; } },
+      set: function (key, val) { try { s.setItem(key, val); } catch (e) {} },
+      remove: function (key) { try { s.removeItem(key); } catch (e) {} }
+    };
+  } catch (e) {
+    return {
+      get: function () { return null; },
+      set: function () {},
+      remove: function () {}
+    };
+  }
+})();
 (function () {
   var root = document.documentElement;
 
   /* ---------------- 主题 ---------------- */
-  var stored = localStorage.getItem("theme");
+  var stored = __ykStore.get("theme");
   if (stored === "light" || stored === "dark") {
     root.setAttribute("data-theme", stored);
   } else {
@@ -25,7 +49,7 @@
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
+      __ykStore.set("theme", next);
       syncTheme();
     });
   }
@@ -939,7 +963,7 @@
 
   function pickLang() {
     var saved = "";
-    try { saved = localStorage.getItem("lang") || ""; } catch (e) {}
+    try { saved = __ykStore.get("lang") || ""; } catch (e) {}
     if (saved === "zh") saved = "zh-hans";
     return I18N[saved] ? saved : "zh-hans";
   }
@@ -1131,7 +1155,7 @@
   }
 
   if (!isHome) {
-    var savedDoc = localStorage.getItem("lang");
+    var savedDoc = __ykStore.get("lang");
     var docLang = savedDoc === "en" ? "en" : "zh";
     applyDocLang(docLang);
     var sw = document.getElementById("lang-switch");
@@ -1139,7 +1163,7 @@
       sw.querySelectorAll("button").forEach(function (b) {
         b.addEventListener("click", function () {
           docLang = b.dataset.lang === "en" ? "en" : "zh";
-          localStorage.setItem("lang", docLang);
+          __ykStore.set("lang", docLang);
           applyDocLang(docLang);
           applyFilter();
         });
@@ -1149,7 +1173,7 @@
     if (document.getElementById("lang-pick")) {
       /* LANG-POP-1226：先把下拉接好（初始一定关着），再套语言，避免开头出错时菜单一直挂着 */
       wireLangPick(function (code) {
-        localStorage.setItem("lang", code);
+        __ykStore.set("lang", code);
         applyDocLang(code === "en" ? "en" : "zh");
         applyHomeLang(code);
       });
@@ -1160,7 +1184,7 @@
     /* LANG-POP-1226：先接好下拉（初始一定关着），再套语言，避免开头出错时菜单一直挂着 */
     wireLangPick(function (code) {
       homeLang = code;
-      localStorage.setItem("lang", code);
+      __ykStore.set("lang", code);
       applyHomeLang(homeLang);
       if (window.__newsSetEdition) window.__newsSetEdition(homeLang);
     });
@@ -1192,9 +1216,9 @@
      · 某个语言版本里自选领域一个都没有时，自动按「全部领域」处理，绝不白屏。 */
   var PICK_KEY = "yukkofTopicsPick";
   var customTopics = null;
-  try { localStorage.removeItem("yukkofTopicsOff"); } catch (e0) {}   /* 上一版多选留下的旧键，清掉 */
+  try { __ykStore.remove("yukkofTopicsOff"); } catch (e0) {}   /* 上一版多选留下的旧键，清掉 */
   try {
-    var savedPick = JSON.parse(localStorage.getItem(PICK_KEY) || "null");
+    var savedPick = JSON.parse(__ykStore.get(PICK_KEY) || "null");
     if (Object.prototype.toString.call(savedPick) === "[object Array]") {
       var arrPick = [];
       savedPick.forEach(function (id) {
@@ -1206,8 +1230,8 @@
   } catch (e2) { customTopics = null; }
   function savePick() {
     try {
-      if (customTopics && customTopics.length) localStorage.setItem(PICK_KEY, JSON.stringify(customTopics));
-      else localStorage.removeItem(PICK_KEY);
+      if (customTopics && customTopics.length) __ykStore.set(PICK_KEY, JSON.stringify(customTopics));
+      else __ykStore.remove(PICK_KEY);
     } catch (e3) {}
   }
   function panelTopics(panel) {
@@ -1796,7 +1820,7 @@
 
   /* 首屏：跟着整站语言走（页面语言 = 新闻版本） */
   var savedLang = "";
-  try { savedLang = localStorage.getItem("lang") || ""; } catch (e) {}
+  try { savedLang = __ykStore.get("lang") || ""; } catch (e) {}
   if (savedLang === "zh") savedLang = "zh-hans";
   var startEd = T[savedLang] && panelOf(savedLang) ? savedLang : panels[0].getAttribute("data-ed");
   setEdition(startEd);
@@ -2165,7 +2189,7 @@
      非中文新闻、或界面选的是其它语种时不转，原样显示。 */
   function uiLang() {
     var saved = "";
-    try { saved = localStorage.getItem("lang") || ""; } catch (e) {}
+    try { saved = __ykStore.get("lang") || ""; } catch (e) {}
     if (saved === "zh") saved = "zh-hans";
     return saved || "zh-hans";
   }
@@ -2548,18 +2572,18 @@
   var pop = null, view = "form";
 
   function load() {
-    try { state.token = localStorage.getItem(K_TOK) || ""; } catch (e) {}
-    try { state.user = JSON.parse(localStorage.getItem(K_USR) || "null"); } catch (e) {}
+    try { state.token = __ykStore.get(K_TOK) || ""; } catch (e) {}
+    try { state.user = JSON.parse(__ykStore.get(K_USR) || "null"); } catch (e) {}
     if (!state.token) state.user = null;
   }
   function save() {
     try {
       if (state.token) {
-        localStorage.setItem(K_TOK, state.token);
-        localStorage.setItem(K_USR, JSON.stringify(state.user || {}));
+        __ykStore.set(K_TOK, state.token);
+        __ykStore.set(K_USR, JSON.stringify(state.user || {}));
       } else {
-        localStorage.removeItem(K_TOK);
-        localStorage.removeItem(K_USR);
+        __ykStore.remove(K_TOK);
+        __ykStore.remove(K_USR);
       }
     } catch (e) {}
   }
@@ -2568,7 +2592,7 @@
   function D() {
     if (window.__i18n) return window.__i18n;
     var m = window.__I18N || {}, l = "zh";
-    try { l = localStorage.getItem("lang") || "zh"; } catch (e) {}
+    try { l = __ykStore.get("lang") || "zh"; } catch (e) {}
     return m[l] || m.zh || {};
   }
   function T(k, fb) { var v = D()[k]; return v == null ? fb : v; }
@@ -3007,7 +3031,7 @@
       }
     } catch (e) {}
     var lang = "";
-    try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
+    try { lang = __ykStore.get("lang") || ""; } catch (e) {}
     if (!lang) {
       var dl = (document.documentElement.getAttribute("lang") || "").slice(0, 2).toLowerCase();
       if (dl) lang = dl;
@@ -3069,10 +3093,10 @@
   var prefVoice = "";
   var prefMode = "one"; /* TTS-MODE-1226：默认单条（播完停住），可在播放条里切成「自动下一条」 */
   try {
-    var sr = parseFloat(localStorage.getItem("ttsRate") || "1");
+    var sr = parseFloat(__ykStore.get("ttsRate") || "1");
     if (isFinite(sr) && sr > 0) prefRate = sr;
-    prefVoice = localStorage.getItem("ttsVoice") || "";
-    prefMode = localStorage.getItem("ttsMode") === "all" ? "all" : "one";
+    prefVoice = __ykStore.get("ttsVoice") || "";
+    prefMode = __ykStore.get("ttsMode") === "all" ? "all" : "one";
   } catch (e) {}
   var RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 
@@ -3254,7 +3278,7 @@
   var els = {};
 
   function savePref(k, v) {
-    try { localStorage.setItem(k, v); } catch (e) {}
+    try { __ykStore.set(k, v); } catch (e) {}
   }
 
   function ensureBar() {
