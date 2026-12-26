@@ -90,7 +90,7 @@ var __ykStore = (function () {
       newsTitle: "科技新鲜事", latest: "最新报道", all: "全部", more: "展开更多",
       ttsPlayAll: "朗读新闻", ttsListen: "朗读这条新闻", ttsPause: "暂停", ttsPlay: "继续",
       ttsPrev: "上一条", ttsNext: "下一条", ttsStop: "停止朗读", ttsReading: "朗读中", ttsPaused: "已暂停",
-      ttsDone: "已读完", ttsReplay: "重听", ttsMode: "播放", ttsModeAll: "自动下一条", ttsModeOne: "只播这一条", ttsVoice: "声音", ttsRate: "语速", ttsVoiceAuto: "自动（跟随系统）", ttsOnline: "在线", ttsLocal: "本地",
+      ttsDone: "已读完", ttsReplay: "重听", ttsMode: "播放", ttsModeAll: "自动下一条", ttsModeOne: "只播这一条", ttsVoice: "声音", ttsRate: "语速", ttsVoiceAuto: "自动（优先在线）", ttsOnline: "在线", ttsLocal: "本地",
       empty: "这个版本暂时没抓到新闻，稍后再来看看。",
       note: "新闻的标题、作者、摘要、配图均来自各媒体公开的 RSS，或文章页公开的分享图（og:image），版权归原作者及来源媒体所有。配图直接引用原始图片地址，本站不下载、不转存；没有配图的条目不收录。若来源方希望下架某条，请联系 {email}，会马上处理。",
       sourcesLink: "查看全部 {m} 家来源与版权说明 →",
@@ -811,12 +811,12 @@ var __ykStore = (function () {
     "zh-hant": {
       ttsPlayAll: "朗讀新聞", ttsListen: "朗讀這條新聞", ttsPause: "暫停", ttsPlay: "繼續",
       ttsPrev: "上一條", ttsNext: "下一條", ttsStop: "停止朗讀", ttsReading: "朗讀中", ttsPaused: "已暫停",
-      ttsDone: "已讀完", ttsReplay: "重聽", ttsMode: "播放", ttsModeAll: "自動下一條", ttsModeOne: "只播這一條", ttsVoice: "聲音", ttsRate: "語速", ttsVoiceAuto: "自動（跟隨系統）", ttsOnline: "線上", ttsLocal: "本機"
+      ttsDone: "已讀完", ttsReplay: "重聽", ttsMode: "播放", ttsModeAll: "自動下一條", ttsModeOne: "只播這一條", ttsVoice: "聲音", ttsRate: "語速", ttsVoiceAuto: "自動（優先線上）", ttsOnline: "線上", ttsLocal: "本機"
     },
     en: {
       ttsPlayAll: "Listen to news", ttsListen: "Listen to this story", ttsPause: "Pause", ttsPlay: "Resume",
       ttsPrev: "Previous", ttsNext: "Next", ttsStop: "Stop reading", ttsReading: "Reading", ttsPaused: "Paused",
-      ttsDone: "Finished", ttsReplay: "Replay", ttsMode: "Play", ttsModeAll: "Auto next", ttsModeOne: "This one only", ttsVoice: "Voice", ttsRate: "Speed", ttsVoiceAuto: "Auto (system default)", ttsOnline: "Online", ttsLocal: "Local"
+      ttsDone: "Finished", ttsReplay: "Replay", ttsMode: "Play", ttsModeAll: "Auto next", ttsModeOne: "This one only", ttsVoice: "Voice", ttsRate: "Speed", ttsVoiceAuto: "Auto (online first)", ttsOnline: "Online", ttsLocal: "Local"
     },
     ja: {
       ttsPlayAll: "ニュースを読み上げ", ttsListen: "この記事を読み上げ", ttsPause: "一時停止", ttsPlay: "再開",
@@ -3111,47 +3111,47 @@ var __ykStore = (function () {
     if (barEl) fillVoiceSel(active ? active.bcp : "zh-CN", true);
   }
 
-  /* TTS-EDGE-1226：语音排序改成「本地（离线）优先，在线兜底」——
-     Edge / Chrome 的「在线 Natural」语音在部分网络（公司代理、断外网）下点了不出声，
-     本地系统语音永远能读；想要在线音色仍可在播放条「声音」下拉里手动选（选了会排第一）。 */
+  /* TTS-AUTO-ONLINE-1226（12-26 晚）：自动 = 优先在线语音（Edge Online Natural / Chrome Google 语音），
+     没有在线才退回本地；用户手动选定的语音永远第一个用、下拉框也永远显示他选的那个（不再跳回「自动」）。
+     某个声音这次没出声（onerror / 看门狗超时）只在本轮朗读里临时排到最后，下次重新开读 / 重新选它会再试。 */
+  var badVoices = [];
   function voiceBase(v) {
     return String((v && v.lang) || "").replace("_", "-").toLowerCase();
   }
   function voiceOnline(v) { return v && v.localService === false; }
+  function findVoice(uri) {
+    if (!uri) return null;
+    if (!voices.length) loadVoices();
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].voiceURI === uri) return voices[i];
+    }
+    return null;
+  }
+  function isBadVoice(v) { return !!(v && badVoices.indexOf(v.voiceURI) >= 0); }
   function pickVoice(bcp) {
     if (!voices.length) loadVoices();
-    var want = (bcp || "zh-CN").toLowerCase(), base = want.split("-")[0];
-    var i, v, vl;
-    if (prefVoice) {
-      for (i = 0; i < voices.length; i++) {
-        v = voices[i];
-        if (v.voiceURI === prefVoice && voiceBase(v).split("-")[0] === base) return v;
-      }
-    }
+    var pv = findVoice(prefVoice);
+    if (pv && !isBadVoice(pv)) return pv;
     return voiceChoices(bcp)[0] || null;
   }
 
-  /* TTS-EDGE-1226：这个语种能用的语音顺序（去重）：
-     用户选定的 → 本地精确 → 本地同语族 → 在线精确 → 在线同语族 → 其它任何语音 → null（系统默认）。
-     前一个不出声（onerror / 3 秒还没开口）就自动换下一个，保证点了喇叭一定读得出来。 */
+  /* TTS-AUTO-ONLINE-1226：这个语种能用的语音顺序（去重）：
+     用户选定的 → 在线精确 → 在线同语族 → 本地精确 → 本地同语族 → 其它任何语音 → null（系统默认）。
+     自动就是「优先在线，没有在线才本地」；前一个不出声（onerror / 看门狗超时）就自动换下一个，保证点了喇叭一定读得出来。 */
   function voiceChoices(bcp) {
     if (!voices.length) loadVoices();
     var want = String(bcp || "zh-CN").toLowerCase(), base = want.split("-")[0];
     var out = [];
     function push(v) { if (v && out.indexOf(v) < 0) out.push(v); }
     var i, v, vl;
-    if (prefVoice) {
-      for (i = 0; i < voices.length; i++) {
-        v = voices[i];
-        if (v.voiceURI === prefVoice && voiceBase(v).split("-")[0] === base) { push(v); break; }
-      }
-    }
-    for (i = 0; i < voices.length; i++) { v = voices[i]; if (voiceBase(v) === want && !voiceOnline(v)) push(v); }
-    for (i = 0; i < voices.length; i++) { v = voices[i]; vl = voiceBase(v); if (vl !== want && vl.split("-")[0] === base && !voiceOnline(v)) push(v); }
-    for (i = 0; i < voices.length; i++) { v = voices[i]; if (voiceBase(v) === want && voiceOnline(v)) push(v); }
-    for (i = 0; i < voices.length; i++) { v = voices[i]; vl = voiceBase(v); if (vl !== want && vl.split("-")[0] === base && voiceOnline(v)) push(v); }
+    var pv = findVoice(prefVoice);
+    if (pv && !isBadVoice(pv)) push(pv);
+    for (i = 0; i < voices.length; i++) { v = voices[i]; if (!isBadVoice(v) && voiceOnline(v) && voiceBase(v) === want) push(v); }
+    for (i = 0; i < voices.length; i++) { v = voices[i]; vl = voiceBase(v); if (!isBadVoice(v) && voiceOnline(v) && vl !== want && vl.split("-")[0] === base) push(v); }
+    for (i = 0; i < voices.length; i++) { v = voices[i]; if (!isBadVoice(v) && !voiceOnline(v) && voiceBase(v) === want) push(v); }
+    for (i = 0; i < voices.length; i++) { v = voices[i]; vl = voiceBase(v); if (!isBadVoice(v) && !voiceOnline(v) && vl !== want && vl.split("-")[0] === base) push(v); }
     if (!out.length) {
-      for (i = 0; i < voices.length; i++) push(voices[i]);
+      for (i = 0; i < voices.length; i++) { v = voices[i]; if (!isBadVoice(v)) push(v); }
     }
     out.push(null);
     return out;
@@ -3164,10 +3164,10 @@ var __ykStore = (function () {
     var base = want.split("-")[0];
     var same = [], other = [];
     var arr = voices.slice().sort(function (a, b) {
-      /* TTS-EDGE-1226：同语种精确匹配排最前 → 本地语音 → 在线语音 → 名字 */
+      /* TTS-AUTO-ONLINE-1226：同语种精确匹配排最前 → 在线语音 → 本地语音 → 名字 */
       var ae = voiceBase(a) === want ? 0 : 1, be = voiceBase(b) === want ? 0 : 1;
       if (ae !== be) return ae - be;
-      var ao = voiceOnline(a) ? 1 : 0, bo = voiceOnline(b) ? 1 : 0;
+      var ao = voiceOnline(a) ? 0 : 1, bo = voiceOnline(b) ? 0 : 1;
       if (ao !== bo) return ao - bo;
       return String(a.name || "").localeCompare(String(b.name || ""));
     });
@@ -3188,17 +3188,21 @@ var __ykStore = (function () {
     while (sel.firstChild) sel.removeChild(sel.firstChild);
     var o0 = document.createElement("option");
     o0.value = "";
-    o0.textContent = t("ttsVoiceAuto", "自动（跟随系统）");
+    o0.textContent = t("ttsVoiceAuto", "自动（优先在线）");
     sel.appendChild(o0);
     var list = voiceList(bcp);
     var has = false;
-    list.forEach(function (v) {
+    function addVoiceOpt(v) {
       var o = document.createElement("option");
       o.value = v.voiceURI;
       o.textContent = String(v.name || v.voiceURI) + (voiceOnline(v) ? " · " + t("ttsOnline", "在线") : " · " + t("ttsLocal", "本地"));
       if (v.voiceURI === prefVoice) has = true;
       sel.appendChild(o);
-    });
+    }
+    list.forEach(addVoiceOpt);
+    /* TTS-AUTO-ONLINE-1226：已选语音即使不在当前语种列表里也固定补进下拉并选中——绝不跳回「自动」 */
+    var pvSel = findVoice(prefVoice);
+    if (pvSel && !has) addVoiceOpt(pvSel);
     sel.value = has ? prefVoice : "";
   }
 
@@ -3367,6 +3371,10 @@ var __ykStore = (function () {
     els.voice.addEventListener("change", function () {
       prefVoice = this.value || "";
       savePref("ttsVoice", prefVoice);
+      if (prefVoice) {
+        var bi = badVoices.indexOf(prefVoice);
+        if (bi >= 0) badVoices.splice(bi, 1);
+      }
       reapplyLive();
     });
 
@@ -3532,8 +3540,17 @@ var __ykStore = (function () {
     var myToken = token;
     var chunk = active.chunks[active.chunkIndex];
     var cands = voiceChoices(active.bcp);
-    var idx = Math.min(active.voiceTry || 0, cands.length - 1);
-    var v = cands[idx];
+    /* TTS-AUTO-ONLINE-1226：按「这一句试过哪些声音」挑下一个候选，而不是拿会变的列表下标去推
+       （坏声音被移出候选列表后下标会错位、跳过下一个在线语音） */
+    var tried = active.tried || (active.tried = []);
+    var v = null, vkey = "__default__";
+    var idx = 0;
+    for (; idx < cands.length; idx++) {
+      var cv = cands[idx];
+      var ck = cv ? (cv.voiceURI || cv.name) : "__default__";
+      if (tried.indexOf(ck) < 0) { v = cv; vkey = ck; break; }
+    }
+    if (idx >= cands.length) { ttsFail(); return; }
     var u = new Utter(chunk);
     u.lang = active.bcp;
     if (v) u.voice = v;
@@ -3550,8 +3567,15 @@ var __ykStore = (function () {
       u.onstart = u.onend = u.onerror = u.onboundary = null;
       if (utter === u) utter = null;
       try { synth.cancel(); } catch (e) {}
-      if (idx + 1 < cands.length) {
-        active.voiceTry = idx + 1;
+      if (tried.indexOf(vkey) < 0) tried.push(vkey);
+      /* 这个声音本轮不出声：临时记坏（下次重读 / 手动重选会再试），本句换下一个候选 */
+      if (v && v.voiceURI && badVoices.indexOf(v.voiceURI) < 0) badVoices.push(v.voiceURI);
+      var more = false;
+      for (var ci = 0; ci < cands.length; ci++) {
+        var ck2 = cands[ci] ? (cands[ci].voiceURI || cands[ci].name) : "__default__";
+        if (tried.indexOf(ck2) < 0) { more = true; break; }
+      }
+      if (more) {
         /* 给引擎一点时间清场再开口（Edge 连续 cancel→speak 太快会吞掉第一句） */
         setTimeout(function () { if (myToken === token && active) speakAttempt(40); }, 90);
       } else {
@@ -3619,6 +3643,7 @@ var __ykStore = (function () {
       return;
     }
     active.voiceTry = 0;   /* 新的一句：从头按候选顺序试 */
+    active.tried = [];     /* TTS-AUTO-ONLINE-1226：新的一句清空「这一句试过的声音」 */
     speakAttempt(delay || 0);
   }
 
@@ -3675,6 +3700,7 @@ var __ykStore = (function () {
     });
     if (!list.length) return;
     cancelCurrent();
+    badVoices = [];   /* TTS-AUTO-ONLINE-1226：每次重新开读都从头按「选定的 → 在线 → 本地」再试 */
     paused = false;
     ended = false;
     failed = false;
@@ -3758,6 +3784,7 @@ var __ykStore = (function () {
       failed = false;
       paused = false;
       active.voiceTry = 0;
+      active.tried = [];
       speakChunk(60);
       return;
     }
