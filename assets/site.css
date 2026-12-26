@@ -788,28 +788,6 @@ body.home .nav {
   color: var(--fg);
 }
 
-.footer-wordmark {
-  margin-top: 54px;
-  font-size: clamp(46px, 10.5vw, 132px);
-  line-height: 0.9;
-  font-weight: 680;
-  letter-spacing: -0.055em;
-  text-align: center;
-  color: transparent;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--fg) 20%, transparent),
-    transparent 98%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-  overflow: hidden;
-  padding-bottom: 4px;
-}
-
 /* ---------------- 软件详情页 ---------------- */
 
 .detail {
@@ -1274,9 +1252,6 @@ body.home .nav {
   }
   .library {
     padding-top: 52px;
-  }
-  .footer-wordmark {
-    margin-top: 40px;
   }
 }
 
@@ -2679,22 +2654,6 @@ body.home .footer-links {
   color: var(--fg-2);
 }
 
-body.home .footer-wordmark {
-  margin-top: 38px;
-  font-size: clamp(78px, 17vw, 228px);
-  line-height: 0.8;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  color: var(--fg);
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  opacity: 0.06;
-}
-
-[data-theme="light"] body.home .footer-wordmark {
-  opacity: 0.055;
-}
-
 /* ---------- 阿语等从右往左 ---------- */
 [dir="rtl"] body.home .ed[dir="rtl"] .ntag,
 body.home .ed[dir="rtl"] .ntag {
@@ -3181,13 +3140,6 @@ body.home .side-store {
   border-radius: 2px;
   background: linear-gradient(180deg, #22d3ee 0%, #6366f1 52%, #a855f7 100%);
   vertical-align: -2px;
-}
-
-.footer-wordmark,
-body.home .footer-wordmark {
-  font-family: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  font-weight: 700;
-  letter-spacing: -0.06em;
 }
 
 /* ---------- 顶栏搜索按钮 ---------- */
@@ -6451,6 +6403,22 @@ body.home #news-topics .chip-all::after {
   bottom: 7px;
   width: 1px;
   background: var(--border-strong);
+}
+/* 「反选」：无方框的胶囊，紧跟在「全部」后面 */
+body.home #news-topics .chip-invert {
+  padding: 0 10px;
+  color: var(--fg-2);
+}
+body.home #news-topics .chip-invert:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+  background: var(--surface-2) !important;
+}
+/* TOPIC-SINGLE-1226：小方框的点按热区放大一点（手机上好点中），方框本身 14px 不变 */
+body.home #news-topics .chip-tick::before {
+  content: "";
+  position: absolute;
+  inset: -8px -5px -8px -9px;
 }
 /* 已选计数 */
 body.home #news-topics .chips-count {

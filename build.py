@@ -823,10 +823,14 @@ def news_chips_html(sources, items, topics=None):
     """
     present = set(it.get("source") for it in items)
     topic_set = set((s.get("topic") or "tech") for s in sources if s["id"] in present)
+    # TOPIC-SINGLE-1226：领域胶囊改成「点胶囊本体＝只看这一个领域；点小方框＝单独勾/取消」；
+    # 「全部」＝全选，后面紧跟「反选」；最右显示「已选 n/m」。
     tchips = [
         '<button class="chip chip-topic chip-all" type="button" data-topic-filter="all" aria-pressed="true">'
         '<span class="chip-tick" aria-hidden="true"></span>'
-        '<span class="chip-k" data-i18n="all">全部</span></button>'
+        '<span class="chip-k" data-i18n="all">全部</span></button>',
+        '<button class="chip chip-topic chip-invert" type="button" data-topic-filter="invert" aria-pressed="false">'
+        '<span class="chip-k" data-i18n="invert">反选</span></button>',
     ]
     for t in (topics or []):
         tid = t.get("id")

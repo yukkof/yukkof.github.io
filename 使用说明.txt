@@ -779,3 +779,32 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
   · 样式：assets/doc.css 末尾 CONTACT-1226（.contact-mail 邮箱卡、.coop-grid 合作形式卡、.contact-steps 三步流程；手机单列）。
   · build.py：doc_pages 列表加 contact；nav_links_html() 的「联系」改成 → contact.html；
     data/apps.json 的 intro / introEn 补上新增领域。
+
+
+【2026-12-26 第三十八次：新增 app-privacy.html（应用专用隐私政策）+ 安卓 / 微软商店上架】
+  · 新增 templates/app-privacy.html → 生成根目录 app-privacy.html：Yukkof 应用专用隐私政策（中英双语，靠 .lang-zh / .lang-en 切换）；
+    内容：不收集数据、无账号、无广告、无追踪、10 语种、朗读走系统 TTS、安卓只申请 INTERNET / ACCESS_NETWORK_STATE、
+    免费无内购、GitHub Pages 日志、匿名访问计数、邮件 24 个月保留、13+、香港 PDPO / GDPR 权利、运营者 黄彧 yukkof.com。
+  · build.py：doc_pages 列表加入 app-privacy；线上 https://yukkof.com/app-privacy.html 已可访问（200）。
+  · 这条 URL 用作 Google Play 与 Microsoft Store 的隐私政策链接（Play 商店列表 / App content；微软 Properties）。
+  · 安卓 App（com.yukkof.news）：WebView 套壳 + TTS 朗读桥 + 下拉刷新；源码 / 成品 / 签名凭证在
+    「…\yukkof.com 软件站\安卓版\」，说明见该目录 00_这里是什么.md。
+  · Windows 版：Electron 40 套壳打 AppX；在「…\微软版\」；两个商店的图标 / 截图 / 文案在「…\商店素材\」。
+
+
+【2026-12-26 第三十九次：去掉页脚大字 + 滚到底自动加载 + 领域筛选改「点一个只看这个 / 点方框多选 / 反选」（FOOTER-CLEAN / INFINITE-SCROLL / TOPIC-SINGLE-1226）】
+  · 页脚那个很大的 YUKKOF 字标整个去掉：8 个模板里的 .footer-wordmark 删除，site.css 里 4 处相关样式删掉（含手机断点）。
+    页脚现在只剩左边 yukkof 小字 + 版权说明，右边链接行。
+  · 滚到底自动加载新闻：不用再点「展开更多」。距页底 900px 就开始预载下一批（每批 40 条，按当前筛选结果算），
+    加载完还在底部附近会再补一批，直到撑出滚动条或没有更多；「展开更多」按钮保留作兜底。
+    实现：assets/site.js 新闻 IIFE 内 matchedMore() / nearPageBottom() / autoMore()，监听 scroll（防抖 120ms）和 resize；
+    换语言、首屏、切领域后都会 ping 一次。手机 / 桌面都生效。
+  · 领域筛选交互（TOPIC-SINGLE-1226）：
+      - 点胶囊本体（文字那块）＝ 只看这一个领域：其它领域全部去掉勾，下面全是这个领域的新闻（例：点「文化」→ 只剩文化）。
+      - 点胶囊里的小方框（.chip-tick，热区比方框大一圈，手机好点）＝ 单独勾上 / 去掉这一个，其它已勾的保留 → 多选叠加。
+      - 至少留一个：只剩一个勾着时再点它的方框不让取消（防整页空掉）。
+      - 「全部」＝ 一键全选（所有可用领域都勾上时才显示按下态）。
+      - 新增「反选」胶囊（紧跟「全部」后面，data-topic-filter="invert"）：勾的变不勾、不勾的变勾；原本就是全选时不做事。
+      - 「已选 n/m」计数照旧；勾选仍存 localStorage（yukkofTopicsOff）。
+  · build.py news_chips_html() 加「反选」胶囊；assets/site.js TOPICS_I18N 补 11 个语种的 invert 文案；
+    syncChips() 处理 invert / 点击逻辑重写；assets/site.css 加 .chip-invert 样式和 .chip-tick::before 热区。

@@ -725,57 +725,57 @@
     zh: {
       topicTravel: "旅游", topicFood: "美食", topicFashion: "时尚", topicCurious: "猎奇", topicLife: "生活",
       topicBooks: "文学", topicHistory: "历史", topicArt: "艺术", topicDesign: "设计", topicMusic: "音乐",
-      topicNature: "自然", topicPets: "萌宠", topicsPicked: "已选 {n}/{m}"
+      topicNature: "自然", topicPets: "萌宠", topicsPicked: "已选 {n}/{m}", invert: "反选"
     },
     "zh-hant": {
       topicTravel: "旅遊", topicFood: "美食", topicFashion: "時尚", topicCurious: "獵奇", topicLife: "生活",
       topicBooks: "文學", topicHistory: "歷史", topicArt: "藝術", topicDesign: "設計", topicMusic: "音樂",
-      topicNature: "自然", topicPets: "萌寵", topicsPicked: "已選 {n}/{m}"
+      topicNature: "自然", topicPets: "萌寵", topicsPicked: "已選 {n}/{m}", invert: "反選"
     },
     en: {
       topicTravel: "Travel", topicFood: "Food", topicFashion: "Fashion", topicCurious: "Curious", topicLife: "Life",
       topicBooks: "Books", topicHistory: "History", topicArt: "Art", topicDesign: "Design", topicMusic: "Music",
-      topicNature: "Nature", topicPets: "Pets", topicsPicked: "{n} of {m} selected"
+      topicNature: "Nature", topicPets: "Pets", topicsPicked: "{n} of {m} selected", invert: "Invert"
     },
     ja: {
       topicTravel: "旅行", topicFood: "グルメ", topicFashion: "ファッション", topicCurious: "珍奇", topicLife: "ライフ",
       topicBooks: "読書", topicHistory: "歴史", topicArt: "アート", topicDesign: "デザイン", topicMusic: "音楽",
-      topicNature: "自然", topicPets: "ペット", topicsPicked: "{m}件中{n}件を選択"
+      topicNature: "自然", topicPets: "ペット", topicsPicked: "{m}件中{n}件を選択", invert: "反選択"
     },
     ko: {
       topicTravel: "여행", topicFood: "미식", topicFashion: "패션", topicCurious: "별난 세상", topicLife: "생활",
       topicBooks: "문학", topicHistory: "역사", topicArt: "예술", topicDesign: "디자인", topicMusic: "음악",
-      topicNature: "자연", topicPets: "반려동물", topicsPicked: "{m}개 중 {n}개 선택"
+      topicNature: "자연", topicPets: "반려동물", topicsPicked: "{m}개 중 {n}개 선택", invert: "반전"
     },
     es: {
       topicTravel: "Viajes", topicFood: "Gastronomía", topicFashion: "Moda", topicCurious: "Curiosidades", topicLife: "Vida",
       topicBooks: "Libros", topicHistory: "Historia", topicArt: "Arte", topicDesign: "Diseño", topicMusic: "Música",
-      topicNature: "Naturaleza", topicPets: "Mascotas", topicsPicked: "{n} de {m} seleccionados"
+      topicNature: "Naturaleza", topicPets: "Mascotas", topicsPicked: "{n} de {m} seleccionados", invert: "Invertir"
     },
     fr: {
       topicTravel: "Voyage", topicFood: "Cuisine", topicFashion: "Mode", topicCurious: "Insolite", topicLife: "Quotidien",
       topicBooks: "Livres", topicHistory: "Histoire", topicArt: "Art", topicDesign: "Design", topicMusic: "Musique",
-      topicNature: "Nature", topicPets: "Animaux", topicsPicked: "{n} sur {m} sélectionnés"
+      topicNature: "Nature", topicPets: "Animaux", topicsPicked: "{n} sur {m} sélectionnés", invert: "Inverser"
     },
     de: {
       topicTravel: "Reisen", topicFood: "Kulinarik", topicFashion: "Mode", topicCurious: "Kurioses", topicLife: "Leben",
       topicBooks: "Bücher", topicHistory: "Geschichte", topicArt: "Kunst", topicDesign: "Design", topicMusic: "Musik",
-      topicNature: "Natur", topicPets: "Haustiere", topicsPicked: "{n} von {m} ausgewählt"
+      topicNature: "Natur", topicPets: "Haustiere", topicsPicked: "{n} von {m} ausgewählt", invert: "Umkehren"
     },
     pt: {
       topicTravel: "Viagens", topicFood: "Gastronomia", topicFashion: "Moda", topicCurious: "Curiosidades", topicLife: "Vida",
       topicBooks: "Livros", topicHistory: "História", topicArt: "Arte", topicDesign: "Design", topicMusic: "Música",
-      topicNature: "Natureza", topicPets: "Pets", topicsPicked: "{n} de {m} selecionados"
+      topicNature: "Natureza", topicPets: "Pets", topicsPicked: "{n} de {m} selecionados", invert: "Inverter"
     },
     ru: {
       topicTravel: "Путешествия", topicFood: "Еда", topicFashion: "Мода", topicCurious: "Курьёзы", topicLife: "Жизнь",
       topicBooks: "Книги", topicHistory: "История", topicArt: "Искусство", topicDesign: "Дизайн", topicMusic: "Музыка",
-      topicNature: "Природа", topicPets: "Питомцы", topicsPicked: "Выбрано {n} из {m}"
+      topicNature: "Природа", topicPets: "Питомцы", topicsPicked: "Выбрано {n} из {m}", invert: "Инверсия"
     },
     ar: {
       topicTravel: "سفر", topicFood: "طعام", topicFashion: "أزياء", topicCurious: "غرائب", topicLife: "حياة",
       topicBooks: "كتب", topicHistory: "تاريخ", topicArt: "فن", topicDesign: "تصميم", topicMusic: "موسيقى",
-      topicNature: "طبيعة", topicPets: "حيوانات أليفة", topicsPicked: "تم اختيار {n} من {m}"
+      topicNature: "طبيعة", topicPets: "حيوانات أليفة", topicsPicked: "تم اختيار {n} من {m}", invert: "عكس"
     }
   };
   Object.keys(TOPICS_I18N).forEach(function (c) {
@@ -1316,7 +1316,7 @@
   function syncChips(ed) {
     var st = state[ed];
     if (!st) return;
-    /* 领域按钮只显示当前版本真有新闻的领域；「全部」= 一键全选，勾上状态只在所有可用领域都勾上时才是 true */
+    /* TOPIC-SINGLE-1226：领域按钮只显示当前版本真有新闻的领域；「全部」＝全选（全部可用领域都勾上时按下态），「反选」＝把勾/未勾整个倒过来 */
     var panel = panelOf(ed);
     var avail = panelTopics(panel);
     var ids = Object.keys(avail);
@@ -1327,6 +1327,9 @@
       if (tf === "all") {
         c.hidden = !ids.length;
         c.setAttribute("aria-pressed", String(ids.length > 0 && onCount === ids.length));
+      } else if (tf === "invert") {
+        c.hidden = ids.length < 2;
+        c.setAttribute("aria-pressed", "false");
       } else {
         c.hidden = !avail[tf];
         c.setAttribute("aria-pressed", String(!!avail[tf] && topicOn(tf)));
@@ -1359,6 +1362,7 @@
     syncChips(ed);
     apply(ed);
     placeStore();
+    if (typeof autoMore === "function") autoMore(350);
   }
 
   /* 手机端（<=760px）：「我的软件」穿插进新闻流，和新闻交替往下排
@@ -1483,27 +1487,45 @@
   window.addEventListener("resize", placeStore);
 
   topicChips.forEach(function (c) {
-    c.addEventListener("click", function () {
+    c.addEventListener("click", function (e) {
       var ed = active;
       if (!state[ed]) return;
       if (window.__ttsStop) window.__ttsStop();
       var tf = c.getAttribute("data-topic-filter") || "all";
       var ids = Object.keys(panelTopics(panelOf(ed)));
+      if (!ids.length) return;
       if (tf === "all") {
         offTopics = {};                       /* 「全部」：一键全选 */
-      } else if (offTopics[tf]) {
-        delete offTopics[tf];                 /* 再点一下：重新勾上 */
+      } else if (tf === "invert") {
+        /* 「反选」：勾上的取消、没勾的勾上（原本全选时反选＝全不选，就不动，保持全选） */
+        var nextOff = {};
+        ids.forEach(function (t) { if (!offTopics[t]) nextOff[t] = 1; });
+        if (Object.keys(nextOff).length >= ids.length) return;
+        offTopics = nextOff;
+      } else if (e.target && e.target.closest && e.target.closest(".chip-tick")) {
+        /* 点小方框：只勾 / 取消这一个领域，其它已勾的保留（多选叠加） */
+        if (offTopics[tf]) {
+          delete offTopics[tf];               /* 空框 → 勾上 */
+        } else {
+          /* 至少留一个领域勾着：取消后一个都不剩就不让取消 */
+          var left = ids.filter(function (t) { return t !== tf && topicOn(t); }).length;
+          if (!left) return;
+          offTopics[tf] = 1;                  /* 打勾 → 去掉勾 */
+        }
       } else {
-        /* 至少留一个领域勾着：取消后一个都不剩就不让取消 */
-        var left = ids.filter(function (t) { return t !== tf && topicOn(t); }).length;
-        if (!left) return;
-        offTopics[tf] = 1;
+        /* 点胶囊本体：只看这一个领域（独占打勾，其它全部去掉勾） */
+        var sole = !offTopics[tf] && ids.filter(topicOn).length === 1;
+        if (!sole) {
+          offTopics = {};
+          ids.forEach(function (t) { if (t !== tf) offTopics[t] = 1; });
+        }
       }
       saveOff();
       state[ed].src = "all";
       state[ed].shown = PAGE;
       syncChips(ed);
       apply(ed);
+      pingAutoMore();
     });
   });
 
@@ -1529,6 +1551,40 @@
       });
     }
   });
+
+  /* INFINITE-SCROLL-1226：滚到底部自动接着加载下一批新闻（不用点「展开更多」）；
+     「展开更多」按钮保留作兜底。离底部还有 900px 就开始预载，滚到底时新卡片已经在了。 */
+  var autoMoreTimer = 0;
+  function matchedMore(ed) {
+    var panel = panelOf(ed), st = state[ed];
+    if (!panel || !st) return 0;
+    var cards = panel.querySelectorAll(".ed-grid .ncard"), n = 0;
+    for (var i = 0; i < cards.length; i++) if (hitCard(cards[i], st)) n++;
+    return Math.max(0, n - st.shown);
+  }
+  function nearPageBottom() {
+    var doc = document.documentElement;
+    var y = window.pageYOffset || doc.scrollTop || (document.body && document.body.scrollTop) || 0;
+    var total = Math.max(doc.scrollHeight || 0, (document.body && document.body.scrollHeight) || 0);
+    return window.innerHeight + y >= total - 900;
+  }
+  function autoMore(delay) {
+    clearTimeout(autoMoreTimer);
+    autoMoreTimer = setTimeout(function () {
+      if (!active || !state[active]) return;
+      var panel = panelOf(active);
+      if (!panel || panel.hidden) return;
+      if (!nearPageBottom()) return;
+      if (matchedMore(active) <= 0) return;
+      state[active].shown += PAGE;
+      apply(active);
+      /* 屏幕很高 / 刚换完筛选列表变短：加完一批还在底部附近就再补一批（直到撑出滚动条或加载完） */
+      if (matchedMore(active) > 0 && nearPageBottom()) autoMore(180);
+    }, delay == null ? 0 : delay);
+  }
+  function pingAutoMore() { autoMore(0); }
+  window.addEventListener("scroll", function () { autoMore(120); }, { passive: true });
+  window.addEventListener("resize", function () { autoMore(220); });
 
   /* TTS-1225：给朗读模块用 —— 当前版本 / 当前筛选下的卡片顺序（含「展开更多」里还没显示的） */
   window.__ttsList = function () {
@@ -1566,6 +1622,7 @@
   var startEd = T[savedLang] && panelOf(savedLang) ? savedLang : panels[0].getAttribute("data-ed");
   setEdition(startEd);
   renderTimes();
+  autoMore(350);   /* INFINITE-SCROLL-1226：首屏若一屏就到底，也自动接着加载 */
 })();
 
 /* ---------------- 导航高亮：在新闻 / 软件栏之间切换 ---------------- */
