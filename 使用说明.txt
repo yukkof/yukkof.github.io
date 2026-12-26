@@ -862,3 +862,18 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
     assets/site.js（状态改 customTopics、scopeOf、hitCard 加自选与单选、syncChips 重写、点击逻辑重写、自选面板全套逻辑、11 语种新增 pick/pickTitle/selectAll/ok/cancel）。
   · 实测：默认全部 → 点领域只看该领域 → 再点回全部；自选面板 全选/反选/单选/确定/取消/点外面/Esc；自选旅游+美食+健康后主行只留 3 颗且列表只出这 3 类；
     刷新保留；切英文保留；切阿语（无自选领域）自动全显；滚到底自动加载仍正常；手机底部抽屉正常；无脚本报错。
+
+【第四十四次修改 · 2026-12-26 晚 · Edge 点喇叭没声还直接打开文章（STORAGE-SAFE-1226）】
+  · 现象：只在 Edge 出现——点新闻卡片的小喇叭不出声，反而直接在新标签打开了原文；Chrome 一切正常。
+  · 根因（用用户 Edge 配置副本复现确认）：这台机器的 Edge 设了「阻止所有 Cookie / 网站数据」，
+    此时网页一碰 localStorage 就直接抛 SecurityError（Access is denied for this document）。
+    site.js 第 5 行开头就是 var stored = localStorage.getItem("theme"); 没有 try/catch →
+    整份 site.js 从第一行当场停摆：朗读按钮的点击拦截、领域筛选、语言下拉、主题切换、自动加载全部没绑上。
+    小喇叭只是 <a> 里的一个 <span>，没人拦点击，自然直接打开文章；也读不出声。
+  · 修复（assets/site.js）：
+    1) 文件最前加 __ykStore 安全存储壳：先探测 localStorage 能不能用；能用照常用，不能用（被阻止 / 无痕限制）就返回 null / 静默忽略。
+    2) 全文件 24 处 localStorage.getItem / setItem / removeItem 全部换成 __ykStore.get / set / remove，任何一处都不再抛错。
+  · 实测（带该 Edge 配置副本，localStorage 确实被拒）：
+    点喇叭 → 播放条出现、开始朗读（本地语音 Microsoft Huihui）、不跳转不弹新标签；自选领域面板正常打开；
+    控制台 0 报错。正常配置 Edge 回归也通过（朗读、偏好保存正常）。
+  · 改的文件：assets/site.js（仅此一个文件；重新 build 后各页 site.js?v= 改为 65fd26a2）。
