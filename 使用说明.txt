@@ -877,3 +877,12 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
     点喇叭 → 播放条出现、开始朗读（本地语音 Microsoft Huihui）、不跳转不弹新标签；自选领域面板正常打开；
     控制台 0 报错。正常配置 Edge 回归也通过（朗读、偏好保存正常）。
   · 改的文件：assets/site.js（仅此一个文件；重新 build 后各页 site.js?v= 改为 65fd26a2）。
+
+【第四十五次修改 · 2026-12-26 晚 · 去掉 3 条板块顶部粗分隔线（NO-TOP-LINE-1226）】
+  · 用户截图圈出：①「今日新鲜事」标题上方 ②「网页版 · 直接登录」标题上方 ③「我的软件」标题上方，各有一条 2px 亮色横线，要删掉。
+  · 改法（assets/site.css，共 3 处 border-top: 2px solid var(--fg) → border-top: 0）：
+    1) body.home .news-head（主栏「今日新鲜事」顶部）
+    2) body.home .side-head（右栏两个标题共用的顶部粗线）
+    3) @media(min-width:761px) body.home .side-web .side-head（网页版标题顶部）
+    其余细线（标题下细线、列表行间细线、「最新报道」上方的线）保持不动。
+  · 实测（深色 / 浅色 / 手机 390px）：三条粗线均消失，标题直接落在内容上方；布局无错位，无报错。线上已生效（site.css?v=a9d005a1）。
