@@ -2174,7 +2174,7 @@ body.home .news-head {
   flex-wrap: wrap;
   padding: 12px 0 11px;
   margin-bottom: 22px;
-  border-top: 2px solid var(--fg);
+  border-top: 0; /* NO-TOP-LINE-1226：去掉板块顶部粗线 */
   border-bottom: 1px solid var(--border);
 }
 
@@ -2528,7 +2528,7 @@ body.home .side-head {
   gap: 10px;
   padding: 12px 0 10px;
   margin: 0;
-  border-top: 2px solid var(--fg);
+  border-top: 0; /* NO-TOP-LINE-1226 */
   border-bottom: 1px solid var(--border-strong);
 }
 
@@ -5390,7 +5390,7 @@ body.home .ncard-lead .ntag { font-size: 12.5px; }
     background: transparent;
   }
   body.home .side-web .side-head {
-    border-top: 2px solid var(--fg);
+    border-top: 0; /* NO-TOP-LINE-1226 */
     border-bottom: 1px solid var(--border-strong);
     padding: 8px 0 6px;
     margin: 0;
