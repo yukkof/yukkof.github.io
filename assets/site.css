@@ -3111,35 +3111,183 @@ body.home .side-store {
    + 顶栏搜索按钮 + 站内搜索弹层（软件 / 新闻 / 页面）
    ============================================================ */
 
+/* ============================================================
+   2026-12-26 第十轮：品牌字标艺术化（BRAND-ART-1226）
+   —— 「yukkof」渐变墨色（青 → 靛 → 紫 → 玫红，随主题深浅自动调色）
+      + 悬停流光扫过 + 棱镜光标（玻璃高光 / 呼吸辉光 / 星梭闪点）
+      + 悬停时字下一条细渐变光带展开；页脚小字标同款墨色 + 迷你光标。
+   ============================================================ */
+
 /* ---------- 字标 ---------- */
 .brand {
+  position: relative;
   gap: 0;
+  isolation: isolate;
+}
+
+.brand:hover {
+  opacity: 1;
 }
 
 .brand .brand-word,
 .brand > span[data-zh] {
+  position: relative;
   font-family: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.055em;
   line-height: 1;
   color: var(--fg);
-  transition: color 0.18s var(--ease);
+  /* 渐变墨色：静止时显示前半段（青→靛→紫→玫），悬停时滑到后半段（本色高光→靛→青→紫） */
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--fg) 46%, #22d3ee) 0%,
+    color-mix(in srgb, var(--fg) 40%, #6366f1) 15%,
+    color-mix(in srgb, var(--fg) 34%, #a855f7) 28%,
+    color-mix(in srgb, var(--fg) 40%, #ec4899) 40%,
+    var(--fg) 50%,
+    color-mix(in srgb, var(--fg) 38%, #6366f1) 64%,
+    color-mix(in srgb, var(--fg) 44%, #22d3ee) 82%,
+    color-mix(in srgb, var(--fg) 36%, #a855f7) 100%
+  );
+  background-size: 210% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
 }
 
 .brand:hover .brand-word,
 .brand:hover > span[data-zh] {
   color: var(--fg);
+  background-position: 100% 0;
+  filter: drop-shadow(0 0 9px rgba(99, 102, 241, 0.42));
 }
 
+/* 悬停：字标底下一条渐变细光带从左展开 */
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: -4px;
+  width: calc(100% - 18px);
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #22d3ee 0%, #6366f1 48%, #a855f7 80%, rgba(168, 85, 247, 0) 100%);
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.55);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.brand:hover::after {
+  transform: scaleX(1);
+  opacity: 0.95;
+}
+
+/* 棱镜光标：青 → 靛 → 紫 → 玫渐变柱 + 玻璃高光 + 辉光 + 右上星梭 */
 .brand-cursor {
+  position: relative;
   display: inline-block;
   width: 8px;
-  height: 19px;
+  height: 21px;
   margin-inline-start: 4px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #22d3ee 0%, #6366f1 52%, #a855f7 100%);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #22d3ee 0%, #6366f1 46%, #a855f7 78%, #ec4899 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 0 6px rgba(99, 102, 241, 0.65),
+    0 0 16px rgba(139, 92, 246, 0.45),
+    0 0 26px rgba(34, 211, 238, 0.22);
   vertical-align: -2px;
+  transform-origin: 50% 60%;
+  animation: brandCaretBreathe 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* 玻璃高光（上半截一条白亮渐变） */
+.brand-cursor::before {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  right: 1.5px;
+  top: 1.5px;
+  height: 42%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* 右上角的星梭闪点（小菱形，青紫渐变 + 光晕，一闪一闪） */
+.brand-cursor::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: linear-gradient(135deg, #a5f3fc 0%, #818cf8 55%, #e879f9 100%);
+  box-shadow: 0 0 5px 1px rgba(34, 211, 238, 0.85), 0 0 10px 2px rgba(168, 85, 247, 0.55);
+  transform: rotate(45deg);
+  animation: brandSpark 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes brandCaretBreathe {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  44% { transform: scaleY(1); opacity: 1; }
+  54% { transform: scaleY(0.8); opacity: 0.55; }
+  64% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes brandSpark {
+  0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.95; }
+  50% { transform: rotate(45deg) scale(0.45); opacity: 0.35; }
+}
+
+/* 页脚小字标：同款渐变墨色 + 迷你渐变光标 */
+.footer-brand {
+  width: fit-content;
+  color: var(--fg);
+  background-image: linear-gradient(
+    100deg,
+    var(--fg) 0%,
+    color-mix(in srgb, var(--fg) 46%, #22d3ee) 32%,
+    color-mix(in srgb, var(--fg) 40%, #6366f1) 62%,
+    color-mix(in srgb, var(--fg) 34%, #a855f7) 86%,
+    color-mix(in srgb, var(--fg) 40%, #ec4899) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-brand::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 0.82em;
+  margin-inline-start: 4px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #22d3ee 0%, #6366f1 48%, #a855f7 82%, #ec4899 100%);
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  vertical-align: -0.14em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-cursor,
+  .brand-cursor::after {
+    animation: none !important;
+  }
+  .brand .brand-word,
+  .brand > span[data-zh] {
+    transition: none;
+  }
 }
 
 /* ---------- 顶栏搜索按钮 ---------- */

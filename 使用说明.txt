@@ -808,3 +808,16 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
       - 「已选 n/m」计数照旧；勾选仍存 localStorage（yukkofTopicsOff）。
   · build.py news_chips_html() 加「反选」胶囊；assets/site.js TOPICS_I18N 补 11 个语种的 invert 文案；
     syncChips() 处理 invert / 点击逻辑重写；assets/site.css 加 .chip-invert 样式和 .chip-tick::before 热区。
+
+
+【2026-12-26 第四十次：顶栏 / 页脚品牌字标艺术化（BRAND-ART-1226）】
+  · 字标「yukkof」：等宽粗体不变，墨色改成渐变（青 → 靛 → 紫 → 玫红），用 color-mix 跟 --fg 混色，
+    深色主题是亮青→淡紫→粉，浅色主题是深青→靛→紫红，两种主题都清楚可读（不会白到看不见）。
+    背景 210% 宽：静止显示前半段渐变；悬停滑到后半段（本色高光扫过 → 靛 → 青），并带一圈淡靛紫光晕。
+  · 悬停时字标底下展开一条 1.5px 渐变细光带（.brand::after，scaleX 0→1，带一点辉光）。
+  · 棱镜光标（.brand-cursor）：青→靛→紫→玫渐变胶囊 + 上半截玻璃高光（::before）+ 多层辉光；
+    2.8s 一次「呼吸」轻闪（brandCaretBreathe：缩到 0.8、淡到 0.55 再回来，不是硬闪）；
+    右上角一颗 5px 青紫渐变菱星（::after，brandSpark 同步一明一暗）。
+  · 页脚小字标 .footer-brand 同款渐变墨色 + 迷你渐变光标（::after，0.82em 高）；宽度 fit-content。
+  · 手机 / 380px 以下沿用原来的字号覆写；prefers-reduced-motion 下光标动画和字标过渡全停。
+  · 改的文件：assets/site.css（替换原「第七轮 新品牌」字标段）；模板 / build.py 不用动，全站 9 个页面自动生效。
