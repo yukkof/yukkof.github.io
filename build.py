@@ -816,21 +816,19 @@ TOPIC_I18N = {
 
 
 def news_chips_html(sources, items, topics=None):
-    """领域筛选 chips（多选：默认全部勾上，可以逐个取消；来源筛选行已去掉）。
+    """领域筛选 chips（TOPIC-PICK-1226，恢复单选 + 自选）。
 
-    TOPIC-MULTI-1226：每个领域按钮里带一个小方框（.chip-tick），勾上=深色实心打勾，
-    取消=空心灰框；最左的「全部」是一键全选；最右 .chips-count 显示「已选 n/m」。
+    · 一行纯文字标签：最左「全部」（= 全部领域），后面是各领域（只是文字，没有勾选框）；
+      再跟着一颗「自选」按钮（带滑杆小图标）——点开弹出「自选领域」面板：
+      面板里每个领域都能勾选，带「全选 / 反选」，按「确定」后主行只留下选中的那几个领域，
+      列表也只显示这几个领域的新闻；「全部」仍可随时看全部领域。
+    · 面板骨架直接输出在行后面（#news-chips 里），选项由 site.js 按当前版本实际有的领域生成。
     """
     present = set(it.get("source") for it in items)
     topic_set = set((s.get("topic") or "tech") for s in sources if s["id"] in present)
-    # TOPIC-SINGLE-1226：领域胶囊改成「点胶囊本体＝只看这一个领域；点小方框＝单独勾/取消」；
-    # 「全部」＝全选，后面紧跟「反选」；最右显示「已选 n/m」。
     tchips = [
         '<button class="chip chip-topic chip-all" type="button" data-topic-filter="all" aria-pressed="true">'
-        '<span class="chip-tick" aria-hidden="true"></span>'
-        '<span class="chip-k" data-i18n="all">全部</span></button>',
-        '<button class="chip chip-topic chip-invert" type="button" data-topic-filter="invert" aria-pressed="false">'
-        '<span class="chip-k" data-i18n="invert">反选</span></button>',
+        '<span class="chip-k" data-i18n="all">全部</span></button>'
     ]
     for t in (topics or []):
         tid = t.get("id")
@@ -840,17 +838,47 @@ def news_chips_html(sources, items, topics=None):
         label = t.get("label") or tid
         attrs = ' data-i18n="%s"' % esc(key) if key else ""
         tchips.append(
-            '<button class="chip chip-topic" type="button" data-topic-filter="%s" aria-pressed="true">'
-            '<span class="chip-tick" aria-hidden="true"></span>'
+            '<button class="chip chip-topic" type="button" data-topic-filter="%s" aria-pressed="false">'
             '<span class="chip-k"%s>%s</span></button>'
             % (esc(tid), attrs, esc(label))
         )
+    tchips.append(
+        '<button class="chip chip-topic chip-pick" type="button" id="topic-pick-btn" data-topic-filter="pick" '
+        'aria-pressed="false" aria-haspopup="dialog" aria-expanded="false" aria-controls="topic-pick">'
+        '<svg class="chip-pick-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="2.1" stroke-linecap="round" aria-hidden="true">'
+        '<path d="M4 7h8M17 7h3M4 12h2M11 12h9M4 17h10M19 17h1"/>'
+        '<circle cx="14.5" cy="7" r="2.2"/><circle cx="8.5" cy="12" r="2.2"/><circle cx="16.5" cy="17" r="2.2"/>'
+        '</svg>'
+        '<span class="chip-k" data-i18n="pick">自选</span>'
+        '<span class="chip-pick-n" id="chip-pick-n" hidden></span></button>'
+    )
+    picker = (
+        '<div class="topic-pick" id="topic-pick" role="dialog" aria-modal="false" '
+        'aria-labelledby="tp-title" hidden>'
+        '<div class="tp-head">'
+        '<span class="tp-title" id="tp-title" data-i18n="pickTitle">自选领域</span>'
+        '<button class="tp-close" id="tp-close" type="button" aria-label="取消" data-i18n-label="cancel">'
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" '
+        'stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+        '</div>'
+        '<div class="tp-tools">'
+        '<button class="tp-tool" id="tp-all" type="button" data-i18n="selectAll">全选</button>'
+        '<button class="tp-tool" id="tp-inv" type="button" data-i18n="invert">反选</button>'
+        '<span class="tp-count" id="tp-count" aria-live="polite"></span>'
+        '</div>'
+        '<div class="tp-grid" id="tp-grid" role="group"></div>'
+        '<div class="tp-foot">'
+        '<button class="tp-btn tp-cancel" id="tp-cancel" type="button" data-i18n="cancel">取消</button>'
+        '<button class="tp-btn tp-ok" id="tp-ok" type="button" data-i18n="ok">确定</button>'
+        '</div>'
+        '</div>'
+    )
     count = sum(1 for s in sources if s["id"] in present)
     # NOSRC-CHIPS-1225: 只输出领域这一行；「全部来源 + 各媒体」那一行不再出现在页面
     html = (
-        '<div class="chips-row chips-topics" id="news-topics" role="group" aria-label="领域筛选">%s'
-        '<span class="chips-count" id="news-topics-count" aria-live="polite"></span></div>'
-        % ("".join(tchips),)
+        '<div class="chips-row chips-topics" id="news-topics" role="group" aria-label="领域筛选">%s</div>%s'
+        % ("".join(tchips), picker)
     )
     return html, count
 

@@ -848,3 +848,17 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
     2) assets/site.css：.lang-pick-menu 默认 display:none，只有 .lang-pick.open .lang-pick-menu 才 display:flex（双保险，脚本没跑也不显示）。
     3) assets/site.js：wireLangPick 选语言时「先关菜单再换语言」（try/catch 里再 onChange）；首页 / 内页都改成先接下拉、再套语言。
   · 改的文件：上面的 4 个模板 + assets/site.css + assets/site.js（重新 build 后 24 个 html 的 css/js 版本号跟着更新）。
+
+【第四十三次修改 · 2026-12-26 晚 · 领域筛选恢复单选 + 新增「自选」面板（TOPIC-PICK-1226）】
+  · 主行恢复成纯文字标签（下划线高亮当前选中）：最左「全部」，后面各领域（没有勾选框了），最右「自选」（带滑杆小图标）。
+    点击领域 = 只看这一个领域；再点一次已选中的领域 = 回到「全部」。
+  · 点「自选」弹出「自选领域」面板（桌面：贴着按钮的浮层；手机 ≤640px：底部抽屉）：
+    列出当前语言版本实际有的所有领域（每个带勾选框，可逐项勾/取消），顶部「全选 / 反选」+「已选 n/m」，底部「取消 / 确定」。
+    按「确定」：只保留选中的领域——主行只显示 全部 + 选中的那几颗 + 自选（按钮带数量小标），列表也只显示这几个领域的新闻。
+    全选后按确定 = 取消自选、恢复全部领域。取消 / 点外面 / Esc = 不改动。
+  · 自选结果存 localStorage（yukkofTopicsPick），刷新/换语言都记得；某语言版本里一个自选领域都没有时自动按全部领域显示；
+    旧版多选留下的 yukkofTopicsOff 键会自动清掉。
+  · 改的文件：build.py（news_chips_html 重写 + 自选面板骨架）、assets/site.css（替换原 TOPIC-MULTI 整段样式 + 自选面板/抽屉样式 + #news-chips 独占整行）、
+    assets/site.js（状态改 customTopics、scopeOf、hitCard 加自选与单选、syncChips 重写、点击逻辑重写、自选面板全套逻辑、11 语种新增 pick/pickTitle/selectAll/ok/cancel）。
+  · 实测：默认全部 → 点领域只看该领域 → 再点回全部；自选面板 全选/反选/单选/确定/取消/点外面/Esc；自选旅游+美食+健康后主行只留 3 颗且列表只出这 3 类；
+    刷新保留；切英文保留；切阿语（无自选领域）自动全显；滚到底自动加载仍正常；手机底部抽屉正常；无脚本报错。

@@ -6458,69 +6458,209 @@ body.home .ncard.is-reading {
 
 
 /* ============================================================
-   TOPIC-MULTI-1226 · 领域筛选改多选（默认全部勾上，可逐项取消）
-   —— 每个领域是一颗带小方框的胶囊：勾上=浅底实心打勾，取消=空心灰框；
-      最左「全部」一键全选（细竖线和后面的领域隔开）；最右显示「已选 n/m」。
-      桌面端自动换行排两行；手机端改横向滑动，『全部』吸在左边，右侧淡出提示还能滑。
+   TOPIC-PICK-1226 · 领域筛选恢复「单选 + 自选」
+   —— 主行：纯文字标签（下划线高亮当前领域），最左「全部」，最右「自选」；
+   「自选」点开面板：每个领域都能勾，带全选 / 反选，确定后主行只留选中的领域，
+    列表也只显示这几个领域；已自选时「自选」按钮下划线亮起并带数量小标。
    ============================================================ */
+body.home #news-chips { position: relative; }
+/* 领域行永远独占标题下面一整行（自选后只剩两三个领域时也不会缩到标题右边去） */
+body.home .news-head > #news-chips { flex: 1 1 100%; width: 100%; max-width: 100%; }
+
 body.home #news-topics {
   flex-wrap: wrap;
   overflow: visible;
-  align-items: center;
-  gap: 6px 5px;
-  padding: 3px 0 6px;
+  gap: 2px 15px;
+  padding-bottom: 1px;
 }
-body.home #news-topics .chip {
+
+/* 「自选」按钮：和文字标签同款靠拢，前面挂一个滑杆（筛选）小图标，后面可带数量 */
+body.home #news-topics .chip-pick {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 28px;
-  padding: 0 10px 0 6px;
+  color: var(--fg-2);
+  padding: 0 2px 5px;
+}
+body.home #news-topics .chip-pick:hover { color: var(--fg); }
+body.home #news-topics .chip-pick .chip-pick-ico {
+  flex: none;
+  opacity: 0.85;
+  transform: translateY(1px);
+}
+body.home #news-topics .chip-pick-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  margin-inline-start: 2px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 10.5px;
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-1px);
+}
+body.home #news-topics .chip-pick-n[hidden] { display: none !important; }
+body.home #news-topics .chip-pick.is-open { color: var(--fg); }
+
+/* ---------- 自选领域面板（桌面：贴着「自选」按钮弹出的浮层；手机：底部抽屉） ---------- */
+.topic-pick {
+  position: fixed;
+  z-index: 220;
+  width: 332px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
   border: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  border-radius: 10px;
-  background: transparent !important;
-  box-shadow: none !important;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.62), 0 2px 10px -4px rgba(0, 0, 0, 0.38);
+  font-family: inherit;
+  text-align: start;
+  animation: topicPickIn 0.16s var(--ease);
+}
+[data-theme="light"] .topic-pick {
+  box-shadow: 0 24px 60px -24px rgba(14, 8, 17, 0.36), 0 2px 10px -4px rgba(14, 8, 17, 0.14);
+}
+.topic-pick[hidden] { display: none !important; }
+@keyframes topicPickIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.tp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tp-title {
+  font-size: 13.5px;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.tp-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+.tp-close:hover { color: var(--fg); background: var(--surface-2); }
+
+.tp-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tp-tool {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+.tp-tool:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+.tp-count {
+  margin-inline-start: auto;
+  color: var(--fg-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 328px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
+  margin: -2px;
+  scrollbar-width: thin;
+}
+.tp-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: transparent;
   color: var(--fg-2);
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0;
   line-height: 1;
-  white-space: nowrap;
+  text-align: start;
   cursor: pointer;
-  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease),
-    color 0.16s var(--ease), transform 0.12s var(--ease);
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease), background-color 0.15s var(--ease);
 }
-body.home #news-topics .chip:hover {
+.tp-opt:hover {
   color: var(--fg);
   border-color: var(--border-strong);
+  background: var(--surface-2);
 }
-body.home #news-topics .chip:active {
-  transform: scale(0.96);
-}
-body.home #news-topics .chip:focus-visible {
+.tp-opt:focus-visible,
+.tp-tool:focus-visible,
+.tp-btn:focus-visible,
+.tp-close:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }
-body.home #news-topics .chip[hidden] {
-  display: none !important;
+.tp-opt .tp-k {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-body.home #news-topics .chip-tick {
+.tp-tick {
   position: relative;
   flex: 0 0 14px;
   width: 14px;
   height: 14px;
-  border-radius: 5px;
+  border-radius: 4.5px;
   border: 1.5px solid var(--border-strong);
   background: transparent;
   transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
 }
-body.home #news-topics .chip-tick::after {
+.tp-tick::after {
   content: "";
   position: absolute;
-  left: 2.9px;
-  top: 3.1px;
+  left: 2.8px;
+  top: 3px;
   width: 6.2px;
   height: 3.2px;
   border-left: 1.9px solid var(--bg);
@@ -6529,127 +6669,101 @@ body.home #news-topics .chip-tick::after {
   opacity: 0;
   transition: transform 0.18s var(--ease), opacity 0.1s linear;
 }
-/* 勾上 */
-body.home #news-topics .chip[aria-pressed="true"] {
+.tp-opt[aria-pressed="true"] {
   color: var(--fg);
-  background: var(--surface-2) !important;
+  background: var(--surface-2);
   border-color: var(--border-strong);
-  border-bottom-color: var(--border-strong);
-  font-weight: 640;
+  font-weight: 660;
 }
-body.home #news-topics .chip[aria-pressed="true"] .chip-tick {
+.tp-opt[aria-pressed="true"] .tp-tick {
   background: var(--fg);
   border-color: var(--fg);
 }
-body.home #news-topics .chip[aria-pressed="true"] .chip-tick::after {
+.tp-opt[aria-pressed="true"] .tp-tick::after {
   opacity: 1;
   transform: rotate(-45deg) scale(1);
 }
-/* 取消勾选 */
-body.home #news-topics .chip[aria-pressed="false"] {
-  color: var(--fg-3);
+
+.tp-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tp-btn {
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 680;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease), background-color 0.15s var(--ease), opacity 0.15s var(--ease);
+}
+.tp-cancel {
+  background: transparent;
   border-color: var(--border);
-}
-body.home #news-topics .chip[aria-pressed="false"]:hover {
-  color: var(--fg-2);
-  border-color: var(--border-strong);
-}
-/* 「全部」总开关 + 右侧细竖线 */
-body.home #news-topics .chip-all {
-  position: relative;
-  margin-right: 13px;
-  padding-right: 12px;
-}
-body.home #news-topics .chip-all::after {
-  content: "";
-  position: absolute;
-  right: -9px;
-  top: 7px;
-  bottom: 7px;
-  width: 1px;
-  background: var(--border-strong);
-}
-/* 「反选」：无方框的胶囊，紧跟在「全部」后面 */
-body.home #news-topics .chip-invert {
-  padding: 0 10px;
   color: var(--fg-2);
 }
-body.home #news-topics .chip-invert:hover {
+.tp-cancel:hover {
   color: var(--fg);
   border-color: var(--border-strong);
-  background: var(--surface-2) !important;
+  background: var(--surface-2);
 }
-/* TOPIC-SINGLE-1226：小方框的点按热区放大一点（手机上好点中），方框本身 14px 不变 */
-body.home #news-topics .chip-tick::before {
-  content: "";
-  position: absolute;
-  inset: -8px -5px -8px -9px;
+.tp-ok {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
 }
-/* 已选计数 */
-body.home #news-topics .chips-count {
-  margin-left: auto;
-  padding-left: 10px;
-  color: var(--fg-3);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.tp-ok:hover { opacity: 0.86; }
+.tp-ok:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+/* 手机 / 窄屏：面板改成从底部升起的抽屉 */
+.topic-pick.is-sheet {
+  left: 8px;
+  right: 8px;
+  top: auto;
+  bottom: 8px;
+  width: auto;
+  max-width: none;
+  max-height: 78vh;
+  padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-radius: 18px;
+  animation: topicSheetIn 0.2s var(--ease);
+}
+.topic-pick.is-sheet .tp-grid { max-height: 46vh; }
+@keyframes topicSheetIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (max-width: 760px) {
   body.home #news-topics {
     flex-wrap: nowrap;
     overflow-x: auto;
-    gap: 6px;
-    padding: 4px 28px 6px 0;
+    gap: 2px 14px;
+    padding: 2px 28px 4px 0;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
     mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
   }
-  body.home #news-topics::-webkit-scrollbar {
-    display: none;
-  }
-  body.home #news-topics .chips-count {
-    display: none;
-  }
-  body.home #news-topics .chip {
-    height: 28px;
-    padding: 0 10px 0 6px;
-    gap: 5px;
-    border-radius: 9px;
-    font-size: 12px;
-  }
-  body.home #news-topics .chip-tick {
-    flex-basis: 14px;
-    width: 14px;
-    height: 14px;
-    border-radius: 4.5px;
-  }
-  body.home #news-topics .chip-tick::after {
-    left: 2.9px;
-    top: 3.1px;
-    width: 6.2px;
-    height: 3.2px;
-  }
-  /* 『全部』吸在左边，滚到哪都点得到；背后垫一块底色，滚过去的胶囊会被干净地挡住，不会跟它叠字 */
+  body.home #news-topics::-webkit-scrollbar { display: none; }
+  body.home #news-topics .chip { font-size: 12px; }
+  /* 『全部』吸在左边：滚到哪都点得到；垫一块底色把滑过去的标签挡住 */
   body.home #news-topics .chip-all {
     position: -webkit-sticky;
     position: sticky;
     left: 0;
     z-index: 2;
+    padding-inline-end: 8px;
+    background: var(--bg) !important;
   }
-  body.home #news-topics .chip-all::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -8px;
-    bottom: -8px;
-    left: -6px;
-    right: -44px;
-    pointer-events: none;
-    background: linear-gradient(90deg, var(--bg) 0, var(--bg) calc(100% - 30px), transparent 100%);
-  }
-  body.home #news-topics .chip-all::after {
-    display: none;
-  }
+  [dir="rtl"] body.home #news-topics .chip-all { left: auto; right: 0; }
+  body.home #news-topics .chip-pick { padding-inline-end: 14px; }
 }

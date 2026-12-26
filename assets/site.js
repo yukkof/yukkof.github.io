@@ -725,57 +725,57 @@
     zh: {
       topicTravel: "旅游", topicFood: "美食", topicFashion: "时尚", topicCurious: "猎奇", topicLife: "生活",
       topicBooks: "文学", topicHistory: "历史", topicArt: "艺术", topicDesign: "设计", topicMusic: "音乐",
-      topicNature: "自然", topicPets: "萌宠", topicsPicked: "已选 {n}/{m}", invert: "反选"
+      topicNature: "自然", topicPets: "萌宠", topicsPicked: "已选 {n}/{m}", invert: "反选", pick: "自选", pickTitle: "自选领域", selectAll: "全选", ok: "确定", cancel: "取消"
     },
     "zh-hant": {
       topicTravel: "旅遊", topicFood: "美食", topicFashion: "時尚", topicCurious: "獵奇", topicLife: "生活",
       topicBooks: "文學", topicHistory: "歷史", topicArt: "藝術", topicDesign: "設計", topicMusic: "音樂",
-      topicNature: "自然", topicPets: "萌寵", topicsPicked: "已選 {n}/{m}", invert: "反選"
+      topicNature: "自然", topicPets: "萌寵", topicsPicked: "已選 {n}/{m}", invert: "反選", pick: "自選", pickTitle: "自選領域", selectAll: "全選", ok: "確定", cancel: "取消"
     },
     en: {
       topicTravel: "Travel", topicFood: "Food", topicFashion: "Fashion", topicCurious: "Curious", topicLife: "Life",
       topicBooks: "Books", topicHistory: "History", topicArt: "Art", topicDesign: "Design", topicMusic: "Music",
-      topicNature: "Nature", topicPets: "Pets", topicsPicked: "{n} of {m} selected", invert: "Invert"
+      topicNature: "Nature", topicPets: "Pets", topicsPicked: "{n} of {m} selected", invert: "Invert", pick: "Custom", pickTitle: "Choose topics", selectAll: "Select all", ok: "Apply", cancel: "Cancel"
     },
     ja: {
       topicTravel: "旅行", topicFood: "グルメ", topicFashion: "ファッション", topicCurious: "珍奇", topicLife: "ライフ",
       topicBooks: "読書", topicHistory: "歴史", topicArt: "アート", topicDesign: "デザイン", topicMusic: "音楽",
-      topicNature: "自然", topicPets: "ペット", topicsPicked: "{m}件中{n}件を選択", invert: "反選択"
+      topicNature: "自然", topicPets: "ペット", topicsPicked: "{m}件中{n}件を選択", invert: "反選択", pick: "カスタム", pickTitle: "分野を選ぶ", selectAll: "すべて選択", ok: "決定", cancel: "キャンセル"
     },
     ko: {
       topicTravel: "여행", topicFood: "미식", topicFashion: "패션", topicCurious: "별난 세상", topicLife: "생활",
       topicBooks: "문학", topicHistory: "역사", topicArt: "예술", topicDesign: "디자인", topicMusic: "음악",
-      topicNature: "자연", topicPets: "반려동물", topicsPicked: "{m}개 중 {n}개 선택", invert: "반전"
+      topicNature: "자연", topicPets: "반려동물", topicsPicked: "{m}개 중 {n}개 선택", invert: "반전", pick: "맞춤", pickTitle: "분야 선택", selectAll: "전체 선택", ok: "확인", cancel: "취소"
     },
     es: {
       topicTravel: "Viajes", topicFood: "Gastronomía", topicFashion: "Moda", topicCurious: "Curiosidades", topicLife: "Vida",
       topicBooks: "Libros", topicHistory: "Historia", topicArt: "Arte", topicDesign: "Diseño", topicMusic: "Música",
-      topicNature: "Naturaleza", topicPets: "Mascotas", topicsPicked: "{n} de {m} seleccionados", invert: "Invertir"
+      topicNature: "Naturaleza", topicPets: "Mascotas", topicsPicked: "{n} de {m} seleccionados", invert: "Invertir", pick: "A medida", pickTitle: "Elige temas", selectAll: "Seleccionar todo", ok: "Aplicar", cancel: "Cancelar"
     },
     fr: {
       topicTravel: "Voyage", topicFood: "Cuisine", topicFashion: "Mode", topicCurious: "Insolite", topicLife: "Quotidien",
       topicBooks: "Livres", topicHistory: "Histoire", topicArt: "Art", topicDesign: "Design", topicMusic: "Musique",
-      topicNature: "Nature", topicPets: "Animaux", topicsPicked: "{n} sur {m} sélectionnés", invert: "Inverser"
+      topicNature: "Nature", topicPets: "Animaux", topicsPicked: "{n} sur {m} sélectionnés", invert: "Inverser", pick: "Sur mesure", pickTitle: "Choisir des thèmes", selectAll: "Tout sélectionner", ok: "Valider", cancel: "Annuler"
     },
     de: {
       topicTravel: "Reisen", topicFood: "Kulinarik", topicFashion: "Mode", topicCurious: "Kurioses", topicLife: "Leben",
       topicBooks: "Bücher", topicHistory: "Geschichte", topicArt: "Kunst", topicDesign: "Design", topicMusic: "Musik",
-      topicNature: "Natur", topicPets: "Haustiere", topicsPicked: "{n} von {m} ausgewählt", invert: "Umkehren"
+      topicNature: "Natur", topicPets: "Haustiere", topicsPicked: "{n} von {m} ausgewählt", invert: "Umkehren", pick: "Eigene", pickTitle: "Themen wählen", selectAll: "Alle auswählen", ok: "Übernehmen", cancel: "Abbrechen"
     },
     pt: {
       topicTravel: "Viagens", topicFood: "Gastronomia", topicFashion: "Moda", topicCurious: "Curiosidades", topicLife: "Vida",
       topicBooks: "Livros", topicHistory: "História", topicArt: "Arte", topicDesign: "Design", topicMusic: "Música",
-      topicNature: "Natureza", topicPets: "Pets", topicsPicked: "{n} de {m} selecionados", invert: "Inverter"
+      topicNature: "Natureza", topicPets: "Pets", topicsPicked: "{n} de {m} selecionados", invert: "Inverter", pick: "Escolha", pickTitle: "Escolher temas", selectAll: "Selecionar tudo", ok: "Aplicar", cancel: "Cancelar"
     },
     ru: {
       topicTravel: "Путешествия", topicFood: "Еда", topicFashion: "Мода", topicCurious: "Курьёзы", topicLife: "Жизнь",
       topicBooks: "Книги", topicHistory: "История", topicArt: "Искусство", topicDesign: "Дизайн", topicMusic: "Музыка",
-      topicNature: "Природа", topicPets: "Питомцы", topicsPicked: "Выбрано {n} из {m}", invert: "Инверсия"
+      topicNature: "Природа", topicPets: "Питомцы", topicsPicked: "Выбрано {n} из {m}", invert: "Инверсия", pick: "Выбор", pickTitle: "Выберите темы", selectAll: "Выбрать все", ok: "Готово", cancel: "Отмена"
     },
     ar: {
       topicTravel: "سفر", topicFood: "طعام", topicFashion: "أزياء", topicCurious: "غرائب", topicLife: "حياة",
       topicBooks: "كتب", topicHistory: "تاريخ", topicArt: "فن", topicDesign: "تصميم", topicMusic: "موسيقى",
-      topicNature: "طبيعة", topicPets: "حيوانات أليفة", topicsPicked: "تم اختيار {n} من {m}", invert: "عكس"
+      topicNature: "طبيعة", topicPets: "حيوانات أليفة", topicsPicked: "تم اختيار {n} من {m}", invert: "عكس", pick: "مخصص", pickTitle: "اختر المجالات", selectAll: "تحديد الكل", ok: "تأكيد", cancel: "إلغاء"
     }
   };
   Object.keys(TOPICS_I18N).forEach(function (c) {
@@ -1177,30 +1177,39 @@
   if (!panels.length) return;
 
   var topicChips = Array.prototype.slice.call(sec.querySelectorAll("#news-topics .chip"));
+  var pickBtn = document.getElementById("topic-pick-btn");
+  var pickBadge = document.getElementById("chip-pick-n");
   var srcChips = Array.prototype.slice.call(sec.querySelectorAll("#news-sources .chip"));
   var chips = topicChips.concat(srcChips);
   var PAGE = 40;
   var state = {};
   var active = "";
 
-  /* TOPIC-MULTI-1226：领域改多选 —— 默认全选，取消掉的领域记在 offTopics（存 localStorage，换语言/刷新都记得）。
-     新加的领域默认是勾上的；任何版本里一个勾上的领域都没有时，自动回到全选，绝不让页面空掉。 */
-  var OFF_KEY = "yukkofTopicsOff";
-  var offTopics = {};
+  /* TOPIC-PICK-1226：领域筛选恢复「全部 / 单个领域」单选 + 「自选」子集。
+     · 平时主行显示全部领域，点哪个只看哪个；再点一下 / 点「全部」回到全部。
+     · 点「自选」在面板里勾几个领域按确定 → 存 customTopics（localStorage: yukkofTopicsPick），
+       主行只留选中的领域，列表也只显示这些领域。
+     · 某个语言版本里自选领域一个都没有时，自动按「全部领域」处理，绝不白屏。 */
+  var PICK_KEY = "yukkofTopicsPick";
+  var customTopics = null;
+  try { localStorage.removeItem("yukkofTopicsOff"); } catch (e0) {}   /* 上一版多选留下的旧键，清掉 */
   try {
-    var savedOff = JSON.parse(localStorage.getItem(OFF_KEY) || "[]");
-    if (Object.prototype.toString.call(savedOff) === "[object Array]") {
-      savedOff.forEach(function (id) { if (id) offTopics[String(id)] = 1; });
+    var savedPick = JSON.parse(localStorage.getItem(PICK_KEY) || "null");
+    if (Object.prototype.toString.call(savedPick) === "[object Array]") {
+      var arrPick = [];
+      savedPick.forEach(function (id) {
+        id = String(id || "");
+        if (id && arrPick.indexOf(id) < 0) arrPick.push(id);
+      });
+      if (arrPick.length) customTopics = arrPick;
     }
-  } catch (e) { offTopics = {}; }
-  function saveOff() {
+  } catch (e2) { customTopics = null; }
+  function savePick() {
     try {
-      var arr = Object.keys(offTopics).filter(function (k) { return offTopics[k] && k !== "all"; });
-      if (arr.length) localStorage.setItem(OFF_KEY, JSON.stringify(arr));
-      else localStorage.removeItem(OFF_KEY);
-    } catch (e) {}
+      if (customTopics && customTopics.length) localStorage.setItem(PICK_KEY, JSON.stringify(customTopics));
+      else localStorage.removeItem(PICK_KEY);
+    } catch (e3) {}
   }
-  function topicOn(tid) { return !offTopics[tid || "tech"]; }
   function panelTopics(panel) {
     var avail = {};
     if (!panel) return avail;
@@ -1210,9 +1219,17 @@
     });
     return avail;
   }
+  /* 当前版本有效的自选子集：null = 没开自选 / 这一版里选的领域一个都没有（或等于全选）→ 按全部领域 */
+  function scopeOf(ed) {
+    if (!customTopics || !customTopics.length) return null;
+    var avail = Object.keys(panelTopics(panelOf(ed)));
+    var sel = avail.filter(function (t) { return customTopics.indexOf(t) >= 0; });
+    if (!sel.length || sel.length >= avail.length) return null;
+    return sel;
+  }
 
   panels.forEach(function (p) {
-    state[p.getAttribute("data-ed")] = { src: "all", shown: PAGE };
+    state[p.getAttribute("data-ed")] = { src: "all", shown: PAGE, topic: "all" };
   });
 
   var T = {
@@ -1282,9 +1299,12 @@
     });
   }
 
-  function hitCard(c, st) {
+  function hitCard(c, st, ed) {
     if (c.getAttribute("data-noimg")) return false;
-    if (!topicOn(c.getAttribute("data-topic"))) return false;
+    var tid = c.getAttribute("data-topic") || "tech";
+    if (st.topic && st.topic !== "all" && tid !== st.topic) return false;
+    var sc = scopeOf(ed);
+    if (sc && sc.indexOf(tid) < 0) return false;
     return st.src === "all" || c.getAttribute("data-source") === st.src;
   }
 
@@ -1297,7 +1317,7 @@
     var sideCards = Array.prototype.slice.call(panel.querySelectorAll(".ed-side .ncard"));
     var cards = Array.prototype.slice.call(panel.querySelectorAll(".ed-grid .ncard"));
 
-    var hit = function (c) { return hitCard(c, st); };
+    var hit = function (c) { return hitCard(c, st, ed); };
     if (hero) hero.hidden = !hit(hero);
     var sideShown = 0;
     sideCards.forEach(function (c) {
@@ -1333,34 +1353,35 @@
   function syncChips(ed) {
     var st = state[ed];
     if (!st) return;
-    /* TOPIC-SINGLE-1226：领域按钮只显示当前版本真有新闻的领域；「全部」＝全选（全部可用领域都勾上时按下态），「反选」＝把勾/未勾整个倒过来 */
+    /* TOPIC-PICK-1226：只显示当前版本真有新闻的领域；开了自选只留选中的那几个（「全部」仍在）。
+       「全部」按下 = 当前范围内全部领域；领域按钮按下 = 只看这一个；「自选」按下 = 自选了子集，带数量小标。 */
     var panel = panelOf(ed);
     var avail = panelTopics(panel);
     var ids = Object.keys(avail);
-    if (ids.length && !ids.some(topicOn)) { offTopics = {}; saveOff(); }  /* 全被取消 → 回到全选 */
-    var onCount = ids.filter(topicOn).length;
+    var sc = scopeOf(ed);
+    if (st.topic !== "all" && (!avail[st.topic] || (sc && sc.indexOf(st.topic) < 0))) st.topic = "all";
     topicChips.forEach(function (c) {
       var tf = c.getAttribute("data-topic-filter") || "all";
       if (tf === "all") {
         c.hidden = !ids.length;
-        c.setAttribute("aria-pressed", String(ids.length > 0 && onCount === ids.length));
-      } else if (tf === "invert") {
-        c.hidden = ids.length < 2;
-        c.setAttribute("aria-pressed", "false");
+        c.setAttribute("aria-pressed", String(ids.length > 0 && st.topic === "all"));
+      } else if (tf === "pick") {
+        c.hidden = !ids.length;
+        c.setAttribute("aria-pressed", String(!!sc));
+        if (pickBadge) {
+          pickBadge.textContent = sc ? String(sc.length) : "";
+          pickBadge.hidden = !sc;
+        }
       } else {
-        c.hidden = !avail[tf];
-        c.setAttribute("aria-pressed", String(!!avail[tf] && topicOn(tf)));
+        var inScope = !!avail[tf] && (!sc || sc.indexOf(tf) >= 0);
+        c.hidden = !inScope;
+        c.setAttribute("aria-pressed", String(inScope && st.topic === tf));
       }
     });
-    var cnt = document.getElementById("news-topics-count");
-    if (cnt) {
-      var d = window.__i18n || I18N[ed] || I18N.zh || {};
-      var tpl = d.topicsPicked || "{n}/{m}";
-      cnt.textContent = tpl.replace("{n}", onCount).replace("{m}", ids.length);
-    }
     var srcRow = document.getElementById("news-sources");
     if (srcRow) srcRow.hidden = true;
     srcChips.forEach(function (c) { c.hidden = true; });
+    if (pickOpen) placePick();
   }
 
   function setEdition(ed) {
@@ -1368,9 +1389,11 @@
     if (!state[ed]) return;
     if (ed !== active && window.__ttsStop) window.__ttsStop();
     if (ed !== active) {
-      /* 换版本时回到第一页（领域勾选是全局的，不跟着版本清空；这一版没内容时 syncChips 会自动恢复全选） */
+      /* 换版本时回到「全部领域」+ 第一页（自选子集是全局的，不跟着版本清空；这一版里没有自选领域时自动按全部） */
+      state[ed].topic = "all";
       state[ed].src = "all";
       state[ed].shown = PAGE;
+      if (pickOpen) closePick();
     }
     active = ed;
     panels.forEach(function (p) {
@@ -1507,37 +1530,22 @@
     c.addEventListener("click", function (e) {
       var ed = active;
       if (!state[ed]) return;
-      if (window.__ttsStop) window.__ttsStop();
       var tf = c.getAttribute("data-topic-filter") || "all";
-      var ids = Object.keys(panelTopics(panelOf(ed)));
-      if (!ids.length) return;
-      if (tf === "all") {
-        offTopics = {};                       /* 「全部」：一键全选 */
-      } else if (tf === "invert") {
-        /* 「反选」：勾上的取消、没勾的勾上（原本全选时反选＝全不选，就不动，保持全选） */
-        var nextOff = {};
-        ids.forEach(function (t) { if (!offTopics[t]) nextOff[t] = 1; });
-        if (Object.keys(nextOff).length >= ids.length) return;
-        offTopics = nextOff;
-      } else if (e.target && e.target.closest && e.target.closest(".chip-tick")) {
-        /* 点小方框：只勾 / 取消这一个领域，其它已勾的保留（多选叠加） */
-        if (offTopics[tf]) {
-          delete offTopics[tf];               /* 空框 → 勾上 */
-        } else {
-          /* 至少留一个领域勾着：取消后一个都不剩就不让取消 */
-          var left = ids.filter(function (t) { return t !== tf && topicOn(t); }).length;
-          if (!left) return;
-          offTopics[tf] = 1;                  /* 打勾 → 去掉勾 */
-        }
-      } else {
-        /* 点胶囊本体：只看这一个领域（独占打勾，其它全部去掉勾） */
-        var sole = !offTopics[tf] && ids.filter(topicOn).length === 1;
-        if (!sole) {
-          offTopics = {};
-          ids.forEach(function (t) { if (t !== tf) offTopics[t] = 1; });
-        }
+      if (tf === "pick") {
+        /* 「自选」：点开 / 收起自选面板（面板里的「确定 / 取消」才真正改筛选） */
+        e.stopPropagation();
+        if (pickOpen) closePick(); else openPick();
+        return;
       }
-      saveOff();
+      if (window.__ttsStop) window.__ttsStop();
+      if (!Object.keys(panelTopics(panelOf(ed))).length) return;
+      if (tf === "all") {
+        state[ed].topic = "all";
+      } else {
+        /* 点领域 = 只看这一个；再点一下已经选中的领域 = 回到「全部」 */
+        state[ed].topic = state[ed].topic === tf ? "all" : tf;
+      }
+      if (pickOpen) closePick();
       state[ed].src = "all";
       state[ed].shown = PAGE;
       syncChips(ed);
@@ -1545,6 +1553,160 @@
       pingAutoMore();
     });
   });
+
+  /* ---------- TOPIC-PICK-1226：「自选领域」面板（勾选领域 / 全选 / 反选 / 确定） ---------- */
+  var pickWrap = document.getElementById("topic-pick");
+  var pickGrid = document.getElementById("tp-grid");
+  var pickCount = document.getElementById("tp-count");
+  var pickOk = document.getElementById("tp-ok");
+  var pickAllBtn = document.getElementById("tp-all");
+  var pickInvBtn = document.getElementById("tp-inv");
+  var pickCancelBtn = document.getElementById("tp-cancel");
+  var pickCloseBtn = document.getElementById("tp-close");
+  var pickOpen = false;
+  var pickDraft = {};
+  var pickAvail = [];
+  var mqSheet = window.matchMedia ? window.matchMedia("(max-width: 640px)") : { matches: false };
+
+  function pickLabel(tid) {
+    for (var i = 0; i < topicChips.length; i++) {
+      if (topicChips[i].getAttribute("data-topic-filter") === tid) {
+        var k = topicChips[i].querySelector(".chip-k");
+        return k ? k.textContent.trim() : tid;
+      }
+    }
+    return tid;
+  }
+  function pickCountNow() {
+    var n = 0;
+    pickAvail.forEach(function (tid) { if (pickDraft[tid]) n++; });
+    return n;
+  }
+  function renderPick() {
+    var n = pickCountNow();
+    Array.prototype.forEach.call(pickGrid.querySelectorAll(".tp-opt"), function (b) {
+      var tid = b.getAttribute("data-topic");
+      b.setAttribute("aria-pressed", pickDraft[tid] ? "true" : "false");
+    });
+    var d = window.__i18n || I18N[active] || I18N.zh || {};
+    var tpl = d.topicsPicked || "{n}/{m}";
+    pickCount.textContent = tpl.replace("{n}", n).replace("{m}", pickAvail.length);
+    pickOk.disabled = n === 0;
+  }
+  function buildPick() {
+    var ed = active;
+    var avail = Object.keys(panelTopics(panelOf(ed)));
+    var sc = scopeOf(ed);
+    pickAvail = avail;
+    pickDraft = {};
+    avail.forEach(function (tid) { if (!sc || sc.indexOf(tid) >= 0) pickDraft[tid] = 1; });
+    pickGrid.innerHTML = "";
+    avail.forEach(function (tid) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tp-opt";
+      b.setAttribute("data-topic", tid);
+      b.setAttribute("aria-pressed", pickDraft[tid] ? "true" : "false");
+      var tk = document.createElement("span");
+      tk.className = "tp-tick";
+      tk.setAttribute("aria-hidden", "true");
+      var kl = document.createElement("span");
+      kl.className = "tp-k";
+      kl.textContent = pickLabel(tid);
+      b.appendChild(tk);
+      b.appendChild(kl);
+      b.addEventListener("click", function () {
+        if (pickDraft[tid]) delete pickDraft[tid]; else pickDraft[tid] = 1;
+        renderPick();
+      });
+      pickGrid.appendChild(b);
+    });
+    renderPick();
+  }
+  function placePick() {
+    if (!pickOpen || !pickWrap || !pickBtn) return;
+    if (mqSheet.matches) {
+      /* 手机：底部抽屉，由 CSS 接管位置 */
+      pickWrap.classList.add("is-sheet");
+      pickWrap.style.left = pickWrap.style.top = pickWrap.style.right = pickWrap.style.bottom = "";
+      return;
+    }
+    pickWrap.classList.remove("is-sheet");
+    var r = pickBtn.getBoundingClientRect();
+    var pw = pickWrap.offsetWidth, ph = pickWrap.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight, pad = 12;
+    var left = Math.min(Math.max(pad, r.left), Math.max(pad, vw - pw - pad));
+    var top = r.bottom + 10;
+    if (top + ph > vh - pad) {
+      if (r.top - 10 - ph >= pad) top = r.top - 10 - ph;   /* 下面放不下 → 翻到按钮上面 */
+      else top = Math.max(pad, vh - ph - pad);
+    }
+    pickWrap.style.left = Math.round(left) + "px";
+    pickWrap.style.top = Math.round(Math.max(pad, top)) + "px";
+  }
+  function openPick() {
+    if (!pickWrap || !pickBtn) return;
+    pickOpen = true;
+    buildPick();
+    pickWrap.hidden = false;
+    pickBtn.classList.add("is-open");
+    pickBtn.setAttribute("aria-expanded", "true");
+    placePick();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(placePick);
+  }
+  function closePick() {
+    if (!pickWrap) return;
+    pickOpen = false;
+    pickWrap.hidden = true;
+    pickWrap.classList.remove("is-sheet");
+    if (pickBtn) {
+      pickBtn.classList.remove("is-open");
+      pickBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+  function applyPick() {
+    var ed = active;
+    if (!state[ed] || !pickAvail.length) return;
+    var avail = pickAvail.slice();
+    var sel = avail.filter(function (tid) { return !!pickDraft[tid]; });
+    if (!sel.length) return;
+    /* 全选 = 不启用自选（恢复默认：主行显示全部领域）；否则只留选中的这几个 */
+    customTopics = sel.length >= avail.length ? null : sel;
+    savePick();
+    state[ed].topic = "all";
+    state[ed].src = "all";
+    state[ed].shown = PAGE;
+    closePick();
+    syncChips(ed);
+    apply(ed);
+    pingAutoMore();
+  }
+  if (pickWrap && pickBtn && pickGrid) {
+    pickAllBtn.addEventListener("click", function () {
+      pickDraft = {};
+      pickAvail.forEach(function (tid) { pickDraft[tid] = 1; });
+      renderPick();
+    });
+    pickInvBtn.addEventListener("click", function () {
+      var next = {};
+      pickAvail.forEach(function (tid) { if (!pickDraft[tid]) next[tid] = 1; });
+      pickDraft = next;
+      renderPick();
+    });
+    pickOk.addEventListener("click", applyPick);
+    pickCancelBtn.addEventListener("click", closePick);
+    if (pickCloseBtn) pickCloseBtn.addEventListener("click", closePick);
+    document.addEventListener("click", function (e) {
+      if (!pickOpen) return;
+      if (pickWrap.contains(e.target) || pickBtn.contains(e.target)) return;
+      closePick();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (pickOpen && (e.key === "Escape" || e.key === "Esc")) closePick();
+    });
+    window.addEventListener("resize", function () { if (pickOpen) placePick(); });
+    window.addEventListener("scroll", function () { if (pickOpen) placePick(); }, { passive: true, capture: true });
+  }
 
   srcChips.forEach(function (c) {
     c.addEventListener("click", function () {
@@ -1576,7 +1738,7 @@
     var panel = panelOf(ed), st = state[ed];
     if (!panel || !st) return 0;
     var cards = panel.querySelectorAll(".ed-grid .ncard"), n = 0;
-    for (var i = 0; i < cards.length; i++) if (hitCard(cards[i], st)) n++;
+    for (var i = 0; i < cards.length; i++) if (hitCard(cards[i], st, ed)) n++;
     return Math.max(0, n - st.shown);
   }
   function nearPageBottom() {
@@ -1609,7 +1771,7 @@
     var st = state[active];
     if (!panel || !st) return [];
     return Array.prototype.slice.call(panel.querySelectorAll(".ncard"))
-      .filter(function (c) { return hitCard(c, st); });
+      .filter(function (c) { return hitCard(c, st, active); });
   };
   window.__ttsEnsure = function (card) {
     var panel = panelOf(active);
