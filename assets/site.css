@@ -6035,16 +6035,10 @@ body.home.tts-open {
 
 /* ============================================================
    MOBILE-TOPCLEAN-1226（用户 12-26 凌晨）：
-   · 竖屏（<=760px）顶部不再单独出现那 3 个「网页版」胶囊（.side-web 原卡片隐藏），
+   · [已恢复 MOBILE-WEB-BACK-1227：竖屏顶部重新显示 3 个「网页版」胶囊，见下] 原竖屏（<=760px）顶部不再单独出现那 3 个「网页版」胶囊（.side-web 原卡片隐藏），
      网页版入口改到每一块「我的软件」卡片底部一行小链接（由 site.js 的 .mob-web 生成）；
    · 同时把文字导航（新闻 / 我的软件 / 联系）继续藏住（<=980px 已在 NAV-MOBILE-1225 里）。
    ============================================================ */
-@media (max-width: 760px) {
-  body.home .home-side .side-web {
-    display: none !important;
-  }
-}
-
 @media (max-width: 760px) {
   body.home .ed .side-store.in-flow .mob-web,
   body.home .side-store.in-flow.mob-ad .mob-web {

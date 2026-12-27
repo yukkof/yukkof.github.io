@@ -1501,7 +1501,7 @@ var __ykStore = (function () {
       sideStore.classList.add("in-flow");
       var latest = panel.querySelector(".ed-latest");
       if (latest && sideStore.parentNode !== panel) panel.insertBefore(sideStore, latest);
-      decorateStoreBlock(sideStore, true);
+      decorateStoreBlock(sideStore, false); /* MOBILE-WEB-BACK-1227：顶部胶囊已恢复，卡片底部不再重复列网页版 */
     } else {
       sideStore.classList.remove("in-flow");
       if (sideStore.parentNode !== homeSide) homeSide.appendChild(sideStore);
@@ -1539,7 +1539,7 @@ var __ykStore = (function () {
       grid.insertBefore(makeAdSlot(), stops[j].nextSibling);
     }
     Array.prototype.forEach.call(panel.querySelectorAll(".side-store.mob-ad"), function (n) {
-      decorateStoreBlock(n, true);
+      decorateStoreBlock(n, false);
     });
   }
 
