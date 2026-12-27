@@ -912,3 +912,10 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
          ② assets/site.js 里 layoutStoreAds 两处 decorateStoreBlock(..., true) 改 false，不再在「我的软件」块底部重复列网页版。
   · 实测：320/360/390/430/600/760px 顶部都是 3 个胶囊一行（图标 + 短名），紧接「今日新鲜事」，无横向溢出；「我的软件」块底部不再重复；
     桌面 1440 右栏网页版卡片不变。线上已生效（site.css?v=7496be41、site.js?v=26b958a0）。
+
+【第四十七次修改 · 2026-12-27 午 · Curvora 网页版直达地址修正（CURVORA-URL-1227）】
+  · 用户发现右栏点「Curvora 网页版」先跳到旧地址 todo.yukkof.com/bm/web（不对的网址），要直接去 https://curvora.yukkof.com/。
+  · 改法：data/apps.json 的 curvora-web 条目 href 与 sso 两处都改为 https://curvora.yukkof.com/（原为 https://todo.yukkof.com/bm/web），重新 build。
+    所有页面（首页右栏、顶栏 nav-web、nav-user 的 data-web、apps.html 等）自动同步，旧地址全文 0 处残留。
+  · 实测：本地 + 线上点「Curvora 网页版」新标签直接打开 https://curvora.yukkof.com/（标题「Curvora 浏览器 · 首页」）；
+    一件清单 → https://todo.yukkof.com/、Arcuva → https://remote.yukkof.com/ 保持不动。线上已生效，提交 a23c88e。
