@@ -904,3 +904,11 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
     自动 → 第一句用在线 Microsoft Xiaoxiao Online；播放中改选本地 Huihui → 当前句立刻改用本地、下拉保持所选不再跳自动；
     再改选在线 Yunxi → 立刻用 Yunxi；刷新页面 → 下拉仍是 Yunxi、朗读用 Yunxi；把在线语音全部模拟失败 → 依次试遍在线后自动落到本地 Huihui，
     后续句子直接用本地不再卡；控制台 0 报错。重新 build 后 site.js?v=bd3f9ae5。
+
+【第四十六次修改 · 2026-12-27 午 · 手机端顶部恢复 3 个网页版登录胶囊（MOBILE-WEB-BACK-1227）】
+  · 用户反馈：手机模式「今日新鲜事」上面原来有一条横过去 3 个登录软件（一件清单 / Curvora / Arcuva），现在不见了。
+  · 原因：此前 MOBILE-TOPCLEAN-1226 在 <=760px 隐藏了 .side-web，改把网页版入口折到「我的软件」卡片底部（.mob-web）。
+  · 改法：① assets/site.css 删掉 @media(max-width:760px) 里 body.home .home-side .side-web{display:none!important}；
+         ② assets/site.js 里 layoutStoreAds 两处 decorateStoreBlock(..., true) 改 false，不再在「我的软件」块底部重复列网页版。
+  · 实测：320/360/390/430/600/760px 顶部都是 3 个胶囊一行（图标 + 短名），紧接「今日新鲜事」，无横向溢出；「我的软件」块底部不再重复；
+    桌面 1440 右栏网页版卡片不变。线上已生效（site.css?v=7496be41、site.js?v=26b958a0）。
