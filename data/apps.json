@@ -636,8 +636,8 @@
       "status": "released",
       "icon": "assets/img/curvora-icon.jpg",
       "direct": true,
-      "href": "https://todo.yukkof.com/bm/web",
-      "sso": "https://todo.yukkof.com/bm/web"
+      "href": "https://curvora.yukkof.com/",
+      "sso": "https://curvora.yukkof.com/"
     },
     {
       "slug": "arcuva-web",
