@@ -122,6 +122,13 @@ STORE_ICONS = {
         '<rect x="2" y="12.8" width="9.2" height="9.2"/><rect x="12.8" y="12.8" width="9.2" height="9.2"/>'
         "</svg>"
     ),
+    "extension": (
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M10 4a2 2 0 1 1 4 0v1h2.6A1.4 1.4 0 0 1 18 6.4V9h1a2 2 0 1 1 0 4h-1v2.6'
+        'a1.4 1.4 0 0 1-1.4 1.4H14v1a2 2 0 1 1-4 0v-1H7.4A1.4 1.4 0 0 1 6 15.6V13H5a2 2 0 1 1 0-4h1V6.4'
+        'A1.4 1.4 0 0 1 7.4 5H10V4z"/></svg>'
+    ),
     "generic": (
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -133,12 +140,15 @@ STORE_META = {
     "apple": ("Download on the", "App Store"),
     "google": ("GET IT ON", "Google Play"),
     "microsoft": ("Get it from", "Microsoft Store"),
+    "extension": ("Add to", "扩展商店"),
     "generic": ("", "应用市场"),
 }
 
 
 def store_kind(name):
     n = (name or "").lower()
+    if "chrome" in n or "edge" in n or "扩展" in n or "加载项" in n or "extension" in n:
+        return "extension"
     if "app store" in n or "apple" in n or "ios" in n:
         return "apple"
     if "google" in n or "play" in n or "安卓" in n or "android" in n:
@@ -152,6 +162,8 @@ def store_btn(name, url, soon=False):
     kind = store_kind(name)
     small, big = STORE_META[kind]
     label = name if kind == "generic" else big
+    if kind == "extension":
+        label = name
     if kind == "generic":
         small = "前往"
     if soon:
@@ -512,7 +524,12 @@ def app_overview_card_html(app):
         zh1_hant = zh_conv.convert(zh1, "zh-hant")
     except Exception:
         zh1_hant = zh1
-    shots = [x for x in (app.get("screenshots") or []) if isinstance(x, str) and x]
+    shots = []
+    for x in (app.get("screenshots") or []):
+        if isinstance(x, str) and x:
+            shots.append(x)
+        elif isinstance(x, dict) and x.get("img"):
+            shots.append(x["img"])       # 带说明文字的截图：{"img": ..., "title": ...}
     shot = shots[0] if shots else ""
     if shot:
         media = '<div class="appc-media"><img src="%s" alt="" loading="lazy" decoding="async"></div>' % esc(shot)
@@ -1085,10 +1102,11 @@ def main():
     platforms.sort()
 
     # hidden: 只生成自己的下载页（/apps/<slug>/），不上首页「我的软件」列表、不算进 APP_COUNT
-    store_apps = [a for a in apps if not a.get("direct") and not a.get("hidden")]
+    store_apps = [a for a in apps if not a.get("direct") and not a.get("hidden") and a.get("kind") != "extension"]
+    ext_apps = [a for a in apps if not a.get("direct") and not a.get("hidden") and a.get("kind") == "extension"]
     direct_apps = [a for a in apps if a.get("direct")]
-    # 右侧栏拆成两块：上面「网页版 · 直接登录」，下面「我的软件」（原生 App），明确隔开
-    side_apps = "".join(app_row_html(a) for a in store_apps).replace("{{ASSETS}}", "")
+    # 右侧栏拆成两块：上面「网页版 · 直接登录」，下面「我的软件」（原生 App + 浏览器扩展），明确隔开
+    side_apps = "".join(app_row_html(a) for a in store_apps + ext_apps).replace("{{ASSETS}}", "")
     if not side_apps:
         side_apps = '<p class="side-empty">还没有软件，去 data/apps.json 里加一个吧。</p>'
     web_apps = "".join(app_row_html(a) for a in direct_apps).replace("{{ASSETS}}", "")
@@ -1127,7 +1145,9 @@ def main():
         "EMAIL": esc(email),
         "GITHUB": esc(github),
         "YEAR": year,
-        "APP_COUNT": len(store_apps),
+        "APP_COUNT": len(store_apps) + len(ext_apps),
+        "STORE_COUNT": len(store_apps),
+        "EXT_COUNT": len(ext_apps),
         "WEB_COUNT": len(direct_apps),
         "PLATFORM_COUNT": len(platforms),
         "SOURCE_COUNT": source_count,
@@ -1186,6 +1206,7 @@ def main():
                 FOOTER_LINKS=footer_links_html("index.html", "", github, email),
                 LANG_OPTIONS=lang_options,
                 APPS_GRID="".join(app_overview_card_html(a) for a in store_apps),
+                EXT_GRID="".join(app_overview_card_html(a) for a in ext_apps),
                 WEB_GRID="".join(web_overview_card_html(a) for a in direct_apps),
                 HERO_PLATS=hero_plats,
             ),

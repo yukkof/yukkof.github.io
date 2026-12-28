@@ -919,3 +919,24 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
     所有页面（首页右栏、顶栏 nav-web、nav-user 的 data-web、apps.html 等）自动同步，旧地址全文 0 处残留。
   · 实测：本地 + 线上点「Curvora 网页版」新标签直接打开 https://curvora.yukkof.com/（标题「Curvora 浏览器 · 首页」）；
     一件清单 → https://todo.yukkof.com/、Arcuva → https://remote.yukkof.com/ 保持不动。线上已生效，提交 a23c88e。
+
+【第四十八次修改 · 2026-12-28 下午 · 官网加上两款浏览器扩展（EXT-SITE-1228）】
+  · 用户要求：把两款浏览器插件（Curvora 书签、智能网页朗读助手）加到官网——软件页、详情/下载页都要有。
+  · 改法：
+    1) data/apps.json 新增两条 kind=extension 的条目：
+       · curvora-bookmarks（Curvora 书签 v1.2.6，Chrome / Edge，64 KB，5 张截图带说明）
+       · smart-web-reader（智能网页朗读助手 v2.6，Chrome / Edge，102 KB，4 张截图带说明）
+       下载方式都是 store：Chrome 应用商店 + Microsoft Edge 加载项两个按钮（链接就是两商店的正式地址，审核通过后生效）。
+    2) build.py：store_kind 新增 extension（名称含 chrome / edge / 扩展 / 加载项），按钮用拼图图标 + 商店名；
+       原生 App 与浏览器扩展分开（APP_COUNT 仍为总数，STORE_COUNT 给 apps.html 的「原生 App」用，EXT_COUNT 给「浏览器扩展」用）；
+       详情页照常生成 apps/<slug>/index.html；首页右栏「我的软件」把扩展排在原生 App 后面（站内搜索自动收录）；
+       app_overview_card_html 的封面图支持 {"img","title"} 这种带说明的截图。
+    3) templates/apps.html：新增「浏览器扩展」板块（在原生 App 与网页版之间）；assets/doc.css 该板块用两列宽卡片，手机端单列。
+    4) assets/site.js：11 种语言补 appsExtTitle / appsExtNote、两款扩展的名字与一句话；简体 / 繁体 / 英文的导语补上「浏览器扩展」。
+    5) sitemap.xml 加两个详情页地址；data/apps.json 的 site.intro / introEn 补上扩展一句。
+    6) 图片：assets/img 新增 curvora-bookmarks-icon.png、curvora-bookmarks-1..5.jpg、smart-web-reader-icon.png、smart-web-reader-1..4.jpg
+       （截图从商店用的 1280×800 PNG 转 JPEG，体积从 4 MB 压到约 1.1 MB）。
+  · 实测（本地 8788 预览 + Playwright）：apps.html 三个板块 6 / 2 / 3 张卡片、计数正确、封面与图标都能加载、0 报错；
+    两个详情页标题 / 简介 / 功能 / 截图说明 / 平台版本体积 / 两个商店按钮齐全，切 EN 名称和说明跟着变；手机 390px 单列无横向溢出；
+    首页右栏「我的软件」8 行（含两款扩展），搜索「书签」能搜到 Curvora 书签。
+  · 备份：assets/doc.css、templates/apps.html、build.py、data/apps.json、assets/site.js 均由 git 记录（上一提交 418a0db）。

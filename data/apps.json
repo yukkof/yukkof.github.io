@@ -4,8 +4,8 @@
     "brandLetter": "Y",
     "tagline": "每日新鲜事，和我的小软件",
     "taglineEn": "Daily news, and small apps I build.",
-    "intro": "每天从各家媒体公开的 RSS 里挑值得看的新闻——科技之外还有财经、科学、汽车、游戏、健康、体育、文化、社会、旅游、美食、时尚、猎奇、生活、文学、历史、艺术、设计、音乐、自然、萌宠；也顺便放着我做的小软件：给 Apple Vision Pro 的空间影院、CAD 查看器、空间看图、曲面远程桌面、弧形标签页浏览器，还有 Windows 和安卓的本地音乐播放器。一次性买断，没有订阅、不用注册账号、不联网也不上传。",
-    "introEn": "A daily pick of news from public RSS feeds — tech plus business, science, auto, gaming, health, sports, culture, society, travel, food, fashion, curiosities, life, books, history, art, design, music, nature and pets — alongside the small apps I build: a spatial cinema, CAD viewer, spatial photo explorer, curved remote desktop and curved-tab browser for Apple Vision Pro, and a local music player for Windows and Android. One-time purchase: no subscription, no account, nothing uploaded.",
+    "intro": "每天从各家媒体公开的 RSS 里挑值得看的新闻——科技之外还有财经、科学、汽车、游戏、健康、体育、文化、社会、旅游、美食、时尚、猎奇、生活、文学、历史、艺术、设计、音乐、自然、萌宠；也顺便放着我做的小软件：给 Apple Vision Pro 的空间影院、CAD 查看器、空间看图、曲面远程桌面、弧形标签页浏览器，还有 Windows 和安卓的本地音乐播放器，以及装进 Chrome / Edge 的浏览器扩展（书签桌面和网页朗读）。一次性买断，没有订阅、不用注册账号、不联网也不上传。",
+    "introEn": "A daily pick of news from public RSS feeds — tech plus business, science, auto, gaming, health, sports, culture, society, travel, food, fashion, curiosities, life, books, history, art, design, music, nature and pets — alongside the small apps I build: a spatial cinema, CAD viewer, spatial photo explorer, curved remote desktop and curved-tab browser for Apple Vision Pro, a local music player for Windows and Android, and browser extensions for Chrome and Edge (a bookmark desk and a page reader). One-time purchase: no subscription, no account, nothing uploaded.",
     "author": "黄彧",
     "email": "495509885@qq.com",
     "github": "https://github.com/yukkof",
@@ -603,6 +603,161 @@
             "qEn": "Can I use it on several devices at once?",
             "a": "可以。同一个账号在手机、平板、电脑上同时使用，改动会自动同步。",
             "aEn": "Yes. Sign in with the same account on phone, tablet and computer — changes sync automatically."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "curvora-bookmarks",
+      "kind": "extension",
+      "name": "Curvora 书签",
+      "nameEn": "Curvora Bookmarks",
+      "tagline": "新标签页书签桌面 + 多端同步的浏览器插件",
+      "taglineEn": "A new-tab bookmark desk with sync, as a Chrome / Edge extension",
+      "platforms": [
+        "Chrome",
+        "Edge"
+      ],
+      "status": "released",
+      "version": "1.2.6",
+      "updated": "2026-12-28",
+      "size": "64 KB",
+      "icon": "assets/img/curvora-bookmarks-icon.png",
+      "screenshots": [
+        {
+          "img": "assets/img/curvora-bookmarks-1.jpg",
+          "title": "一键保存网页",
+          "titleEn": "Save the page in one click"
+        },
+        {
+          "img": "assets/img/curvora-bookmarks-2.jpg",
+          "title": "新标签页书签桌面",
+          "titleEn": "Your bookmarks on the New Tab page"
+        },
+        {
+          "img": "assets/img/curvora-bookmarks-3.jpg",
+          "title": "搜索与多引擎",
+          "titleEn": "Search and switch engines"
+        },
+        {
+          "img": "assets/img/curvora-bookmarks-4.jpg",
+          "title": "文件夹整理",
+          "titleEn": "Organise into folders"
+        },
+        {
+          "img": "assets/img/curvora-bookmarks-5.jpg",
+          "title": "设为首页",
+          "titleEn": "Set as home page"
+        }
+      ],
+      "description": "Curvora 书签是一个轻量的浏览器书签插件：点一下工具栏图标，正在看的网页就存下来了——标题、网址、图标自动填好，按「保存书签」即可。不用选页面也不用选文件夹，新书签追加到最后一页末尾，之后随便拖到哪儿都行。\n安装后，新标签页（Ctrl+T）变成你的书签桌面：高清壁纸、搜索框和一格格书签，深色浅色主题都有。书签可以分文件夹、分多页摆放；长按桌面空白处进入页面缩览，拖一拖就能调整页面和书签顺序、设为首页、重命名，或者增删页面。顶部的搜索框能筛选书签、直接打开网址，也能在几个内置搜索引擎之间切换。\n不登录也能用：书签存在本机，断网时还有一个离线书签页兜底。登录 Curvora 账号会把本地书签合并到云端，手机、公司电脑和头显上看到的是同一份书签；这个账号和 Curvora 网页版、安卓版、PICO 版通用。没有广告，没有统计和跟踪代码。",
+      "descriptionEn": "Curvora Bookmarks is a lightweight bookmarking extension: click the toolbar icon to save the page you are reading — title, URL and icon are filled in automatically, then press Save bookmark. No page or folder picker: new bookmarks are appended to the end of the last page and can be dragged anywhere later.\nAfter installing, your New Tab page (Ctrl+T) becomes a Curvora bookmark desk: HD wallpapers, a search box and bookmark tiles, with dark and light themes. Group bookmarks into folders or split them across pages; long-press the empty desktop to open the page overview, then drag to reorder pages and bookmarks, set a home page, rename, add or delete pages. The top search bar filters your bookmarks, opens typed URLs directly and switches between several built-in search engines.\nNo account needed: bookmarks live in your browser and work offline, with an offline bookmark page as a fallback. Sign in with a Curvora account to merge local bookmarks to the cloud and keep the same bookmarks on your phone, work computer and headset — the same account works in the Curvora web app, Android and PICO versions. No ads, analytics or tracking code.",
+      "features": [
+        "点工具栏图标一键保存当前网页，标题 / 网址 / 图标自动填好",
+        "新标签页变成书签桌面：壁纸、搜索框、书签磁贴，深浅主题可选",
+        "书签可分文件夹、分多页；长按桌面进页面缩览，拖动整理顺序",
+        "图标可用网站图标、文字磁贴（1–4 字，颜色字号可调）或本地图片",
+        "顶部搜索框筛选书签、直达网址、切换内置搜索引擎",
+        "不登录也能用，离线可用；登录后本地书签合并云端，多端同步",
+        "权限克制：只在点图标时读当前标签页；无广告、无统计、无跟踪"
+      ],
+      "featuresEn": [
+        "Save the current page in one click — title, URL and icon filled in",
+        "New Tab becomes a bookmark desk: wallpapers, search box, bookmark tiles",
+        "Folders and multiple pages; long-press the desktop for an overview and drag to reorder",
+        "Icons can be a site favicon, a text tile (1–4 characters, colour and size adjustable) or a local image",
+        "Top search bar filters bookmarks, opens URLs and switches search engines",
+        "Works without an account and offline; sign in to merge bookmarks to the cloud and sync across devices",
+        "Minimal permissions: reads the current tab only when you click the icon; no ads, analytics or tracking"
+      ],
+      "download": {
+        "type": "store",
+        "note": "免费安装。已上架 Chrome 应用商店与 Microsoft Edge 加载项，审核通过后点下面按钮直接安装。",
+        "noteEn": "Free. Listed on the Chrome Web Store and Microsoft Edge Add-ons — the buttons below go live once approved.",
+        "stores": [
+          {
+            "name": "Chrome 应用商店",
+            "url": "https://chromewebstore.google.com/detail/ajpfichnhanbkjcaldpplnfbldpaggno"
+          },
+          {
+            "name": "Microsoft Edge 加载项",
+            "url": "https://microsoftedge.microsoft.com/addons/detail/0RDCKD28BDJR"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "smart-web-reader",
+      "kind": "extension",
+      "name": "智能网页朗读助手",
+      "nameEn": "Smart Web Reader",
+      "tagline": "双击段落就能朗读的网页朗读插件",
+      "taglineEn": "Read any web page aloud — double-click a paragraph to start",
+      "platforms": [
+        "Chrome",
+        "Edge"
+      ],
+      "status": "released",
+      "version": "2.6",
+      "updated": "2026-12-28",
+      "size": "102 KB",
+      "icon": "assets/img/smart-web-reader-icon.png",
+      "screenshots": [
+        {
+          "img": "assets/img/smart-web-reader-1.jpg",
+          "title": "双击段落开始朗读",
+          "titleEn": "Double-click a paragraph to read aloud"
+        },
+        {
+          "img": "assets/img/smart-web-reader-2.jpg",
+          "title": "悬浮窗设置",
+          "titleEn": "Floating player and settings"
+        },
+        {
+          "img": "assets/img/smart-web-reader-3.jpg",
+          "title": "文本编辑面板",
+          "titleEn": "Text editor panel"
+        },
+        {
+          "img": "assets/img/smart-web-reader-4.jpg",
+          "title": "英文自动识别",
+          "titleEn": "Automatic language detection"
+        }
+      ],
+      "description": "智能网页朗读助手用浏览器自带的语音合成把网页读出来：双击任意段落就从那里开始读，按空格暂停或继续；悬浮条可以切上一段、下一段，拖到页面任何位置、固定住，也能切换深浅样式。开启「跟随高亮」后，正在读的段落会标出来，颜色自动适配浅色和深色网页。\n语言识别有固定语言、中英自动和国际多语言三种模式，逐段判断语种并自动挑一个匹配的系统声音。文本编辑面板里可以粘贴、输入或导入文字来朗读，还能调声音、语速、音调、音量、字号、文字颜色和背景色，支持单段模式、文内搜索和播放历史；选中文字后右键也有「朗读选中文本」。\n所有朗读都在本机用系统语音完成：不上传、不保存到服务器，没有账号、没有统计、没有广告、没有远程代码。",
+      "descriptionEn": "Smart Web Reader reads web pages aloud with your browser's built-in speech synthesis. Double-click any paragraph to start reading from there, press Space to pause or resume, and use the floating bar to skip to the previous or next paragraph — drag it anywhere, pin it in place, or switch between light and dark styles. Turn on follow highlight and the paragraph being read is marked, with colours that adapt to light and dark pages.\nLanguage detection offers fixed language, auto Chinese/English and international multi-language modes: each paragraph is checked and matched to a suitable system voice. In the text editor panel you can paste, type or import text to be read aloud, and adjust voice, speed, pitch, volume, font size, text colour and background; it also has a single-paragraph mode, search within text and playback history. Selecting text and right-clicking gives you Read selected text.\nAll speech is generated locally by your browser's speech engine — nothing is uploaded or stored on a server, with no account, no analytics, no ads and no remote code.",
+      "features": [
+        "双击段落从该处开始朗读，空格暂停 / 继续",
+        "悬浮控制条可拖动、可固定，支持深浅两种样式",
+        "跟随高亮正在朗读的段落，颜色自动适配明暗页面",
+        "固定语言 / 中英自动 / 国际多语言，逐段匹配系统声音",
+        "文本编辑面板：调声音、语速、音调、音量、字号与配色",
+        "单段模式、文内搜索、播放历史，Alt+Shift+R 直接读剪贴板",
+        "选中文字右键「朗读选中文本」",
+        "纯本地语音合成：不上传、无账号、无广告、无远程代码"
+      ],
+      "featuresEn": [
+        "Double-click a paragraph to start reading there; Space pauses or resumes",
+        "Floating control bar you can drag, pin and switch between light and dark",
+        "Follow highlight marks the paragraph being read, adapting to light and dark pages",
+        "Fixed language, auto Chinese/English or international mode, matching a system voice per paragraph",
+        "Text editor panel: voice, speed, pitch, volume, font size and colours",
+        "Single-paragraph mode, search within text, playback history; Alt+Shift+R reads the clipboard",
+        "Right-click selected text and choose Read selected text",
+        "Speech is generated locally: nothing uploaded, no account, no ads, no remote code"
+      ],
+      "download": {
+        "type": "store",
+        "note": "免费安装。已上架 Chrome 应用商店与 Microsoft Edge 加载项，审核通过后点下面按钮直接安装。",
+        "noteEn": "Free. Listed on the Chrome Web Store and Microsoft Edge Add-ons — the buttons below go live once approved.",
+        "stores": [
+          {
+            "name": "Chrome 应用商店",
+            "url": "https://chromewebstore.google.com/detail/bdjajgpiiijaikakjmfdeeabdafgmdlp"
+          },
+          {
+            "name": "Microsoft Edge 加载项",
+            "url": "https://microsoftedge.microsoft.com/addons/detail/0RDCKFN10M5W"
           }
         ]
       }

@@ -816,6 +816,11 @@ html[lang="en"] .lang-en {
   color: var(--fg-3);
 }
 
+/* 浏览器扩展板块：通常就一两款，用两列宽卡片，别在右边空出一格 */
+.apps-sec-ext .apps-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .apps-foot-note {
   margin-top: 34px;
   padding-top: 16px;
@@ -846,7 +851,8 @@ html[lang="en"] .lang-en {
 }
 
 @media (max-width: 600px) {
-  .apps-grid {
+  .apps-grid,
+  .apps-sec-ext .apps-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }

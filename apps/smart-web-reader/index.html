@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能网页朗读助手 — yukkof</title>
+<meta name="description" content="双击段落就能朗读的网页朗读插件">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="智能网页朗读助手 — yukkof">
+<meta property="og:description" content="双击段落就能朗读的网页朗读插件">
+<meta property="og:image" content="../../assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css?v=7496be41">
+</head>
+<body>
+
+<div class="nav-shell">
+  <nav class="nav">
+    <a class="brand" href="../../index.html">
+      <span class="brand-word" data-zh="yukkof" data-en="yukkof">yukkof</span><span class="brand-cursor" aria-hidden="true"></span>
+    </a>
+    <div class="nav-links"><a href="../../index.html#news" data-i18n="navNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a><a href="../../apps.html" data-i18n="navApps" data-zh="我的软件" data-en="Apps">我的软件</a><a href="../../contact.html" data-i18n="navContact" data-zh="联系" data-en="Contact">联系</a></div>
+    <span class="nav-spacer"></span>
+    <div class="lang-switch" id="lang-switch">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="nav-user" id="nav-user" data-web="[{&quot;slug&quot;:&quot;onetodo-web&quot;,&quot;name&quot;:&quot;一件清单&quot;,&quot;href&quot;:&quot;https://todo.yukkof.com/&quot;,&quot;sso&quot;:&quot;https://todo.yukkof.com/&quot;,&quot;icon&quot;:&quot;../../assets/img/onetodo-icon.png&quot;},{&quot;slug&quot;:&quot;curvora-web&quot;,&quot;name&quot;:&quot;Curvora 网页版&quot;,&quot;href&quot;:&quot;https://curvora.yukkof.com/&quot;,&quot;sso&quot;:&quot;https://curvora.yukkof.com/&quot;,&quot;icon&quot;:&quot;../../assets/img/curvora-icon.jpg&quot;},{&quot;slug&quot;:&quot;arcuva-web&quot;,&quot;name&quot;:&quot;Arcuva 网页版&quot;,&quot;href&quot;:&quot;https://remote.yukkof.com/&quot;,&quot;sso&quot;:&quot;https://remote.yukkof.com/app/&quot;,&quot;icon&quot;:&quot;../../assets/img/arcuva-icon.jpg&quot;}]"><button class="user-btn" id="user-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="登录 / 账号" title="登录 / 账号"><svg class="user-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-3.5 3.7-6 7.5-6s6.9 2.5 7.5 6"/></svg><span class="user-av" id="user-av" aria-hidden="true" hidden></span></button></div>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题"></button>
+  </nav>
+</div>
+
+<main class="wrap detail">
+
+  <a class="back" href="../../apps.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    <span data-i18n="back">全部软件</span>
+  </a>
+
+  <header class="detail-head">
+    <img class="app-icon" src="../../assets/img/smart-web-reader-icon.png" alt="智能网页朗读助手">
+    <div class="detail-title">
+      <h1 data-zh="智能网页朗读助手" data-en="Smart Web Reader">智能网页朗读助手</h1>
+      <p class="detail-tagline" data-zh="双击段落就能朗读的网页朗读插件" data-en="Read any web page aloud — double-click a paragraph to start">双击段落就能朗读的网页朗读插件</p>
+      <div class="pills"><span class="pill accent" data-zh="已发布" data-en="Released">已发布</span><span class="pill">Chrome</span><span class="pill">Edge</span><span class="pill">v2.6</span></div>
+      
+    </div>
+  </header>
+
+  <div class="detail-body">
+    <div class="main-col">
+      <section>
+        <h2 class="sec" data-i18n="about">介绍</h2>
+        <p class="prose" data-zh="智能网页朗读助手用浏览器自带的语音合成把网页读出来：双击任意段落就从那里开始读，按空格暂停或继续；悬浮条可以切上一段、下一段，拖到页面任何位置、固定住，也能切换深浅样式。开启「跟随高亮」后，正在读的段落会标出来，颜色自动适配浅色和深色网页。" data-en="Smart Web Reader reads web pages aloud with your browser's built-in speech synthesis. Double-click any paragraph to start reading from there, press Space to pause or resume, and use the floating bar to skip to the previous or next paragraph — drag it anywhere, pin it in place, or switch between light and dark styles. Turn on follow highlight and the paragraph being read is marked, with colours that adapt to light and dark pages.">智能网页朗读助手用浏览器自带的语音合成把网页读出来：双击任意段落就从那里开始读，按空格暂停或继续；悬浮条可以切上一段、下一段，拖到页面任何位置、固定住，也能切换深浅样式。开启「跟随高亮」后，正在读的段落会标出来，颜色自动适配浅色和深色网页。</p><p class="prose" data-zh="语言识别有固定语言、中英自动和国际多语言三种模式，逐段判断语种并自动挑一个匹配的系统声音。文本编辑面板里可以粘贴、输入或导入文字来朗读，还能调声音、语速、音调、音量、字号、文字颜色和背景色，支持单段模式、文内搜索和播放历史；选中文字后右键也有「朗读选中文本」。" data-en="Language detection offers fixed language, auto Chinese/English and international multi-language modes: each paragraph is checked and matched to a suitable system voice. In the text editor panel you can paste, type or import text to be read aloud, and adjust voice, speed, pitch, volume, font size, text colour and background; it also has a single-paragraph mode, search within text and playback history. Selecting text and right-clicking gives you Read selected text.">语言识别有固定语言、中英自动和国际多语言三种模式，逐段判断语种并自动挑一个匹配的系统声音。文本编辑面板里可以粘贴、输入或导入文字来朗读，还能调声音、语速、音调、音量、字号、文字颜色和背景色，支持单段模式、文内搜索和播放历史；选中文字后右键也有「朗读选中文本」。</p><p class="prose" data-zh="所有朗读都在本机用系统语音完成：不上传、不保存到服务器，没有账号、没有统计、没有广告、没有远程代码。" data-en="All speech is generated locally by your browser's speech engine — nothing is uploaded or stored on a server, with no account, no analytics, no ads and no remote code.">所有朗读都在本机用系统语音完成：不上传、不保存到服务器，没有账号、没有统计、没有广告、没有远程代码。</p>
+      </section>
+      <section><h2 class="sec" data-i18n="features">功能</h2><ul class="feature-list"><li data-zh="双击段落从该处开始朗读，空格暂停 / 继续" data-en="Double-click a paragraph to start reading there; Space pauses or resumes">双击段落从该处开始朗读，空格暂停 / 继续</li><li data-zh="悬浮控制条可拖动、可固定，支持深浅两种样式" data-en="Floating control bar you can drag, pin and switch between light and dark">悬浮控制条可拖动、可固定，支持深浅两种样式</li><li data-zh="跟随高亮正在朗读的段落，颜色自动适配明暗页面" data-en="Follow highlight marks the paragraph being read, adapting to light and dark pages">跟随高亮正在朗读的段落，颜色自动适配明暗页面</li><li data-zh="固定语言 / 中英自动 / 国际多语言，逐段匹配系统声音" data-en="Fixed language, auto Chinese/English or international mode, matching a system voice per paragraph">固定语言 / 中英自动 / 国际多语言，逐段匹配系统声音</li><li data-zh="文本编辑面板：调声音、语速、音调、音量、字号与配色" data-en="Text editor panel: voice, speed, pitch, volume, font size and colours">文本编辑面板：调声音、语速、音调、音量、字号与配色</li><li data-zh="单段模式、文内搜索、播放历史，Alt+Shift+R 直接读剪贴板" data-en="Single-paragraph mode, search within text, playback history; Alt+Shift+R reads the clipboard">单段模式、文内搜索、播放历史，Alt+Shift+R 直接读剪贴板</li><li data-zh="选中文字右键「朗读选中文本」" data-en="Right-click selected text and choose Read selected text">选中文字右键「朗读选中文本」</li><li data-zh="纯本地语音合成：不上传、无账号、无广告、无远程代码" data-en="Speech is generated locally: nothing uploaded, no account, no ads, no remote code">纯本地语音合成：不上传、无账号、无广告、无远程代码</li></ul></section>
+      
+      <section><h2 class="sec" data-zh="界面截图" data-en="Screenshots">界面截图</h2><div class="shots lp-shots"><figure class="lp-shot"><img src="../../assets/img/smart-web-reader-1.jpg" alt="智能网页朗读助手 双击段落开始朗读" loading="lazy"><figcaption data-zh="双击段落开始朗读" data-en="Double-click a paragraph to read aloud">双击段落开始朗读</figcaption></figure><figure class="lp-shot"><img src="../../assets/img/smart-web-reader-2.jpg" alt="智能网页朗读助手 悬浮窗设置" loading="lazy"><figcaption data-zh="悬浮窗设置" data-en="Floating player and settings">悬浮窗设置</figcaption></figure><figure class="lp-shot"><img src="../../assets/img/smart-web-reader-3.jpg" alt="智能网页朗读助手 文本编辑面板" loading="lazy"><figcaption data-zh="文本编辑面板" data-en="Text editor panel">文本编辑面板</figcaption></figure><figure class="lp-shot"><img src="../../assets/img/smart-web-reader-4.jpg" alt="智能网页朗读助手 英文自动识别" loading="lazy"><figcaption data-zh="英文自动识别" data-en="Automatic language detection">英文自动识别</figcaption></figure></div></section>
+      
+      
+      
+    </div>
+
+    <aside class="side">
+      <div class="dl-box"><h3 data-i18n="getApp">获取这个软件</h3><p class="dl-note" data-zh="免费安装。已上架 Chrome 应用商店与 Microsoft Edge 加载项，审核通过后点下面按钮直接安装。" data-en="Free. Listed on the Chrome Web Store and Microsoft Edge Add-ons — the buttons below go live once approved.">免费安装。已上架 Chrome 应用商店与 Microsoft Edge 加载项，审核通过后点下面按钮直接安装。</p><a class="btn-store" href="https://chromewebstore.google.com/detail/bdjajgpiiijaikakjmfdeeabdafgmdlp" target="_blank" rel="noopener"><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v1h2.6A1.4 1.4 0 0 1 18 6.4V9h1a2 2 0 1 1 0 4h-1v2.6a1.4 1.4 0 0 1-1.4 1.4H14v1a2 2 0 1 1-4 0v-1H7.4A1.4 1.4 0 0 1 6 15.6V13H5a2 2 0 1 1 0-4h1V6.4A1.4 1.4 0 0 1 7.4 5H10V4z"/></svg></span><span class="txt"><span class="small">Add to</span><span class="big">Chrome 应用商店</span></span></a><a class="btn-store" href="https://microsoftedge.microsoft.com/addons/detail/0RDCKFN10M5W" target="_blank" rel="noopener"><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v1h2.6A1.4 1.4 0 0 1 18 6.4V9h1a2 2 0 1 1 0 4h-1v2.6a1.4 1.4 0 0 1-1.4 1.4H14v1a2 2 0 1 1-4 0v-1H7.4A1.4 1.4 0 0 1 6 15.6V13H5a2 2 0 1 1 0-4h1V6.4A1.4 1.4 0 0 1 7.4 5H10V4z"/></svg></span><span class="txt"><span class="small">Add to</span><span class="big">Microsoft Edge 加载项</span></span></a></div>
+      <div class="spec-card"><div class="spec"><dt data-zh="平台" data-en="Platform">平台</dt><dd>Chrome / Edge</dd></div><div class="spec"><dt data-zh="版本" data-en="Version">版本</dt><dd>v2.6</dd></div><div class="spec"><dt data-zh="体积" data-en="Size">体积</dt><dd>102 KB</dd></div><div class="spec"><dt data-zh="更新" data-en="Updated">更新</dt><dd>2026-12-28</dd></div></div>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand" data-zh="yukkof" data-en="yukkof">yukkof</div>
+        <div class="footer-note" data-zh="本站所有软件均为个人作品" data-en="All apps here are personal projects.">本站所有软件均为个人作品</div>
+      </div>
+      <div class="footer-links"><a href="../../index.html#news" data-i18n="footerNews" data-zh="科技新闻" data-en="Tech News">科技新闻</a><a href="../../apps.html" data-i18n="footerApps" data-zh="我的软件" data-en="Apps">我的软件</a><a href="../../potato/" data-i18n="footerOne" data-zh="一件清单" data-en="OneTodo">一件清单</a><a href="../../terms.html" data-i18n="footerTerms" data-zh="服务条款" data-en="Terms">服务条款</a><a href="../../privacy.html" data-i18n="footerPrivacy" data-zh="隐私政策" data-en="Privacy">隐私政策</a><a href="../../sources.html" data-i18n="footerSources" data-zh="新闻来源" data-en="News sources">新闻来源</a><a href="mailto:495509885@qq.com">495509885@qq.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js?v=9d77763d"></script>
+</body>
+</html>
