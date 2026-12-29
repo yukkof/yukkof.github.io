@@ -5965,6 +5965,20 @@ body.home.tts-open {
   transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
 }
 
+/* 朗读设置下拉：深色主题下 <select> 文字是浅色，系统弹层却是白底，选项会看不清 → 选项固定深字白底 */
+.tts-sel option {
+  color: #111827;
+  background-color: #ffffff;
+}
+.tts-sel option:checked {
+  color: #ffffff;
+  background-color: #2563eb;
+}
+.tts-sel optgroup {
+  color: #111827;
+  background-color: #ffffff;
+}
+
 .tts-sel:hover {
   border-color: var(--border-strong);
 }
