@@ -940,3 +940,34 @@ changelog   更新记录，每项有 version / date / notes（notes 是字符串
     两个详情页标题 / 简介 / 功能 / 截图说明 / 平台版本体积 / 两个商店按钮齐全，切 EN 名称和说明跟着变；手机 390px 单列无横向溢出；
     首页右栏「我的软件」8 行（含两款扩展），搜索「书签」能搜到 Curvora 书签。
   · 备份：assets/doc.css、templates/apps.html、build.py、data/apps.json、assets/site.js 均由 git 记录（上一提交 418a0db）。
+
+【第四十九次修改 · 2027-01-02 晚 · 一件清单详情页加「宣传视频」（PROMO-VIDEO-0102）】
+  · 用户要求：把宣传视频加到 https://yukkof.com/apps/onetodo/ —— 哔哩哔哩和 YouTube 两组，国内自动显示哔哩哔哩、国外自动显示 YouTube；中英文版本都显示。
+  · 改法：
+    1) data/apps.json 的 onetodo.landing 新增 videos：电脑版（16:9，2 分 35 秒）与手机版（竖屏，3 分钟）各两条，中英文各一：
+       · 电脑版：B站 BV1mUmTzzEHS（中）/ BV149mTzKEYX（英）；YouTube kYYvJoeYpPg（中）/ kNEmGDZCn3U（英）
+       · 手机版：B站 BV1UG2qzQEMC（中）/ BV1SG2qzQEs9（英）；YouTube XM8WjCyery0（中）/ GwMX7xIcKig（英）
+    2) build.py 新增 videos_html(app)（PV_PLAY_ICON / PV_BILI_ICON / PV_YT_ICON / PV_PLATFORMS），templates/app.html 在「介绍」后加 {{VIDEOS}}；没配 videos 的软件不输出。
+    3) assets/site.css 新增 .pv-* 样式（平台 tab、分组标题、16:9 宽帧 / 9:16 竖帧、播放键、角标；深浅色通用；≤560px 宽帧单列）。
+    4) assets/site.js 末尾新增 IIFE：按 Intl 时区判断地区（中国大陆时区 Asia/Shanghai / Chongqing / Harbin / Urumqi / Kashgar / PRC → 哔哩哔哩，其它含港澳台 → YouTube），可手动点 tab 切换；点海报才注入 iframe（YouTube 用 youtube-nocookie，B站 player.bilibili.com），未点击不加载任何外部播放器。
+    5) 海报 4 张：assets/img/onetodo/promo-desktop-zh/en.jpg、promo-mobile-zh/en.jpg（来自 宣传视频/封面/，1280×720 / 760×1647）。
+  · 实测（本地 8765 + 线上 + Playwright）：上海时区 → 默认哔哩哔哩，纽约时区 → 默认 YouTube；中英文标签随页面 中/EN 切换；点海报注入播放器，真实 Chrome 下 B站 / YouTube 都能播；手机 390px 宽帧单列、竖帧两列；0 报错。
+  · 上线：YUKKOF_NO_REFRESH=1 python build.py；commit 40cb113（rebase 到远端自动新闻之后）已 push main，线上已生效。
+
+================================================================
+第五十次修改（2027-01-02）  PROMO-VIDEO-0102B
+  · 详情页宣传视频：不再中英文同时显示——视频语言跟随页面语言（顶部语言选择）
+    · 选中文（简体 / 繁體）→ 只显示中文版视频（电脑版 BV1mUmTzzEHS / 手机版 BV1UG2qzQEMC 等）
+    · 选英文 → 只显示英文版视频；选其它任何语言（日语、法语…）也显示英文视频
+    · 没选过语言 = 默认简体中文 → 中文视频
+  · 播放平台仍按所在地区自动判断：中国大陆时区 → 哔哩哔哩；中国香港、中国澳门、中国台湾及其它地区 → YouTube；两个平台 tab 仍可手动切换
+  · 改法：
+    1) build.py videos_html()：每张卡片加 data-pv-lang="zh|en"（取自 apps.json → landing.videos.groups[].items[].lang）；提示文案改为「平台按所在地区自动选择；视频语言跟随页面语言」。
+    2) assets/site.css：.pv-card[hidden]、.pv-group[hidden] { display:none }。
+    3) assets/site.js 宣传视频脚本重写：langKey() 读 __ykStore.get("lang")——zh / zh-hans / zh-hant → zh，其余（含 en、fr、ja 等）→ en，空 → zh；applyLang() 只留对应语种的卡片（该组没卡了就连组标题一起藏）；切语言时停掉另一语种正在播的 iframe，切平台 tab 时也停掉被藏面板里正在播的 iframe，避免声音还在后台响。
+       语言切换挂钩：__afterLang + #lang-switch 按钮 click（详情页中/EN 按钮只调 applyDocLang，不触发 __afterLang）。
+  · 实测（本地 8766 + Playwright，0 报错）：
+    · 上海时区默认（无语言记录）→ 哔哩哔哩 + 中文两张（电脑版 BV1mUmTzzEHS、手机版 BV1UG2qzQEMC）；点 EN → 哔哩哔哩 + 英文两张（BV149mTzKEYX、BV1SG2qzQEs9）；点「中」切回中文。
+    · 上海 + 存 zh-hant → 中文；上海 + 存 fr → 英文。
+    · 中国香港时区 + 中文 → YouTube + 中文（kYYvJoeYpPg、XM8WjCyery0）；中国香港 + 英文 → YouTube + 英文（kNEmGDZCn3U、GwMX7xIcKig）；中国台北 + 中文 → YouTube + 中文；纽约 + 英文 → YouTube + 英文。
+    · 手动点 YouTube tab 也正常；分组各只剩对应语种一张卡，不再并排显示中英文。

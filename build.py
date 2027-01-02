@@ -372,15 +372,16 @@ def videos_html(app):
                 if not vid:
                     continue
                 lb, lbe = it.get("label", ""), it.get("labelEn") or it.get("label", "")
+                ilang = "zh" if str(it.get("lang") or "zh").lower().startswith("zh") else "en"
                 attr = "data-pv-bv" if pid == "bilibili" else "data-pv-yt"
                 cards.append(
-                    '<figure class="pv-card"><div class="pv-frame" role="button" tabindex="0" %s="%s" '
+                    '<figure class="pv-card" data-pv-lang="%s"><div class="pv-frame" role="button" tabindex="0" %s="%s" '
                     'aria-label="%s">'
                     '<img src="{{ASSETS}}%s" alt="" loading="lazy" decoding="async">'
                     '<span class="pv-badge" data-zh="%s" data-en="%s">%s</span>'
                     '<span class="pv-play" aria-hidden="true">%s</span>'
                     "</div></figure>"
-                    % (attr, esc(vid), esc(gl + " · " + lb), esc(it.get("poster", "")),
+                    % (ilang, attr, esc(vid), esc(gl + " · " + lb), esc(it.get("poster", "")),
                        esc(lb), esc(lbe), esc(lb), PV_PLAY_ICON)
                 )
             if not cards:
@@ -411,8 +412,9 @@ def videos_html(app):
         '<h2 class="sec" data-zh="宣传视频" data-en="Promo videos">宣传视频</h2>'
         '<div class="pv" data-pv>'
         '<div class="pv-bar"><div class="pv-tabs" role="tablist">%s</div>'
-        '<span class="pv-note" data-zh="按所在地区自动选择，可手动切换" '
-        'data-en="Auto-selected for your region — switch anytime">按所在地区自动选择，可手动切换</span></div>'
+        '<span class="pv-note" data-zh="平台按所在地区自动选择；视频语言跟随页面语言" '
+        'data-en="Platform auto-selected for your region · Videos follow the page language">'
+        '平台按所在地区自动选择；视频语言跟随页面语言</span></div>'
         "%s</div></section>" % ("".join(tabs), "".join(panels))
     )
 

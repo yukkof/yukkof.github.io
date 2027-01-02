@@ -6874,6 +6874,11 @@ body.home #news-topics .chip-pick.is-open { color: var(--fg); }
   margin: 0;
 }
 
+.pv-card[hidden],
+.pv-group[hidden] {
+  display: none;
+}
+
 .pv-frame {
   position: relative;
   display: block;

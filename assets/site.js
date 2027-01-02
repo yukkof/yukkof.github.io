@@ -3962,24 +3962,64 @@ var __ykStore = (function () {
 })();
 
 
-/* ---------------- 详情页 · 宣传视频：国内自动哔哩哔哩 / 国外自动 YouTube（可手动切换） ---------------- */
+/* ---------------- 详情页 · 宣传视频：平台按所在地区（国内哔哩哔哩 / 港澳台及海外 YouTube），语言跟随页面语言（中文 → 中文视频，英文及其它语言 → 英文视频） ---------------- */
 (function () {
   var box = document.querySelector("[data-pv]");
   if (!box) return;
   var tabs = Array.prototype.slice.call(box.querySelectorAll("[data-pv-tab]"));
   var panels = Array.prototype.slice.call(box.querySelectorAll("[data-pv-panel]"));
+  var cards = Array.prototype.slice.call(box.querySelectorAll(".pv-card[data-pv-lang]"));
+  var groups = Array.prototype.slice.call(box.querySelectorAll(".pv-group"));
   var cur = "";
+  var curLang = "";
 
   function guessPlat() {
     var tz = "", lang = "";
     try { tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch (e) {}
     try { lang = String((navigator.language || (navigator.languages && navigator.languages[0]) || "")).toLowerCase(); } catch (e) {}
-    /* 中国大陆时区 → 哔哩哔哩；港澳台及其它地区 → YouTube */
+    /* 中国大陆时区 → 哔哩哔哩；中国香港、中国澳门、中国台湾及其它地区 → YouTube */
     if (/^(asia\/(shanghai|chongqing|harbin|urumqi|kashgar|kaxgar)|prc)$/i.test(tz)) return "bilibili";
     if (!tz && /^zh(-|$)/.test(lang)) {
       try { if (new Date().getTimezoneOffset() === -480) return "bilibili"; } catch (e) {}
     }
     return "youtube";
+  }
+
+  /* 视频语言：选的是中文（简体 / 繁体）→ 中文视频；英文或任何其它语言 → 英文视频；没选过 = 默认中文 */
+  function langKey() {
+    var s = "";
+    try { s = String(__ykStore.get("lang") || "").toLowerCase(); } catch (e) {}
+    if (!s) return "zh";
+    return (s === "zh" || s === "zh-hans" || s === "zh-hant") ? "zh" : "en";
+  }
+
+  function stopFrame(frame) {
+    if (!frame || !frame.classList.contains("pv-on")) return;
+    var f = frame.querySelector("iframe.pv-iframe");
+    if (f && f.parentNode) f.parentNode.removeChild(f);
+    frame.classList.remove("pv-on");
+  }
+
+  function stopIn(root) {
+    Array.prototype.slice.call(root.querySelectorAll(".pv-frame.pv-on")).forEach(stopFrame);
+  }
+
+  function applyLang() {
+    var want = langKey();
+    if (want === curLang) return;
+    curLang = want;
+    cards.forEach(function (c) {
+      var on = (c.getAttribute("data-pv-lang") || "zh") === want;
+      c.hidden = !on;
+      if (!on) stopFrame(c.querySelector(".pv-frame"));
+    });
+    groups.forEach(function (g) {
+      var any = false;
+      Array.prototype.slice.call(g.querySelectorAll(".pv-card")).forEach(function (c) {
+        if (!c.hidden) any = true;
+      });
+      g.hidden = !any;
+    });
   }
 
   function show(plat) {
@@ -3991,7 +4031,9 @@ var __ykStore = (function () {
       t.setAttribute("tabindex", on ? "0" : "-1");
     });
     panels.forEach(function (p) {
-      p.hidden = p.getAttribute("data-pv-panel") !== plat;
+      var on = p.getAttribute("data-pv-panel") === plat;
+      p.hidden = !on;
+      if (!on) stopIn(p);
     });
   }
 
@@ -4047,5 +4089,22 @@ var __ykStore = (function () {
     }
   });
 
+  applyLang();
   show(guessPlat());
+
+  /* 换页面语言时同步换视频：带语言下拉的页面走 __afterLang；#lang-switch 的中 / EN 按钮只调 applyDocLang，
+     不触发 __afterLang，所以在按钮上另挂一份（主脚本先注册，store 里已是新语言，这里读到的是新值） */
+  var prevAfter = window.__afterLang;
+  window.__afterLang = function (code) {
+    if (prevAfter) prevAfter(code);
+    applyLang();
+  };
+  var sw = document.getElementById("lang-switch");
+  if (sw) {
+    sw.addEventListener("click", function (ev) {
+      var b = ev.target;
+      while (b && b !== sw && b.tagName !== "BUTTON") b = b.parentNode;
+      if (b && b !== sw) setTimeout(applyLang, 0);
+    });
+  }
 })();
