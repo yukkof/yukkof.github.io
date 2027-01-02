@@ -406,6 +406,63 @@
         }
       ],
       "landing": {
+
+        "videos": {
+          "groups": [
+            {
+              "key": "desktop",
+              "label": "电脑版",
+              "labelEn": "Desktop",
+              "note": "横屏实拍 · 2 分 35 秒",
+              "noteEn": "Widescreen · 2 min 35 s",
+              "shape": "wide",
+              "items": [
+                {
+                  "lang": "zh",
+                  "label": "中文",
+                  "labelEn": "Chinese",
+                  "poster": "assets/img/onetodo/promo-desktop-zh.jpg",
+                  "bilibili": "BV1mUmTzzEHS",
+                  "youtube": "kYYvJoeYpPg"
+                },
+                {
+                  "lang": "en",
+                  "label": "English",
+                  "labelEn": "English",
+                  "poster": "assets/img/onetodo/promo-desktop-en.jpg",
+                  "bilibili": "BV149mTzKEYX",
+                  "youtube": "kNEmGDZCn3U"
+                }
+              ]
+            },
+            {
+              "key": "mobile",
+              "label": "手机版",
+              "labelEn": "Mobile",
+              "note": "竖屏实拍 · 3 分钟",
+              "noteEn": "Portrait · 3 min",
+              "shape": "tall",
+              "items": [
+                {
+                  "lang": "zh",
+                  "label": "中文",
+                  "labelEn": "Chinese",
+                  "poster": "assets/img/onetodo/promo-mobile-zh.jpg",
+                  "bilibili": "BV1UG2qzQEMC",
+                  "youtube": "XM8WjCyery0"
+                },
+                {
+                  "lang": "en",
+                  "label": "English",
+                  "labelEn": "English",
+                  "poster": "assets/img/onetodo/promo-mobile-en.jpg",
+                  "bilibili": "BV1SG2qzQEs9",
+                  "youtube": "GwMX7xIcKig"
+                }
+              ]
+            }
+          ]
+        },
         "actions": [
           {
             "kind": "primary",

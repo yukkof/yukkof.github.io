@@ -330,6 +330,93 @@ def shots_html(app):
     )
 
 
+PV_PLAY_ICON = (
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18.5 13.2v21.6L37 24z"/></svg>'
+)
+PV_BILI_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.6" width="18" height="14" rx="3.6"/>'
+    '<path d="M8 2.8l3.1 2.8M16 2.8l-3.1 2.8"/><circle cx="8.7" cy="12.3" r="1" fill="currentColor" stroke="none"/>'
+    '<circle cx="15.3" cy="12.3" r="1" fill="currentColor" stroke="none"/><path d="M8.9 15.9c1.8 1.4 4.4 1.4 6.2 0"/></svg>'
+)
+PV_YT_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1'
+    'C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 '
+    '2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 '
+    '15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>'
+)
+PV_PLATFORMS = [
+    ("bilibili", "哔哩哔哩", "哔哩哔哩", PV_BILI_ICON),
+    ("youtube", "YouTube", "YouTube", PV_YT_ICON),
+]
+
+
+def videos_html(app):
+    """详情页的「宣传视频」区块：哔哩哔哩 / YouTube 两组，默认 YouTube 显示，
+    site.js 按所在地区自动选中（国内 → 哔哩哔哩，国外 → YouTube），也可手动切换。
+    配置在 apps.json → landing.videos.groups；每组 shape: wide（16:9）/ tall（竖屏）。"""
+    v = (app.get("landing") or {}).get("videos") or {}
+    groups = v.get("groups") or []
+    if not groups:
+        return ""
+    panels = []
+    for pid, _zl, _el, _ic in PV_PLATFORMS:
+        ghtml = []
+        for g in groups:
+            shape = g.get("shape") or "wide"
+            gl, gle = g.get("label", ""), g.get("labelEn") or g.get("label", "")
+            gn, gne = g.get("note", ""), g.get("noteEn") or g.get("note", "")
+            cards = []
+            for it in (g.get("items") or []):
+                vid = (it.get(pid) or "").strip()
+                if not vid:
+                    continue
+                lb, lbe = it.get("label", ""), it.get("labelEn") or it.get("label", "")
+                attr = "data-pv-bv" if pid == "bilibili" else "data-pv-yt"
+                cards.append(
+                    '<figure class="pv-card"><div class="pv-frame" role="button" tabindex="0" %s="%s" '
+                    'aria-label="%s">'
+                    '<img src="{{ASSETS}}%s" alt="" loading="lazy" decoding="async">'
+                    '<span class="pv-badge" data-zh="%s" data-en="%s">%s</span>'
+                    '<span class="pv-play" aria-hidden="true">%s</span>'
+                    "</div></figure>"
+                    % (attr, esc(vid), esc(gl + " · " + lb), esc(it.get("poster", "")),
+                       esc(lb), esc(lbe), esc(lb), PV_PLAY_ICON)
+                )
+            if not cards:
+                continue
+            note_html = ""
+            if gn:
+                note_html = '<span class="pv-gn" data-zh="%s" data-en="%s">%s</span>' % (esc(gn), esc(gne), esc(gn))
+            ghtml.append(
+                '<div class="pv-group"><div class="pv-gh"><b data-zh="%s" data-en="%s">%s</b>%s</div>'
+                '<div class="pv-grid pv-%s">%s</div></div>'
+                % (esc(gl), esc(gle), esc(gl), note_html, esc(shape), "".join(cards))
+            )
+        hidden = "" if pid == "youtube" else " hidden"
+        panels.append(
+            '<div class="pv-panel" data-pv-panel="%s" role="tabpanel"%s>%s</div>'
+            % (pid, hidden, "".join(ghtml))
+        )
+    tabs = []
+    for pid, zl, el, icon in PV_PLATFORMS:
+        sel = "true" if pid == "youtube" else "false"
+        tabs.append(
+            '<button class="pv-tab" type="button" role="tab" data-pv-tab="%s" aria-selected="%s">%s'
+            '<span data-zh="%s" data-en="%s">%s</span></button>'
+            % (pid, sel, icon, esc(zl), esc(el), esc(zl))
+        )
+    return (
+        '<section id="videos">'
+        '<h2 class="sec" data-zh="宣传视频" data-en="Promo videos">宣传视频</h2>'
+        '<div class="pv" data-pv>'
+        '<div class="pv-bar"><div class="pv-tabs" role="tablist">%s</div>'
+        '<span class="pv-note" data-zh="按所在地区自动选择，可手动切换" '
+        'data-en="Auto-selected for your region — switch anytime">按所在地区自动选择，可手动切换</span></div>'
+        "%s</div></section>" % ("".join(tabs), "".join(panels))
+    )
+
+
 def head_actions_html(app):
     """详情页头部的一排主操作：主按钮 + 商店徽章 + 即将上架的灰色占位。"""
     acts = (app.get("landing") or {}).get("actions") or []
@@ -1231,6 +1318,7 @@ def main():
                 DESCRIPTION=esc(a.get("description", "")),
                 DESCRIPTION_EN=esc(a.get("descriptionEn", "") or a.get("description", "")),
                 DESC=description_html(a),
+                VIDEOS=videos_html(a),
                 HEAD_ACTIONS=head_actions_html(a),
                 FEATURES=features_html(a),
                 SHOTS=shots_html(a),

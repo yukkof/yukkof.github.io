@@ -3960,3 +3960,92 @@ var __ykStore = (function () {
   var a = document.querySelector('.nav-links a[data-i18n="navApps"]');
   if (a) a.classList.add("is-active");
 })();
+
+
+/* ---------------- 详情页 · 宣传视频：国内自动哔哩哔哩 / 国外自动 YouTube（可手动切换） ---------------- */
+(function () {
+  var box = document.querySelector("[data-pv]");
+  if (!box) return;
+  var tabs = Array.prototype.slice.call(box.querySelectorAll("[data-pv-tab]"));
+  var panels = Array.prototype.slice.call(box.querySelectorAll("[data-pv-panel]"));
+  var cur = "";
+
+  function guessPlat() {
+    var tz = "", lang = "";
+    try { tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch (e) {}
+    try { lang = String((navigator.language || (navigator.languages && navigator.languages[0]) || "")).toLowerCase(); } catch (e) {}
+    /* 中国大陆时区 → 哔哩哔哩；港澳台及其它地区 → YouTube */
+    if (/^(asia\/(shanghai|chongqing|harbin|urumqi|kashgar|kaxgar)|prc)$/i.test(tz)) return "bilibili";
+    if (!tz && /^zh(-|$)/.test(lang)) {
+      try { if (new Date().getTimezoneOffset() === -480) return "bilibili"; } catch (e) {}
+    }
+    return "youtube";
+  }
+
+  function show(plat) {
+    if (plat === cur) return;
+    cur = plat;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-pv-tab") === plat;
+      t.setAttribute("aria-selected", String(on));
+      t.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute("data-pv-panel") !== plat;
+    });
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      show(t.getAttribute("data-pv-tab"));
+    });
+    t.addEventListener("keydown", function (ev) {
+      if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+      ev.preventDefault();
+      var n = (i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[n].focus();
+      show(tabs[n].getAttribute("data-pv-tab"));
+    });
+  });
+
+  function play(frame) {
+    if (!frame || frame.classList.contains("pv-on")) return;
+    var yt = frame.getAttribute("data-pv-yt") || "";
+    var bv = frame.getAttribute("data-pv-bv") || "";
+    var src = "";
+    if (yt) {
+      src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) +
+        "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    } else if (bv) {
+      src = "https://player.bilibili.com/player.html?bvid=" + encodeURIComponent(bv) +
+        "&page=1&autoplay=1&high_quality=1&danmaku=0";
+    }
+    if (!src) return;
+    var f = document.createElement("iframe");
+    f.className = "pv-iframe";
+    f.src = src;
+    f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen");
+    f.setAttribute("allowfullscreen", "");
+    f.setAttribute("frameborder", "0");
+    f.setAttribute("title", frame.getAttribute("aria-label") || "Video");
+    frame.classList.add("pv-on");
+    frame.appendChild(f);
+  }
+
+  box.addEventListener("click", function (ev) {
+    var el = ev.target;
+    while (el && el !== box && !(el.classList && el.classList.contains("pv-frame"))) el = el.parentNode;
+    if (!el || el === box) return;
+    play(el);
+  });
+  box.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    var el = ev.target;
+    if (el && el.classList && el.classList.contains("pv-frame")) {
+      ev.preventDefault();
+      play(el);
+    }
+  });
+
+  show(guessPlat());
+})();
